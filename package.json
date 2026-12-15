@@ -1,0 +1,25 @@
+{
+  "name": "design-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Molde: white-label design system: tokens, themes and (later) components for web and React Native.",
+  "type": "module",
+  "scripts": {
+    "colors": "python3 scripts/build_color_scales.py && python3 scripts/build_themes.py && node scripts/build-chart-colors.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
+    "build": "npm run colors && npm run tokens && npm run icons && npm run audit:contrast && python3 scripts/build_primitives_preview.py",
+    "lint:tokens": "node scripts/lint-tokens.mjs",
+    "serve": "node scripts/serve.mjs",
+    "icons": "node scripts/build-icons.mjs",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
+    "serve:phone": "node scripts/serve.mjs --phone",
+    "serve:portfolio": "node scripts/serve-portfolio.mjs",
+    "serve:portfolio:phone": "node scripts/serve-portfolio.mjs --phone",
+    "sync:portfolio": "node scripts/sync-portfolio.mjs"
+  },
+  "devDependencies": {
+    "@phosphor-icons/core": "2.1.1",
+    "marked": "15.0.12",
+    "style-dictionary": "5.8.0"
+  }
+}

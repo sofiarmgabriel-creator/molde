@@ -1,0 +1,276 @@
+{
+  "_about": "Your six palettes (research/color-palettes.md). Scales are named by what the color IS (violet, gold, neutral…); 'roles' says which scale does which JOB in the theme (primary = main actions, accent = your warm opposite). Each scale lists the exact colors you picked ('anchors'); the script keeps them exact and fills in the missing steps. A scale with 'from' has no picked colors and is generated from that hue. Edit this file, then run: python3 scripts/build_color_scales.py && python3 scripts/build_themes.py",
+  "palettes": {
+    "violet-dusk": {
+      "name": "Violet dusk",
+      "scales": {
+        "violet": [
+          "#725AC1",
+          "#8D86C9"
+        ],
+        "neutral": [
+          "#242038",
+          "#CAC4CE",
+          "#F7ECE1"
+        ]
+      },
+      "roles": {
+        "primary": "violet",
+        "accent": "violet",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "sunset-heat": {
+      "name": "Sunset heat",
+      "scales": {
+        "terracotta": [
+          "#F4442E"
+        ],
+        "orange": [
+          "#FC9E4F"
+        ],
+        "gold": [
+          "#EDD382",
+          "#F2F3AE"
+        ],
+        "neutral": [
+          "#020122"
+        ]
+      },
+      "roles": {
+        "primary": "terracotta",
+        "accent": "gold",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "electric-blue": {
+      "name": "Electric blue",
+      "scales": {
+        "blue": [
+          "#5465FF",
+          "#788BFF",
+          "#9BB1FF",
+          "#BFD7FF",
+          "#E2FDFF"
+        ],
+        "neutral": {
+          "from": "#5465FF"
+        }
+      },
+      "roles": {
+        "primary": "blue",
+        "accent": "blue",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "neon-night": {
+      "name": "Neon night",
+      "scales": {
+        "violet": [
+          "#512AFA"
+        ],
+        "orchid": [
+          "#A84AD3"
+        ],
+        "lime": [
+          "#BAD936"
+        ],
+        "neutral": [
+          "#0D0241"
+        ]
+      },
+      "roles": {
+        "primary": "violet",
+        "accent": "lime",
+        "neutral": "neutral"
+      },
+      "statusStyle": "neon",
+      "surface": "flat"
+    },
+    "indigo-olive": {
+      "name": "Indigo & olive",
+      "scales": {
+        "indigo": [
+          "#353E9A",
+          "#6B73CC",
+          "#D1D4EF"
+        ],
+        "olive": [
+          "#867E27"
+        ],
+        "neutral": {
+          "from": "#353E9A"
+        }
+      },
+      "roles": {
+        "primary": "indigo",
+        "accent": "olive",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "blue-orange": {
+      "name": "Blue & orange",
+      "scales": {
+        "blue": [
+          "#4464AD",
+          "#A4B0F5"
+        ],
+        "steel": [
+          "#466995"
+        ],
+        "orange": [
+          "#F58F29",
+          "#7D4600"
+        ],
+        "neutral": {
+          "from": "#4464AD"
+        }
+      },
+      "roles": {
+        "primary": "blue",
+        "accent": "orange",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "solar": {
+      "name": "Solar",
+      "scales": {
+        "magenta": [
+          "#D72784",
+          "#C31C5A",
+          "#490E37"
+        ],
+        "orange": [
+          "#F44A04",
+          "#EB2E07"
+        ],
+        "neutral": [
+          "#200A55",
+          "#FDF9FA"
+        ]
+      },
+      "roles": {
+        "primary": "magenta",
+        "accent": "orange",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "bluechip": {
+      "name": "Bluechip",
+      "scales": {
+        "steel": [
+          "#DDEEF7",
+          "#ACCEDE",
+          "#90B6C9",
+          "#689BB5",
+          "#4C758B",
+          "#314E5B"
+        ],
+        "neutral": [
+          "#070D10"
+        ]
+      },
+      "roles": {
+        "primary": "steel",
+        "accent": "steel",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    },
+    "ember": {
+      "name": "Ember",
+      "scales": {
+        "ember": [
+          "#E64F20"
+        ],
+        "clay": [
+          "#B98A70",
+          "#5F3121"
+        ],
+        "neutral": [
+          "#040405",
+          "#A9AFAD",
+          "#E8E4E1"
+        ]
+      },
+      "roles": {
+        "primary": "ember",
+        "accent": "clay",
+        "neutral": "neutral"
+      },
+      "statusStyle": "classic",
+      "surface": "flat"
+    }
+  },
+  "feedback": {
+    "_about": "The BASE status colors (named by color). Each palette makes its own from these: leaning toward the palette's colors and stepping away from look-alikes (scripts/build_color_scales.py). To set one yourself, add to a palette: \"status\": { \"error\": \"#B3261E\" } (an exact color) or { \"error\": { \"hue\": 12, \"chroma\": 0.2 } }.",
+    "green": {
+      "role": "success",
+      "hue": 150,
+      "chroma": 0.15
+    },
+    "amber": {
+      "role": "warning",
+      "hue": 75,
+      "chroma": 0.15
+    },
+    "red": {
+      "role": "error",
+      "hue": 27,
+      "chroma": 0.19
+    },
+    "sky": {
+      "role": "info",
+      "hue": 240,
+      "chroma": 0.13
+    }
+  },
+  "chartHelpers": {
+    "_about": "Extra hues for charts with several series (Food, Transport, Bills…). Each theme's chart colors start with its own primary and accent; these fill the remaining slots. scripts/build-chart-colors.mjs picks, per theme and mode, the helpers and steps that sit best next to the theme's colors and pass the colorblind test. Kept away from the status hues (green 150, amber 75, red 27, sky 240) so a series never looks like good/bad.",
+    "teal": {
+      "hue": 185,
+      "chroma": 0.16
+    },
+    "azure": {
+      "hue": 222,
+      "chroma": 0.18
+    },
+    "cobalt": {
+      "hue": 265,
+      "chroma": 0.18
+    },
+    "purple": {
+      "hue": 300,
+      "chroma": 0.18
+    },
+    "pink": {
+      "hue": 340,
+      "chroma": 0.18
+    },
+    "coral": {
+      "hue": 45,
+      "chroma": 0.18
+    },
+    "gold": {
+      "hue": 95,
+      "chroma": 0.16
+    },
+    "lime": {
+      "hue": 125,
+      "chroma": 0.16
+    }
+  }
+}

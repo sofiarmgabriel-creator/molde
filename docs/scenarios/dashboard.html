@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard · Scenario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  /* Bento layout, from the Dribbble board (Healthy, Silv, Seto): one hero, a row of tinted stats, then calm content.
+     Bold cards lead the eye (hero, card, stats, goal); the busy content (activity, spending) stays in calm Outlined cards. */
+  .bento { display: grid; gap: var(--space-stack-md); grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "hero hero card" "s1 s2 s3" "goal act act" "spend act act"; }
+  .a-hero { grid-area: hero; } .a-card { grid-area: card; } .a-goal { grid-area: goal; } .a-act { grid-area: act; } .a-spend { grid-area: spend; }
+  .stats { display: contents; }
+  @media (max-width: 899px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "hero hero" "card goal" "s1 s2" "s3 spend" "act act"; } }
+  /* Phones: one column; the stats become a row you swipe sideways */
+  @media (max-width: 599px) {
+    .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "stats" "card" "goal" "act" "spend"; }
+    .stats { grid-area: stats; display: grid; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--space-inline-md); overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--space-inset-md) * -1); padding: 2px var(--space-inset-md) var(--space-stack-xs); scrollbar-width: none; }
+    .stats > * { scroll-snap-align: start; }
+  }
+  .stats > :nth-child(1) { grid-area: s1; } .stats > :nth-child(2) { grid-area: s2; } .stats > :nth-child(3) { grid-area: s3; }
+  @media (max-width: 599px) { .stats > * { grid-area: auto !important; } }
+
+  .balance { margin: 0; font: var(--type-display); letter-spacing: var(--type-display-letter-spacing); font-size: clamp(40px, 6vw, 64px); }
+  /* The chart is the Bar chart component (content/chart.css): tinted bars, this period in the full primary with its value in a pill */
+  .a-hero .ds-chart { --chart-height: 150px; --chart-height-mobile: 130px; }
+
+  /* The bank card is filled with the primary, so its "on primary" text keeps contrast in light and dark; the accent only glows in the top-right corner, away from the text */
+  .bank-card { background: radial-gradient(70% 90% at 100% 0%, color-mix(in srgb, var(--color-background-accent) 70%, transparent), transparent 70%), var(--color-background-primary); aspect-ratio: 1.6; max-height: 150px; border-radius: max(var(--radius-small), calc(var(--radius-card) - var(--space-inline-sm))); padding: var(--space-inset-md); display: flex; flex-direction: column; justify-content: space-between; color: var(--color-text-on-primary); }
+  .bank-card[data-frozen] { filter: grayscale(1) opacity(0.6); }
+  .a-card .ds-card__footer { margin-top: 0; }
+  /* Budgets: the icon + name sits on the same line as the amount */
+  #cats .ds-progress__head { align-items: center; }
+  /* Phones: the greeting fits next to the three actions instead of being cut off */
+  @media (max-width: 599px) { .app-main .ds-header__title { font: var(--type-label); font-size: 18px; } }
+  .photo-credit { position: absolute; top: var(--space-inset-md); right: var(--space-inset-md); font: var(--type-caption); color: inherit; opacity: .85; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="app-side" aria-label="Main">
+    <span class="brand">Liquid</span>
+    <ul class="ds-list">
+      <li><a class="ds-list-item" href="#" aria-current="page"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Home</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Activity</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Cards</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Settings</span></span></a></li>
+    </ul>
+  </nav>
+  <div class="app-main">
+    <header class="ds-header">
+      <div class="ds-header__bar">
+      <h1 class="ds-header__title">Good morning, Ana</h1>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Search" data-tooltip><span class="ds-icon ds-button__icon" data-icon="magnifying-glass" aria-hidden="true"></span></button>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Notifications, 3 new" data-tooltip="Notifications"><span class="ds-icon ds-button__icon" data-icon="bell" aria-hidden="true"></span><span class="ds-badge" data-attach data-emphasis="strong" data-tone="error" aria-hidden="true">3</span></button>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Account menu" aria-haspopup="menu" aria-controls="acct"><span class="ds-avatar" data-size="sm" data-name="Ana Silva" aria-hidden="true"></span></button>
+      <div class="ds-popover" id="acct" data-align="end" role="menu" aria-label="Account" hidden>
+        <button class="ds-option" role="menuitem" type="button"><span class="ds-icon" data-icon="user" aria-hidden="true"></span><span class="ds-option__label">Profile</span></button>
+        <button class="ds-option" role="menuitem" type="button"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span><span class="ds-option__label">Settings</span></button>
+        <div class="ds-popover__divider" role="separator"></div>
+        <button class="ds-option" role="menuitem" type="button"><span class="ds-icon" data-icon="arrow-square-out" aria-hidden="true"></span><span class="ds-option__label">Log out</span></button>
+      </div>
+    </div>
+    </header>
+
+    <main class="content stack">
+      <div class="ds-alert" data-tone="warning">
+        <span class="ds-icon ds-alert__icon" data-icon="warning" aria-hidden="true"></span>
+        <div class="ds-alert__body"><p class="ds-alert__title">Your card expires soon</p><p class="ds-alert__message">It expires on 31 January. Order a new one to keep your payments going.</p>
+          <button class="ds-alert__more" type="button" aria-expanded="false" aria-controls="cardMore"><span class="ds-alert__more-label">Show more</span><span class="ds-icon" data-icon="caret-down" aria-hidden="true"></span></button></div>
+        <a class="ds-button ds-alert__action" data-variant="ghost" data-size="sm" href="#"><span class="ds-button__label">Order card</span></a>
+        <button class="ds-alert__close" type="button" aria-label="Dismiss"><span class="ds-icon" data-icon="x" aria-hidden="true"></span></button>
+        <div class="ds-alert__details" id="cardMore" hidden><p>Your new card arrives in 3–5 working days. The number stays the same, so subscriptions and saved cards keep working.</p><p>Your current card works until 31 January.</p></div>
+      </div>
+
+      <div class="bento">
+        <!-- Hero · Glow (Luma AI, Seto): the balance in the display font, the chart below -->
+        <section class="ds-card a-hero" data-variant="glow" aria-labelledby="bal">
+          <div class="between" style="align-items:flex-start;flex-wrap:wrap">
+            <div class="stack-sm" style="gap:4px">
+              <h2 class="ds-text" data-role="label" data-tone="secondary" id="bal" style="margin:0">Total balance</h2>
+              <p class="balance num">€12,480.20</p>
+              <span class="row"><span class="ds-badge" data-size="sm" data-tone="success"><span class="ds-icon" data-icon="arrow-up" aria-hidden="true"></span>2.4%</span><span class="ds-text" data-role="body-sm" data-tone="secondary" id="period">than last month</span></span>
+            </div>
+            <div class="ds-segmented" role="radiogroup" aria-label="Period" data-size="sm" id="periodPick">
+              <label class="ds-segment"><input class="ds-segment__input" type="radio" name="p" value="week">Week</label>
+              <label class="ds-segment"><input class="ds-segment__input" type="radio" name="p" value="month" checked>Month</label>
+              <label class="ds-segment"><input class="ds-segment__input" type="radio" name="p" value="year">Year</label>
+            </div>
+          </div>
+          <figure class="ds-chart" id="chart" aria-labelledby="chart-t">
+            <figcaption class="ds-chart__header"><div class="ds-chart__titles"><h3 class="ds-chart__title" id="chart-t">Spending by month</h3></div></figcaption>
+          </figure>
+        </section>
+
+        <!-- Your card · Inverse (Swap, Seto): the one dark card, with the quick actions -->
+        <section class="ds-card a-card" data-variant="inverse" aria-labelledby="qa">
+          <header class="ds-card__header"><div class="ds-card__titles"><h2 class="ds-card__title" id="qa">Your card</h2></div></header>
+          <div class="bank-card" id="bankCard">
+            <span class="ds-text" data-role="label" style="color:inherit">Liquid card</span>
+            <span class="num" style="font: var(--type-body-md)">•••• 4421</span>
+          </div>
+          <label class="ds-switch" data-label="start"><input class="ds-switch__input" type="checkbox" role="switch" id="freeze"><span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span><span class="ds-switch__text"><span class="ds-switch__label">Freeze card</span></span></label>
+          <footer class="ds-card__footer ds-actions">
+            <button class="ds-button" data-variant="secondary" data-size="sm"><span class="ds-icon ds-button__icon" data-icon="plus" aria-hidden="true"></span><span class="ds-button__label">Add money</span></button>
+            <button class="ds-button" data-variant="accent" data-size="sm"><span class="ds-icon ds-button__icon" data-icon="paper-plane-tilt" aria-hidden="true"></span><span class="ds-button__label">Send</span></button>
+          </footer>
+        </section>
+
+        <!-- Stats · Tinted (Healthy): each card its own wash, an icon tile, the number leads -->
+        <div class="stats" role="group" aria-label="This month">
+          <section class="ds-card" data-variant="tinted"><span class="ds-card__icon"><span class="ds-icon" data-icon="arrow-down" aria-hidden="true"></span></span>
+            <div class="ds-card__titles"><h3 class="ds-card__title">Income</h3><p class="ds-card__value">€4,250</p><p class="ds-card__subtitle">+8% than last month</p></div></section>
+          <section class="ds-card" data-variant="tinted" data-tone="accent"><span class="ds-card__icon"><span class="ds-icon" data-icon="arrow-up" aria-hidden="true"></span></span>
+            <div class="ds-card__titles"><h3 class="ds-card__title">Spending</h3><p class="ds-card__value">€1,930</p><p class="ds-card__subtitle">€570 left in your budget</p></div></section>
+          <section class="ds-card" data-variant="tinted"><span class="ds-card__icon"><span class="ds-icon" data-icon="sparkle" aria-hidden="true"></span></span>
+            <div class="ds-card__titles"><h3 class="ds-card__title">Interest earned</h3><p class="ds-card__value">€12.80</p><p class="ds-card__subtitle">4% a year, paid monthly</p></div></section>
+        </div>
+
+        <!-- Savings goal · Photo (Silv, Luma AI): a real picture inside a data card -->
+        <section class="ds-card a-goal" data-variant="photo" aria-labelledby="goal">
+          <img class="ds-card__bg" alt="" src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=900&q=75&auto=format&fit=crop">
+          <a class="photo-credit" href="https://unsplash.com/photos/yellow-tram-in-historic-lisbon-street-ljhCEaHYWJ8" target="_blank" rel="noopener">Photo: Unsplash<span class="ds-visually-hidden"> (opens in a new tab)</span></a>
+          <div class="ds-card__titles"><h2 class="ds-card__title" id="goal">Savings goal · Lisbon trip</h2><p class="ds-card__value">€840</p></div>
+          <div class="ds-progress">
+            <div class="ds-progress__head"><span class="ds-progress__label" id="goalLbl">of €1,200</span><span class="ds-progress__value">3 months left</span></div>
+            <div class="ds-progress__track" role="progressbar" aria-labelledby="goal goalLbl" aria-valuenow="70" aria-valuetext="€840 of €1,200"><span class="ds-progress__fill" style="--value:70%"></span></div>
+          </div>
+          <footer class="ds-card__footer ds-actions"><button class="ds-button" data-variant="secondary" data-size="sm"><span class="ds-icon ds-button__icon" data-icon="plus" aria-hidden="true"></span><span class="ds-button__label">Add to goal</span></button></footer>
+        </section>
+
+        <!-- Calm content: Outlined cards, so the bold ones above stand out -->
+        <section class="ds-card a-act" aria-labelledby="ra" aria-busy="true" id="activity">
+          <header class="ds-card__header"><div class="ds-card__titles"><h2 class="ds-card__title" id="ra">Recent activity</h2></div>
+            <a class="ds-button" data-variant="ghost" data-size="sm" href="#"><span class="ds-button__label">See all</span><span class="ds-icon ds-button__icon" data-icon="arrow-right" aria-hidden="true"></span></a></header>
+          <ul class="ds-list" data-dividers id="tx"></ul>
+        </section>
+
+        <section class="ds-card a-spend" aria-labelledby="sp">
+          <h2 class="ds-card__title" id="sp">Budgets</h2>
+          <div class="stack" id="cats"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="ds-tabbar" aria-label="Main">
+  <a class="ds-tabbar__item" href="#" aria-current="page"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span>Home</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span>Activity</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span>Cards</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span>Settings</a>
+</nav>
+
+<script type="module">
+  import { enhance, showToast, renderBarChart } from './scenario.js';
+  const $ = (s) => document.querySelector(s);
+  const data = {
+    week: [['Mon', 64], ['Tue', 99], ['Wed', 56], ['Thu', 128], ['Fri', 152], ['Sat', 88], ['Sun', 48]],
+    month: [['Jul', 1140], ['Aug', 1410], ['Sep', 1060], ['Oct', 1540], ['Nov', 1280], ['Dec', 1930]],
+    year: [['2021', 14200], ['2022', 17100], ['2023', 15600], ['2024', 19900], ['2025', 21800]],
+  };
+  const words = { week: 'than last week', month: 'than last month', year: 'than last year' };
+  const names = { week: 'day', month: 'month', year: 'year' };
+  const eur = (n) => '€' + n.toLocaleString('en-GB');
+  // The Bar chart component: one series, so tinted bars with the current period highlighted
+  function chart(p) {
+    const d = data[p];
+    $('#chart-t').textContent = `Spending by ${names[p]}`;
+    renderBarChart($('#chart'), { categories: d.map(([l]) => l), series: [{ name: 'Spending', values: d.map(([, v]) => v) }], highlight: d.length - 1, format: eur });
+    $('#period').textContent = words[p];
+  }
+  $('#periodPick').addEventListener('change', (e) => chart(e.target.value));
+  chart('month');
+
+  // Recent activity: a skeleton first, then the rows
+  const tx = [['Ana Silva', 'Dinner on Friday', '−€42.50', 'success', 'Paid'], ['Café Bica', 'Card payment', '−€3.20', 'warning', 'Pending', 1], ['Rui Costa', 'Rent share', '+€450.00', 'success', 'Received'], ['Lisbon Metro', 'Monthly pass', '−€40.00', 'success', 'Paid', 1]];
+  $('#tx').innerHTML = tx.map(() => `<li><div class="ds-list-item" aria-hidden="true"><span class="ds-skeleton" data-shape="circle"></span><span class="ds-skeleton-lines"><span class="ds-skeleton" style="width:50%"></span><span class="ds-skeleton ds-text" data-role="body-sm" style="width:35%"></span></span></div></li>`).join('');
+  setTimeout(() => {
+    $('#tx').innerHTML = tx.map(([n, d, a, tone, s, org]) => `<li><a class="ds-list-item" href="#">
+      <span class="ds-list-item__lead"><span class="ds-avatar" data-name="${n}" ${org ? 'data-shape="square"' : ''} aria-hidden="true"></span></span>
+      <span class="ds-list-item__content"><span class="ds-list-item__title">${n}</span><span class="ds-list-item__text">${d}</span></span>
+      <span class="ds-list-item__trail" style="flex-direction:column;align-items:flex-end;gap:2px"><strong>${a}</strong><span class="ds-badge" data-size="sm" data-tone="${tone}">${s}</span></span></a></li>`).join('');
+    $('#activity').removeAttribute('aria-busy');
+    enhance($('#tx'));
+  }, 900);
+
+  // Spending against a monthly budget: Progress bars (over budget turns the bar red, and the text says so)
+  const cats = [['Groceries', 'wallet', 420, 500], ['Eating out', 'heart', 260, 220], ['Transport', 'bus', 140, 160], ['Shopping', 'credit-card', 180, 300]];
+  $('#cats').innerHTML = cats.map(([n, ic, v, budget], i) => {
+    const pct = Math.round((v / budget) * 100), over = v > budget;
+    return `<div class="ds-progress"${over ? ' data-tone="error"' : pct > 85 ? ' data-tone="warning"' : ''}>
+      <div class="ds-progress__head"><span class="ds-progress__label row" id="cat${i}"><span class="ds-icon" data-icon="${ic}" aria-hidden="true"></span>${n}</span>
+        <span class="ds-progress__value">€${v} of €${budget}${over ? ' · over' : ''}</span></div>
+      <div class="ds-progress__track" role="progressbar" aria-labelledby="cat${i}" aria-valuenow="${Math.min(pct, 100)}" aria-valuetext="€${v} of €${budget}${over ? ', over budget' : ''}"><span class="ds-progress__fill" style="--value:${pct}%"></span></div>
+    </div>`;
+  }).join('');
+
+  $('#freeze').addEventListener('change', (e) => {
+    $('#bankCard').toggleAttribute('data-frozen', e.target.checked);
+    showToast({ message: e.target.checked ? 'Card frozen' : 'Card unfrozen', icon: e.target.checked ? 'lock-simple' : 'check-circle', action: e.target.checked ? 'Undo' : undefined, onAction: () => { e.target.checked = false; $('#bankCard').removeAttribute('data-frozen'); } });
+  });
+</script>
+</body>
+</html>

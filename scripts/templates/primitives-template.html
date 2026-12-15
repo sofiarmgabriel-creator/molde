@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Primitives Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=cabinet-grotesk@400,500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-display:"Clash Display",sans-serif; --font-text:"DM Sans",sans-serif;
+  --r-small:8px; --r-control:16px; --r-card:24px; --r-sheet:32px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--n-50);color:var(--n-900);font:16px/1.5 var(--font-text);transition:background .3s,color .3s}
+main{max-width:1200px;margin:0 auto;padding:0 16px 96px}
+h1,h2,h3{font-family:var(--font-display);margin:0;font-weight:600;letter-spacing:-0.015em}
+h2{font-size:28px;line-height:1.2;margin-bottom:4px}
+.lead{color:var(--n-600);margin:0 0 20px;max-width:68ch;font-size:15px}
+section{padding:40px 0;border-top:1px solid var(--n-200)}
+small,.muted{color:var(--n-600)}
+code{font:12px ui-monospace,Menlo,monospace;color:var(--n-700)}
+
+/* controls */
+.bar{position:sticky;top:0;z-index:200;background:color-mix(in oklab,var(--n-50) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--n-200)}
+.bar-in{max-width:1200px;margin:0 auto;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+.bar label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--n-600)}
+.bar select{font:14px var(--font-text);color:var(--n-900);background:var(--n-50);border:1px solid var(--n-300);border-radius:8px;padding:6px 8px;min-height:36px}
+.title{flex:1 1 100%;display:flex;align-items:baseline;gap:10px}
+.title h1{font-size:22px}
+
+/* hero */
+.stage{position:relative;border-radius:var(--r-sheet);padding:48px 24px;overflow:hidden;
+  background:radial-gradient(60% 80% at 15% 20%,var(--p-300),transparent 70%),radial-gradient(50% 70% at 85% 30%,var(--a-200),transparent 70%),radial-gradient(60% 70% at 60% 100%,var(--p-100),transparent 70%),var(--n-100)}
+.stage.plain{background:var(--n-100)}
+.hero-card{max-width:520px;margin:0 auto;padding:28px;border-radius:var(--r-card);position:relative}
+.hero-card h3{font-size:40px;line-height:1.05;letter-spacing:-0.03em;margin-bottom:10px}
+.hero-card p{margin:0 0 20px;color:var(--n-700)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:600 15px var(--font-text);min-height:48px;padding:0 22px;border-radius:var(--r-control);border:0;cursor:pointer;will-change:transform}
+.btn-primary{background:var(--p-600);color:#fff}
+.btn-secondary{background:transparent;color:var(--n-900);box-shadow:inset 0 0 0 1.5px var(--n-400)}
+.btn:focus-visible,.sw:focus-visible,select:focus-visible{outline:3px solid var(--p-500);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:var(--r-small);background:var(--a-100);color:var(--a-900);font-size:13px;font-weight:600}
+.sw{width:56px;height:32px;border-radius:999px;border:0;background:var(--n-300);position:relative;cursor:pointer;padding:0;flex:none}
+.sw[aria-checked="true"]{background:var(--p-600)}
+.sw i{position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.grain::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:var(--grain,0);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* type */
+.type-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.type-row{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--n-200)}
+.type-row .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.para{max-width:60ch;margin-top:24px}
+
+/* spacing */
+.sp{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:center;margin:4px 0}
+.sp div{height:16px;background:var(--p-400);border-radius:3px}
+
+/* grids of tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
+.tile{position:relative;padding:18px;min-height:120px;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+.tile b{font-family:var(--font-display);font-size:18px;font-weight:600}
+.tile.on{outline:2px solid var(--p-600);outline-offset:4px}
+.elev{background:var(--n-50);border-radius:var(--r-card)}
+.round-demo{background:var(--n-50);border:1px solid var(--n-200);padding:16px;display:flex;flex-direction:column;gap:10px;min-height:150px}
+.round-demo .ctl{height:40px;background:var(--p-600)}
+.round-demo .sm{height:24px;width:60%;background:var(--a-200)}
+.surface-stage{padding:28px;border-radius:var(--r-sheet)}
+
+/* motion */
+.track{position:relative;height:56px;border-radius:var(--r-control);background:var(--n-100);margin:6px 0 2px;overflow:hidden}
+.dot{position:absolute;top:8px;left:8px;width:40px;height:40px;border-radius:var(--r-control);background:var(--p-600)}
+.mrow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;margin-bottom:10px}
+.mrow small{display:block}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pcard{background:var(--n-50);border:1px solid var(--n-200);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px}
+.morph-host{position:relative;height:200px}
+.morph{position:absolute;left:0;bottom:0;background:var(--p-600);color:#fff;border:0;font:600 15px var(--font-text);cursor:pointer;overflow:hidden;text-align:left;padding:0 20px}
+.note{background:var(--a-100);color:var(--a-900);border-radius:var(--r-small);padding:10px 14px;font-size:14px;margin:0 0 16px}
+
+@media (max-width:760px){
+  .type-cols,.compare{grid-template-columns:1fr}
+  .mrow{grid-template-columns:1fr;gap:4px}
+  .hero-card h3{font-size:30px}
+  .stage{padding:28px 16px}
+}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="title"><h1>Primitives</h1><small>Draft 1 · switch any setting, everything updates</small></div>
+  <label>Palette<select id="c-palette"></select></label>
+  <label>Display font<select id="c-display"></select></label>
+  <label>Text font<select id="c-text"></select></label>
+  <label>Roundness<select id="c-round"></select></label>
+  <label>Surface<select id="c-surface"></select></label>
+  <label>Motion<select id="c-motion"></select></label>
+</div></div>
+
+<main>
+<section style="border:0">
+  <div class="stage" id="hero-stage">
+    <div class="hero-card grain" id="hero-card">
+      <h3 id="hero-h">Liquid that knows where it's going</h3>
+      <p>One system, many themes. Change the palette, fonts, corners, surface and motion above: the parts stay the same, the personality changes.</p>
+      <div class="row">
+        <button class="btn btn-primary press" type="button">Continue</button>
+        <button class="btn btn-secondary press" type="button">Not now</button>
+        <span class="chip">New</span>
+        <button class="sw" role="switch" aria-checked="false" aria-label="Example switch"><i></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Type</h2>
+  <p class="lead">Two scales from a 16px base. Desktop grows ×1.333 per step for drama; mobile ×1.2 so headings fit small screens. Big sizes use the display font with tighter spacing.</p>
+  <div class="type-cols">
+    <div><h3 style="font-size:16px;margin-bottom:8px">Desktop</h3><div id="type-desktop"></div></div>
+    <div><h3 style="font-size:16px;margin-bottom:8px">Mobile</h3><div id="type-mobile"></div></div>
+  </div>
+  <p class="para">Body text in the chosen text font, at 16px with relaxed line height. Good body text should disappear: you only notice it when it's wrong. This paragraph is here so you can judge reading comfort, not just the look of a single word.</p>
+</section>
+
+<section>
+  <h2>Spacing</h2>
+  <p class="lead">A 4px grid. Every gap, padding and margin in the system is one of these.</p>
+  <div id="spacing"></div>
+</section>
+
+<section>
+  <h2>Roundness <small>theme setting</small></h2>
+  <p class="lead">Four presets. Components ask for a role (small, control, card, sheet), and the preset decides the number. The outlined one is active.</p>
+  <div class="tiles" id="round"></div>
+</section>
+
+<section>
+  <h2>Elevation</h2>
+  <p class="lead">Six levels of height, each with a tight contact shadow and a soft one. Higher = closer to you.</p>
+  <div class="tiles" id="elev"></div>
+</section>
+
+<section>
+  <h2>Surfaces <small>theme setting</small></h2>
+  <p class="lead">The same card in every material. <b>Reduced</b> is the safe version every style switches to when someone asks for less transparency or more contrast. Glass needs something colorful behind it, so this stage has a still aurora gradient.</p>
+  <div class="surface-stage stage" id="surf-stage"><div class="tiles" id="surf"></div></div>
+</section>
+
+<section>
+  <h2>Motion</h2>
+  <p class="lead">Springs move things, curves fade and color things. Press <b>Play</b> on any row, or play them all.</p>
+  <p class="note" id="rm-note" hidden>Your device has Reduce motion on. The demos still play here so you can judge them; in real components the reduced version is used.</p>
+  <button class="btn btn-primary press" id="play-all" type="button" style="margin-bottom:16px">Play all</button>
+  <h3 style="font-size:18px;margin:12px 0 8px">Springs</h3>
+  <div id="springs"></div>
+  <h3 style="font-size:18px;margin:24px 0 8px">Curves <small>(slowed to 800ms so you can see the shape)</small></h3>
+  <div id="easings"></div>
+
+  <h3 style="font-size:18px;margin:32px 0 4px">Your two liquid options, side by side</h3>
+  <p class="lead">Tap each button: it morphs into a panel and back. Same component, two personalities.</p>
+  <div class="compare" id="compare"></div>
+</section>
+</main>
+
+<script>
+const T = /*__TOKENS__*/{};
+const $ = s => document.querySelector(s);
+
+/* --- token helpers --- */
+function get(path){ return path.split('.').reduce((o,k)=>o&&o[k],T); }
+function val(node){
+  let v = node && node.$value !== undefined ? node.$value : node;
+  if (typeof v === 'string' && /^\{.+\}$/.test(v)) return val(get(v.slice(1,-1)));
+  return v;
+}
+const kids = o => Object.keys(o||{}).filter(k=>!k.startsWith('$'));
+const shadowCss = layers => (layers||[]).map(l=>`${l.offsetX} ${l.offsetY} ${l.blur} ${l.spread} ${l.color}`).join(',') || 'none';
+const hexA = (hex,a) => { const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+
+/* --- controls --- */
+const palettes = kids(T.color).filter(k=>k!=='feedback'&&k!=='white');
+const fonts = T['font-family'];
+const displayFonts = ['syne','clash-display','cabinet-grotesk','bebas-neue'];
+const textFonts = ['dm-sans','inter'];
+const surfaces = kids(T.surface);
+const rounds = kids(T.roundness);
+const motions = kids(T['motion-personality']).filter(k=>k!=='reduced');
+const GENERIC=['serif','sans-serif','monospace','system-ui','ui-monospace'];
+const fontStack = k => val(fonts[k]).map(f=>GENERIC.includes(f)?f:`"${f}"`).join(',');
+const label = k => (T.color[k] && T.color[k].$description) || (fonts[k] && val(fonts[k])[0]) || k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+function fill(id, list, def){ const s=$(id); s.innerHTML=list.map(k=>`<option value="${k}">${label(k)}</option>`).join(''); s.value=def; s.addEventListener('change',apply); }
+fill('#c-palette', palettes, 'violet-dusk');
+fill('#c-display', displayFonts, 'syne');
+fill('#c-text', textFonts, 'dm-sans');
+fill('#c-round', rounds, 'round');
+fill('#c-surface', surfaces, 'glass');
+fill('#c-motion', motions, 'liquid-weighty');
+
+const state = {};
+function apply(){
+  state.palette=$('#c-palette').value; state.display=$('#c-display').value; state.text=$('#c-text').value;
+  state.round=$('#c-round').value; state.surface=$('#c-surface').value; state.motion=$('#c-motion').value;
+  const root=document.documentElement.style, p=T.color[state.palette];
+  const J = p.$extensions.roles, primary = p[J.primary], accent = p[J.accent], neutral = p[J.neutral];
+  for (const step of kids(primary)) {
+    root.setProperty(`--p-${step}`, val(primary[step]));
+    root.setProperty(`--a-${step}`, val(accent[step]));
+    root.setProperty(`--n-${step}`, val(neutral[step]));
+  }
+  root.setProperty('--font-display', fontStack(state.display));
+  root.setProperty('--font-text', fontStack(state.text));
+  const r=T.roundness[state.round];
+  for (const k of ['small','control','card','sheet']) root.setProperty(`--r-${k}`, val(r[k]));
+  styleSurface($('#hero-card'), state.surface);
+  document.querySelectorAll('[data-surface]').forEach(el=>styleSurface(el, el.dataset.surface));
+  document.querySelectorAll('[data-round]').forEach(el=>el.classList.toggle('on', el.dataset.round===state.round));
+  document.querySelectorAll('[data-surf-tile]').forEach(el=>el.classList.toggle('on', el.dataset.surface===state.surface));
+  const caps = state.display==='bebas-neue';
+  document.querySelectorAll('h1,h2,h3,.disp').forEach(el=>{ el.style.letterSpacing = caps ? '0.02em' : ''; el.style.fontWeight = caps ? '400' : ''; });
+  buildCompare();
+}
+
+/* --- surfaces: turns surface tokens into CSS --- */
+const neu = () => { const p=T.color[state.palette]; return p[p.$extensions.roles.neutral]; };
+function styleSurface(el, name){
+  const s=T.surface[name], n=v=>val(s[v]);
+  const light=val(neu()['50']), dark=val(neu()['950']);
+  const shadow=shadowCss(n('elevation'));
+  let bg=hexA(light, n('fill-opacity')), inset=[];
+  let border = n('border-width')!=='0px' ? `${n('border-width')} solid ${hexA(name==='glass'?'#FFFFFF':dark, n('border-opacity'))}` : '0';
+  if (name==='glass') inset.push(`inset 0 1px 0 ${hexA('#FFFFFF', n('highlight-opacity'))}`);
+  if (name==='clay') inset.push(`inset 0 3px 8px ${hexA('#FFFFFF', n('highlight-opacity'))}`, `inset 0 -6px 14px ${hexA(dark, n('inner-shadow-opacity'))}`);
+  if (name==='skeuo'){ bg=`linear-gradient(180deg, ${light}, ${val(neu()['100'])})`; inset.push(`inset 0 1px 0 ${hexA('#FFFFFF', n('highlight-opacity'))}`, `inset 0 -1px 0 ${hexA(dark, n('inner-shadow-opacity'))}`); }
+  let outer = shadow;
+  if (name==='soft'){ bg=val(neu()['100']); outer=`-8px -8px 18px ${hexA('#FFFFFF', n('highlight-opacity'))}, 8px 8px 18px ${hexA(dark, .16)}`; }
+  el.style.background=bg;
+  el.style.border=border;
+  el.style.boxShadow=[...inset, outer].filter(x=>x&&x!=='none').join(',') || 'none';
+  const blur=n('blur'); el.style.backdropFilter=el.style.webkitBackdropFilter = blur!=='0px' ? `blur(${blur}) saturate(1.4)` : 'none';
+  el.style.setProperty('--grain', n('grain-opacity'));
+}
+
+/* --- static sections --- */
+function buildType(){
+  for (const dev of ['desktop','mobile']){
+    const sizes=T['font-size'][dev];
+    const steps=kids(sizes).sort((a,b)=>b-a);
+    $('#type-'+dev).innerHTML = steps.map(st=>{
+      const px=parseInt(val(sizes[st])), big=+st>=2;
+      const lh = big ? val(T['line-height'].tight) : val(T['line-height'].relaxed);
+      const ls = +st>=4 ? val(T['letter-spacing'].tighter) : big ? val(T['letter-spacing'].tight) : '0em';
+      return `<div class="type-row"><code>${st} · ${px}px</code><div class="s ${big?'disp':''}" style="font-size:${px}px;line-height:${lh};letter-spacing:${ls};font-family:var(${big?'--font-display':'--font-text'});font-weight:${big?600:400}">${big?'Balance':'Your money, clearly'}</div></div>`;
+    }).join('');
+  }
+}
+function buildSpacing(){
+  $('#spacing').innerHTML = kids(T.space).map(k=>`<div class="sp"><code>${k}</code><div style="width:${val(T.space[k])}"></div></div>`).join('');
+}
+function buildRound(){
+  $('#round').innerHTML = rounds.map(k=>{
+    const r=T.roundness[k];
+    return `<div class="tile round-demo" data-round="${k}" style="border-radius:${val(r.card)}">
+      <div class="sm" style="border-radius:${val(r.small)}"></div><div class="ctl" style="border-radius:${val(r.control)}"></div>
+      <b>${label(k)}</b><small>${r.$description}</small></div>`;
+  }).join('');
+}
+function buildElev(){
+  $('#elev').innerHTML = kids(T.shadow).map(k=>`<div class="tile elev" style="box-shadow:${shadowCss(val(T.shadow[k]))}"><b>${k}</b><small>${k==='0'?'Flat on the page':k==='5'?'Modals, sheets':''}</small></div>`).join('');
+}
+function buildSurfaces(){
+  $('#surf').innerHTML = surfaces.map(k=>`<div class="tile grain" data-surface="${k}" data-surf-tile style="border-radius:var(--r-card)"><b>${label(k)}</b><small style="color:var(--n-700)">${T.surface[k].$description}</small></div>`).join('');
+}
+
+/* --- motion --- */
+function spring({from,to,stiffness,damping,mass,onUpdate,onDone}){
+  let x=from, v=0, last=performance.now(), id;
+  function step(now){
+    let dt=Math.min(0.064,(now-last)/1000); last=now;
+    const n=4, h=dt/n;
+    for(let i=0;i<n;i++){ const a=(-stiffness*(x-to)-damping*v)/mass; v+=a*h; x+=v*h; }
+    onUpdate(x);
+    if (Math.abs(v)<0.01 && Math.abs(x-to)<0.0005){ onUpdate(to); onDone&&onDone(); return; }
+    id=requestAnimationFrame(step);
+  }
+  id=requestAnimationFrame(step);
+  return { stop:()=>cancelAnimationFrame(id) };
+}
+const springRows=[], easeRows=[];
+function buildMotion(){
+  const sp=T.spring;
+  $('#springs').innerHTML = kids(sp).map(k=>`<div class="mrow"><div><b>${label(k)}</b><small>${sp[k].$description}</small></div>
+    <div><div class="track" id="sp-${k}"><div class="dot"></div></div><button class="btn btn-secondary" style="min-height:36px;padding:0 14px" data-play-spring="${k}">Play</button></div></div>`).join('');
+  $('#easings').innerHTML = kids(T.easing).map(k=>`<div class="mrow"><div><b>${label(k)}</b><small>${T.easing[k].$description}</small></div>
+    <div><div class="track" id="ez-${k}"><div class="dot"></div></div><button class="btn btn-secondary" style="min-height:36px;padding:0 14px" data-play-ease="${k}">Play</button></div></div>`).join('');
+  document.querySelectorAll('[data-play-spring]').forEach(b=>{ springRows.push(b.dataset.playSpring); b.onclick=()=>playSpring(b.dataset.playSpring); });
+  document.querySelectorAll('[data-play-ease]').forEach(b=>{ easeRows.push(b.dataset.playEase); b.onclick=()=>playEase(b.dataset.playEase); });
+  $('#play-all').onclick=()=>{ springRows.forEach(playSpring); easeRows.forEach(playEase); };
+}
+const pos={};
+function travel(track){ return track.clientWidth-56; }
+function playSpring(k){
+  const tr=$('#sp-'+k), dot=tr.firstElementChild, s=T.spring[k];
+  const to = pos[k] ? 0 : 1; pos[k]=to;
+  if (dot._s) dot._s.stop();
+  dot._s = spring({from:dot._x||0,to,stiffness:val(s.stiffness),damping:val(s.damping),mass:val(s.mass),onUpdate:x=>{dot._x=x;dot.style.transform=`translateX(${x*travel(tr)}px)`;}});
+}
+function playEase(k){
+  const tr=$('#ez-'+k), dot=tr.firstElementChild, e=val(T.easing[k]);
+  const to = pos['e'+k] ? 0 : 1; pos['e'+k]=to;
+  dot.style.transition=`transform 800ms cubic-bezier(${e.join(',')})`;
+  dot.style.transform=`translateX(${to*travel(tr)}px)`;
+}
+
+/* side-by-side personalities */
+function buildCompare(){
+  $('#compare').innerHTML = motions.map(m=>`<div class="pcard"><div><b class="disp" style="font-family:var(--font-display);font-size:20px">${label(m)}</b><br><small>${T['motion-personality'][m].$description}</small></div>
+    <div class="morph-host"><button class="morph" type="button" data-m="${m}" aria-expanded="false">Send money</button></div>
+    <div class="row"><span class="muted" style="font-size:14px">Switch</span><button class="sw" role="switch" aria-checked="false" aria-label="${label(m)} switch" data-msw="${m}"><i></i></button></div></div>`).join('');
+  document.querySelectorAll('.morph').forEach(setupMorph);
+  document.querySelectorAll('[data-msw]').forEach(b=>setupSwitch(b, T['motion-personality'][b.dataset.msw]));
+}
+function springOf(role){ const s=val(role.spring); return {stiffness:val(s.stiffness),damping:val(s.damping),mass:val(s.mass)}; }
+function setupMorph(btn){
+  const host=btn.parentElement, p=T['motion-personality'][btn.dataset.m];
+  const sp=springOf(p.move);
+  const ctl=getComputedStyle(document.documentElement).getPropertyValue('--r-control').trim();
+  const card=getComputedStyle(document.documentElement).getPropertyValue('--r-sheet').trim();
+  const small={w:150,h:48}, big=()=>({w:host.clientWidth,h:host.clientHeight});
+  let t=0, s;
+  const draw=x=>{ const b=big(); btn.style.width=(small.w+(b.w-small.w)*x)+'px'; btn.style.height=Math.max(40,small.h+(b.h-small.h)*x)+'px';
+    btn.style.borderRadius = x<0.5 ? ctl : card; btn.textContent = x>0.5 ? 'To: Alex · €40.00 — tap to close' : 'Send money'; };
+  draw(0);
+  btn.onclick=()=>{ const open=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',open); if(s)s.stop(); s=spring({from:t,to:open?1:0,...sp,onUpdate:x=>{t=x;draw(x);}}); };
+}
+function setupSwitch(b, p){
+  const knob=b.firstElementChild; let x=0, s;
+  b.onclick=()=>{ const sp=springOf(p.move); const on=b.getAttribute('aria-checked')!=='true'; b.setAttribute('aria-checked',on); if(s)s.stop();
+    s=spring({from:x,to:on?1:0,...sp,onUpdate:v=>{x=v;knob.style.transform=`translateX(${v*24}px)`;}}); };
+}
+/* hero: press feedback + switch use the selected personality */
+document.querySelectorAll('.press').forEach(b=>{
+  let s, x=1;
+  const go=to=>{ const sp=springOf(T['motion-personality'][state.motion].feedback); if(s)s.stop(); s=spring({from:x,to,...sp,onUpdate:v=>{x=v;b.style.transform=`scale(${v})`;}}); };
+  b.addEventListener('pointerdown',()=>go(0.94)); ['pointerup','pointerleave','blur'].forEach(e=>b.addEventListener(e,()=>go(1)));
+});
+setupSwitch($('#hero-card .sw'), {get move(){ return T['motion-personality'][state.motion].move; }});
+
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('#rm-note').hidden=false;
+buildType(); buildSpacing(); buildRound(); buildElev(); buildSurfaces(); buildMotion(); apply();
+</script>
+</body>
+</html>

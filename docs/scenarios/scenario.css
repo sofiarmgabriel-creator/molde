@@ -1,0 +1,40 @@
+/* Layout for the reference scenarios only (not part of the system): the page grid and the side navigation
+   (made of List items). Header, Tab bar and Dialog are the real components. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--surface-page, var(--color-background-page)); background-attachment: fixed; color: var(--color-text-primary); font: var(--type-body-md); }
+h1, h2, h3, p { margin: 0; }
+.stack { display: flex; flex-direction: column; gap: var(--space-stack-md); }
+.stack-sm { display: flex; flex-direction: column; gap: var(--space-stack-sm); }
+.stack-lg { display: flex; flex-direction: column; gap: var(--space-stack-lg); }
+.row { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); align-items: center; }
+.between { display: flex; align-items: center; justify-content: space-between; gap: var(--space-inline-md); }
+.grow { flex: 1; min-width: 0; }
+
+/* App shell: side navigation on desktop, bottom tab bar on phones */
+.app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.app-side { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; gap: var(--space-stack-md); padding: var(--space-inset-lg) var(--space-inset-sm); border-right: 1px solid var(--color-border-subtle); background: var(--surface-bar-bg); -webkit-backdrop-filter: var(--surface-bar-backdrop); backdrop-filter: var(--surface-bar-backdrop); }
+.app-side .brand { padding: 0 var(--space-inset-sm); }
+.app-side .ds-list-item { min-height: 44px; }
+.app-main { min-width: 0; }
+.brand { font: var(--type-heading-sm); font-size: 22px; letter-spacing: var(--type-heading-sm-letter-spacing); }
+.content { width: 100%; max-width: 1080px; margin: 0 auto; padding: var(--space-inset-lg) var(--space-inset-lg) var(--space-stack-xl); }
+
+@media (max-width: 599px) {
+  .app { grid-template-columns: 1fr; }
+  .app-side { display: none; }
+  .content { padding: var(--space-inset-md) var(--space-inset-md) 104px; }
+}
+
+/* Grids */
+.grid { display: grid; gap: var(--space-stack-md); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.span-2 { grid-column: span 2; }
+@media (max-width: 899px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } .span-2 { grid-column: auto; } }
+
+/* A soft "image" made of theme colors, standing in for real photos */
+.art { background: radial-gradient(120% 90% at 15% 20%, var(--color-background-accent-subtle), transparent 60%), radial-gradient(90% 80% at 85% 75%, var(--color-background-primary-subtle), transparent 60%), var(--color-background-subtle); }
+.art-2 { background: radial-gradient(100% 90% at 80% 10%, var(--color-background-primary), transparent 55%), radial-gradient(90% 90% at 10% 90%, var(--color-background-accent), transparent 55%), var(--color-background-primary-subtle); }
+.num { font-variant-numeric: tabular-nums; }

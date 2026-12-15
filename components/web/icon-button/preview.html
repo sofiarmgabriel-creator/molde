@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icon Button Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../build/web/tokens.css">
+<link rel="stylesheet" href="../../../build/web/icons.css">
+<link rel="stylesheet" href="../icon/icon.css">
+<link rel="stylesheet" href="../button/button.css">
+<link rel="stylesheet" href="icon-button.css">
+<style>
+  /* Preview page only (not part of the component) */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-background-page); color: var(--color-text-primary); font: var(--type-body-md); transition: background .3s, color .3s; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 96px; }
+  h1 { font: var(--type-heading-sm); margin: 0; }
+  h2 { font: var(--type-heading-sm); margin: 0 0 4px; }
+  .lead { color: var(--color-text-secondary); margin: 0 0 20px; max-width: 68ch; }
+  section { padding: 32px 0; border-top: 1px solid var(--color-border-subtle); }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-page); border-bottom: 1px solid var(--color-border-subtle); }
+  .bar-in { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .bar .t { flex: 1 1 100%; display: flex; gap: 10px; align-items: baseline; }
+  .bar label { display: flex; flex-direction: column; gap: 2px; font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  select { font: var(--type-body-sm); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+  .matrix { overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 12px 14px; margin-left: -12px; }
+  th { font: var(--type-caption); color: var(--color-text-secondary); text-align: left; white-space: nowrap; }
+  .card { background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); padding: var(--space-inset-md); display: flex; flex-direction: column; gap: var(--space-stack-md); max-width: 420px; }
+  .head { display: flex; align-items: center; gap: var(--space-inline-xs); }
+  .head .title { flex: 1; font: var(--type-label); margin-left: var(--space-inline-xs); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); align-items: center; }
+  .hint { font: var(--type-caption); color: var(--color-text-secondary); }
+  .ds-button.show-hover { background: var(--_bg-hover); }
+  .ds-button.show-focus { outline-color: var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="t"><h1>Icon button</h1><span class="hint">Draft 1 · resize the window under 600px to see the mobile sizes</span></div>
+  <label>Theme<select id="theme">
+    <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
+    <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option></select></label>
+  <label>Mode<select id="mode"><option>light</option><option>dark</option></select></label>
+  <label>Roundness<select id="roundness"><option>sharp</option><option>soft</option><option selected>round</option><option>pill</option></select></label>
+  <label>Icon style<select id="iconStyle"><option value="outline">Outline</option><option value="filled">Filled</option></select></label>
+  <label>Motion<select id="motion"><option value="liquid-weighty">Liquid weighty</option><option value="liquid-silky">Liquid silky</option></select></label>
+</div></div>
+
+<main>
+  <section style="border:0">
+    <h2>Try it</h2>
+    <p class="lead">Press and hold to feel the squash. The heart and star are toggles: press them to select, and the icon fills in. Switch roundness to "pill" to see them become circles.</p>
+    <div class="card">
+      <div class="head">
+        <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Back"><span class="ds-icon ds-button__icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+        <span class="title">Trip to Lisbon</span>
+        <button class="ds-button ds-icon-button toggle" data-variant="ghost" aria-label="Save" aria-pressed="false"><span class="ds-icon ds-button__icon" data-icon="heart" aria-hidden="true"></span></button>
+        <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Share"><span class="ds-icon ds-button__icon" data-icon="share-network" aria-hidden="true"></span></button>
+        <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="More options"><span class="ds-icon ds-button__icon" data-icon="dots-three" aria-hidden="true"></span></button>
+      </div>
+      <span class="hint">4 nights · 2 people</span>
+      <div class="row">
+        <button class="ds-button" data-variant="primary"><span class="ds-button__label">Book now</span></button>
+        <button class="ds-button ds-icon-button toggle" data-variant="secondary" aria-label="Favourite" aria-pressed="true"><span class="ds-icon ds-button__icon" data-icon="star" aria-hidden="true"></span></button>
+        <button class="ds-button ds-icon-button" data-variant="accent" aria-label="Add a traveller"><span class="ds-icon ds-button__icon" data-icon="plus" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Variants × states</h2>
+    <p class="lead">Ghost is the default. Hover and focus are static samples here.</p>
+    <div class="matrix"><table id="states"></table></div>
+  </section>
+
+  <section>
+    <h2>Selected (toggle)</h2>
+    <p class="lead">For on/off actions, with Ghost or Secondary. Selected fills the icon and adds a soft tint, so it's never color alone.</p>
+    <div class="matrix"><table id="toggles"></table></div>
+  </section>
+
+  <section>
+    <h2>Sizes</h2>
+    <p class="lead">32, 40 and 48px square, with 16, 20 and 24px icons. Under 600px wide they grow to 40, 48 and 56, and every one gets a 48×48 tap area.</p>
+    <div class="matrix"><table id="sizes"></table></div>
+  </section>
+</main>
+
+<script type="module">
+  import { enhanceAll } from '../button/button.js';
+  const html = document.documentElement;
+  for (const id of ['theme', 'mode', 'roundness', 'motion', 'iconStyle']) {
+    const s = document.getElementById(id);
+    const apply = () => { html.dataset[id] = s.value; };
+    s.addEventListener('change', apply); apply();
+  }
+  // Danger is a tone on any variant (data-tone="danger")
+  const variants = ['ghost', 'secondary', 'primary', 'accent', 'ghost-danger', 'primary-danger'];
+  const icon = { ghost: 'x', secondary: 'pencil-simple', primary: 'plus', accent: 'sparkle', 'ghost-danger': 'trash', 'primary-danger': 'trash' };
+  const name = { ghost: 'Close', secondary: 'Edit', primary: 'Add', accent: 'Surprise me', 'ghost-danger': 'Remove', 'primary-danger': 'Delete' };
+  const cap = (v) => (v[0].toUpperCase() + v.slice(1)).replace('-danger', ' + Danger');
+  const va = (v) => { const [x, t] = v.split('-'); return `data-variant="${x}"${t ? ` data-tone="${t}"` : ''}`; };
+  const ib = (v, extra = '', size = 'md', ic = icon[v], label = name[v]) => {
+    const cls = extra.includes('class=') ? '' : 'class="ds-button ds-icon-button"';
+    return `<button ${cls} ${extra} ${va(v)} data-size="${size}" aria-label="${label}" tabindex="-1"><span class="ds-icon ds-button__icon" data-icon="${ic}" aria-hidden="true"></span></button>`;
+  };
+  const states = [
+    ['Default', ''], ['Hover', 'class="ds-button ds-icon-button show-hover"'], ['Pressed', 'data-pressed'],
+    ['Focus', 'class="ds-button ds-icon-button show-focus"'], ['Disabled', 'aria-disabled="true"'], ['Loading', 'aria-busy="true"'],
+  ];
+  document.getElementById('states').innerHTML =
+    `<tr><th></th>${states.map(([n]) => `<th>${n}</th>`).join('')}</tr>` +
+    variants.map((v) => `<tr><th>${cap(v)}</th>${states.map(([, a]) => `<td>${ib(v, a)}</td>`).join('')}</tr>`).join('');
+  document.getElementById('toggles').innerHTML =
+    `<tr><th></th><th>Off</th><th>On</th><th>On, disabled</th></tr>` +
+    ['ghost', 'secondary'].map((v) => `<tr><th>${cap(v)}</th>` +
+      `<td>${ib(v, 'aria-pressed="false"', 'md', 'heart', 'Save')}</td>` +
+      `<td>${ib(v, 'aria-pressed="true"', 'md', 'heart', 'Save')}</td>` +
+      `<td>${ib(v, 'aria-pressed="true" aria-disabled="true"', 'md', 'heart', 'Save')}</td></tr>`).join('');
+  document.getElementById('sizes').innerHTML =
+    `<tr><th></th><th>Small</th><th>Medium</th><th>Large</th></tr>` +
+    variants.map((v) => `<tr><th>${cap(v)}</th>${['sm', 'md', 'lg'].map((s) => `<td>${ib(v, '', s)}</td>`).join('')}</tr>`).join('');
+  enhanceAll();
+  document.querySelectorAll('.toggle').forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  }));
+</script>
+</body>
+</html>

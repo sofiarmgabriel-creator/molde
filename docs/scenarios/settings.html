@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings · Scenario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  .narrow { max-width: 720px; }
+  .section-title { font: var(--type-label); color: var(--color-text-secondary); padding: 0 4px; }
+  .profile { display: flex; align-items: center; gap: var(--space-inline-lg); flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="app-side" aria-label="Main">
+    <span class="brand">Liquid</span>
+    <ul class="ds-list">
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Home</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Activity</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Cards</span></span></a></li>
+      <li><a class="ds-list-item" href="#" aria-current="page"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Settings</span></span></a></li>
+    </ul>
+  </nav>
+  <div class="app-main">
+    <header class="ds-header">
+      <div class="ds-header__bar"><h1 class="ds-header__title">Settings</h1></div>
+    </header>
+    <main class="content">
+      <div class="narrow stack-lg">
+        <section class="ds-card" aria-label="Profile">
+          <div class="profile">
+            <span class="ds-avatar" data-size="xl" data-name="Ana Silva" aria-hidden="true"><span class="ds-avatar__status" data-status="online"></span></span>
+            <div class="grow stack-sm" style="gap:2px"><h2 class="ds-heading" data-size="sm">Ana Silva</h2><p class="ds-text" data-role="body-sm" data-tone="secondary">ana.silva@example.com</p></div>
+            <button class="ds-button" data-variant="secondary"><span class="ds-icon ds-button__icon" data-icon="pencil-simple" aria-hidden="true"></span><span class="ds-button__label">Edit profile</span></button>
+          </div>
+        </section>
+
+        <section class="stack-sm" aria-labelledby="s-notif">
+          <h2 class="section-title" id="s-notif">Notifications</h2>
+          <div class="ds-card" style="padding-block:4px">
+            <ul class="ds-list" data-dividers="full">
+              <li><label class="ds-list-item"><span class="ds-list-item__content"><span class="ds-list-item__title">Push notifications</span><span class="ds-list-item__text">Payments, security and account news</span></span><span class="ds-list-item__trail"><span class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" checked data-saves><span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span></span></span></label></li>
+              <li><label class="ds-list-item"><span class="ds-list-item__content"><span class="ds-list-item__title">Email receipts</span></span><span class="ds-list-item__trail"><span class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" checked data-saves><span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span></span></span></label></li>
+              <li><label class="ds-list-item"><span class="ds-list-item__content"><span class="ds-list-item__title">Tips and offers</span></span><span class="ds-list-item__trail"><span class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" data-saves><span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span></span></span></label></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="stack-sm" aria-labelledby="s-look">
+          <h2 class="section-title" id="s-look">Appearance and region</h2>
+          <div class="ds-card stack">
+            <fieldset class="ds-choice-group" id="mode">
+              <legend class="ds-choice-group__legend">Theme<span class="ds-choice-group__hint">This one really changes the page.</span></legend>
+              <label class="ds-choice"><input class="ds-choice__input" type="radio" name="mode" value="system" checked><span class="ds-choice__control" aria-hidden="true"></span><span class="ds-choice__text"><span class="ds-choice__label">Same as my device</span></span></label>
+              <label class="ds-choice"><input class="ds-choice__input" type="radio" name="mode" value="light"><span class="ds-choice__control" aria-hidden="true"></span><span class="ds-choice__text"><span class="ds-choice__label">Light</span></span></label>
+              <label class="ds-choice"><input class="ds-choice__input" type="radio" name="mode" value="dark"><span class="ds-choice__control" aria-hidden="true"></span><span class="ds-choice__text"><span class="ds-choice__label">Dark</span></span></label>
+            </fieldset>
+            <div class="ds-divider" aria-hidden="true"></div>
+            <div class="grid grid-2">
+              <div class="ds-field">
+                <span class="ds-field__label" id="lang-l">Language</span>
+                <button class="ds-input ds-select" type="button" id="lang" aria-labelledby="lang-l" aria-controls="lang-list"><span class="ds-select__value">English</span><span class="ds-icon ds-select__caret" data-icon="caret-down" aria-hidden="true"></span></button>
+                <ul class="ds-popover" id="lang-list" role="listbox" aria-labelledby="lang-l" hidden>
+                  <li class="ds-option" role="option" data-value="en" aria-selected="true"><span class="ds-option__label">English</span></li>
+                  <li class="ds-option" role="option" data-value="pt"><span class="ds-option__label">Português</span></li>
+                  <li class="ds-option" role="option" data-value="es"><span class="ds-option__label">Español</span></li>
+                  <li class="ds-option" role="option" data-value="fr"><span class="ds-option__label">Français</span></li>
+                </ul>
+              </div>
+              <div class="ds-field">
+                <span class="ds-field__label" id="cur-l">Main currency</span>
+                <button class="ds-input ds-select" type="button" id="cur" aria-labelledby="cur-l" aria-controls="cur-list"><span class="ds-select__value">Euro</span><span class="ds-icon ds-select__caret" data-icon="caret-down" aria-hidden="true"></span></button>
+                <ul class="ds-popover" id="cur-list" role="listbox" aria-labelledby="cur-l" hidden>
+                  <li class="ds-option" role="option" data-value="eur" aria-selected="true"><span class="ds-option__label">Euro</span><span class="ds-option__hint">EUR</span></li>
+                  <li class="ds-option" role="option" data-value="usd"><span class="ds-option__label">US dollar</span><span class="ds-option__hint">USD</span></li>
+                  <li class="ds-option" role="option" data-value="gbp"><span class="ds-option__label">British pound</span><span class="ds-option__hint">GBP</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="stack-sm" aria-labelledby="s-sec">
+          <h2 class="section-title" id="s-sec">Security</h2>
+          <div class="ds-card" style="padding-block:4px">
+            <ul class="ds-list" data-dividers style="--list-divider-inset: 60px">
+              <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="lock-simple" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Change password</span><span class="ds-list-item__text">Last changed 3 months ago</span></span><span class="ds-list-item__trail"><span class="ds-icon ds-list-item__chevron" data-icon="caret-right" aria-hidden="true"></span></span></a></li>
+              <li><label class="ds-list-item"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="eye" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Face ID</span><span class="ds-list-item__text">Unlock the app with your face</span></span><span class="ds-list-item__trail"><span class="ds-switch"><input class="ds-switch__input" type="checkbox" role="switch" checked data-saves><span class="ds-switch__track" aria-hidden="true"><span class="ds-switch__thumb"></span></span></span></span></label></li>
+              <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="user" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Signed-in devices</span></span><span class="ds-list-item__trail"><span class="ds-badge" data-size="sm">2</span><span class="ds-icon ds-list-item__chevron" data-icon="caret-right" aria-hidden="true"></span></span></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="stack-sm" aria-labelledby="s-danger">
+          <h2 class="section-title" id="s-danger">Account</h2>
+          <div class="ds-card stack">
+            <div class="between" style="flex-wrap:wrap"><div class="grow stack-sm" style="gap:2px"><span class="ds-text" data-role="label">Close account</span><span class="ds-text" data-role="body-sm" data-tone="secondary">Your balance must be €0.00 first.</span></div>
+              <button class="ds-button" data-variant="secondary" data-tone="danger" data-dialog-open="closeDlg"><span class="ds-icon ds-button__icon" data-icon="trash" aria-hidden="true"></span><span class="ds-button__label">Close account</span></button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+<dialog class="ds-dialog" id="closeDlg" data-size="sm" data-tone="error" data-modal aria-labelledby="closeDlg-t" aria-describedby="closeDlg-d">
+  <div class="ds-dialog__header"><span class="ds-dialog__icon"><span class="ds-icon" data-icon="warning-circle" aria-hidden="true"></span></span><div class="ds-dialog__titles"><h2 class="ds-dialog__title" id="closeDlg-t">Close your account?</h2><p class="ds-dialog__description" id="closeDlg-d">Closing can't be undone.</p></div><button class="ds-button ds-icon-button ds-dialog__close" data-variant="ghost" data-size="sm" type="button" aria-label="Close" data-dialog-close><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button></div>
+  <div class="ds-dialog__body"><p>You still have €12,480.20. Move it to another bank first.</p></div>
+  <div class="ds-dialog__footer">
+    <button class="ds-button" data-variant="secondary" data-dialog-close autofocus><span class="ds-button__label">Keep my account</span></button>
+    <button class="ds-button" data-variant="primary" data-tone="danger" data-dialog-close="close"><span class="ds-button__label">Close account</span></button>
+  </div>
+</dialog>
+<nav class="ds-tabbar" aria-label="Main">
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span>Home</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span>Activity</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span>Cards</a>
+  <a class="ds-tabbar__item" href="#" aria-current="page"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span>Settings</a>
+</nav>
+
+<script type="module">
+  import { showToast } from './scenario.js';
+  const $ = (s) => document.querySelector(s);
+  document.addEventListener('change', (e) => { if (e.target.matches('[data-saves]')) showToast({ message: 'Saved', icon: 'check-circle' }); });
+  document.querySelectorAll('.ds-select').forEach((s) => s.addEventListener('change', () => showToast({ message: 'Saved', icon: 'check-circle' })));
+  // The theme setting really switches light and dark on this page
+  const original = document.documentElement.dataset.mode || 'light';
+  $('#mode').addEventListener('change', (e) => {
+    const v = e.target.value;
+    document.documentElement.dataset.mode = v === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : original) : v;
+  });
+  $('#closeDlg').addEventListener('close', (e) => { if (e.target.returnValue === 'close') showToast({ message: 'Request sent. We\'ll email you the next steps.', icon: 'check-circle' }); });
+</script>
+</body>
+</html>

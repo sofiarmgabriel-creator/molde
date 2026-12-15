@@ -1,0 +1,49 @@
+{
+  "radius": {
+    "$description": "Every corner size available. Themes choose which ones to use through a roundness preset (tokens/options/roundness.json).",
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "2": { "$value": "2px" },
+    "4": { "$value": "4px" },
+    "6": { "$value": "6px" },
+    "8": { "$value": "8px" },
+    "12": { "$value": "12px" },
+    "16": { "$value": "16px" },
+    "20": { "$value": "20px" },
+    "24": { "$value": "24px" },
+    "32": { "$value": "32px" },
+    "40": { "$value": "40px" },
+    "full": { "$value": "9999px", "$description": "Pill or circle." }
+  },
+  "blur": {
+    "$description": "Background blur for glass surfaces.",
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "4": { "$value": "4px" },
+    "8": { "$value": "8px" },
+    "16": { "$value": "16px" },
+    "24": { "$value": "24px" },
+    "40": { "$value": "40px" },
+    "64": { "$value": "64px" }
+  },
+  "shadow": {
+    "$description": "Elevation levels 0–5. Two layers each: a tight one for contact and a soft one for height. Shadow color is tinted per theme later; here it's a neutral dark.",
+    "$type": "shadow",
+    "0": { "$value": [] },
+    "1": { "$value": [
+      { "color": "#0D0B1A14", "offsetX": "0px", "offsetY": "1px", "blur": "2px", "spread": "0px" },
+      { "color": "#0D0B1A0F", "offsetX": "0px", "offsetY": "2px", "blur": "6px", "spread": "0px" } ] },
+    "2": { "$value": [
+      { "color": "#0D0B1A14", "offsetX": "0px", "offsetY": "2px", "blur": "4px", "spread": "0px" },
+      { "color": "#0D0B1A14", "offsetX": "0px", "offsetY": "6px", "blur": "16px", "spread": "-2px" } ] },
+    "3": { "$value": [
+      { "color": "#0D0B1A14", "offsetX": "0px", "offsetY": "4px", "blur": "8px", "spread": "-2px" },
+      { "color": "#0D0B1A1A", "offsetX": "0px", "offsetY": "12px", "blur": "28px", "spread": "-4px" } ] },
+    "4": { "$value": [
+      { "color": "#0D0B1A14", "offsetX": "0px", "offsetY": "6px", "blur": "12px", "spread": "-4px" },
+      { "color": "#0D0B1A1F", "offsetX": "0px", "offsetY": "20px", "blur": "44px", "spread": "-8px" } ] },
+    "5": { "$value": [
+      { "color": "#0D0B1A1A", "offsetX": "0px", "offsetY": "8px", "blur": "16px", "spread": "-4px" },
+      { "color": "#0D0B1A29", "offsetX": "0px", "offsetY": "32px", "blur": "64px", "spread": "-12px" } ] }
+  }
+}

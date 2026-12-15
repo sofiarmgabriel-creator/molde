@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing page · Scenario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: var(--space-inset-lg); }
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--space-stack-xl); align-items: center; padding-block: var(--space-stack-xl); }
+  .hero-art { aspect-ratio: 1; border-radius: calc(var(--radius-card) * 1.5); position: relative; overflow: hidden; }
+  .float { position: absolute; left: 8%; bottom: 10%; right: 18%; }
+  /* Two lines on wide screens, instead of one word alone on the middle line */
+  @media (min-width: 900px) { .hero h1 { font-size: clamp(56px, 6vw, 76px); } }
+  section.block { padding-block: var(--space-stack-xl); }
+  .feature .ds-icon { --_size: 32px; color: var(--color-text-on-primary-subtle); }
+  .feature .badge-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius-card); background: var(--color-background-primary-subtle); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-stack-md); text-align: center; }
+  .stat b { display: block; font: var(--type-heading-lg); letter-spacing: var(--type-heading-lg-letter-spacing); }
+  .quote { font: var(--type-heading-sm); letter-spacing: var(--type-heading-sm-letter-spacing); }
+  .cta { border-radius: calc(var(--radius-card) * 1.5); padding: var(--space-inset-xl); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-stack-lg); align-items: end; }
+  footer.site { border-top: 1px solid var(--color-border-subtle); padding-block: var(--space-stack-lg); }
+  @media (max-width: 899px) { .hero, .cta { grid-template-columns: 1fr; } }
+  @media (max-width: 599px) { .wrap { padding-inline: var(--space-inset-md); } .stats { grid-template-columns: 1fr; } .cta { padding: var(--space-inset-lg); } }
+</style>
+</head>
+<body>
+<header class="ds-header" data-variant="site" style="--header-max-width:1120px">
+  <div class="ds-header__bar">
+    <a class="ds-header__brand" href="#">Studio Lume</a>
+    <nav class="ds-header__nav" aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#">About</a><a href="#">Journal</a></nav>
+    <div class="ds-header__actions">
+      <button class="ds-button" data-variant="primary" data-size="sm"><span class="ds-button__label">Get in touch</span></button>
+      <button class="ds-button ds-icon-button ds-header__menu" data-variant="ghost" aria-label="Menu" data-dialog-open="menu"><span class="ds-icon ds-button__icon" data-icon="list" aria-hidden="true"></span></button>
+    </div>
+  </div>
+</header>
+<dialog class="ds-dialog" data-variant="drawer" id="menu" aria-labelledby="menu-t">
+  <div class="ds-dialog__header"><h2 class="ds-dialog__title" id="menu-t">Menu</h2><button class="ds-button ds-icon-button" data-variant="ghost" data-size="sm" aria-label="Close" data-dialog-close><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button></div>
+  <div class="ds-dialog__body"><nav class="ds-header__nav" aria-label="Main"><a href="#" aria-current="page">Work</a><a href="#">About</a><a href="#">Journal</a><a href="#">Contact</a></nav></div>
+</dialog>
+
+<main>
+  <section class="wrap hero">
+    <div class="stack-lg">
+      <span class="ds-badge" data-tone="accent" style="align-self:flex-start"><span class="ds-badge__dot"></span>Open for 2027 projects</span>
+      <h1 class="ds-heading" data-size="display">Products that feel alive</h1>
+      <p class="ds-text" data-role="body-lg" data-tone="secondary" data-measure="readable">A design studio for fintech and everyday apps. We design calm, honest interfaces with a little bit of magic in how they move.</p>
+      <div class="row">
+        <button class="ds-button" data-variant="primary" data-size="lg"><span class="ds-button__label">See the work</span><span class="ds-icon ds-button__icon" data-icon="arrow-right" aria-hidden="true"></span></button>
+        <button class="ds-button" data-variant="secondary" data-size="lg"><span class="ds-button__label">Book a call</span></button>
+      </div>
+    </div>
+    <div class="hero-art art-2" role="img" aria-label="Abstract shapes in the brand colors">
+      <article class="ds-card float" data-variant="elevated" aria-hidden="true">
+        <div class="between"><span class="ds-text" data-role="label">Payment sent</span><span class="ds-badge" data-size="sm" data-tone="success">Instant</span></div>
+        <span class="ds-heading num" data-size="md">€250.00</span>
+        <div class="row"><span class="ds-avatar" data-size="sm" data-name="Ana Silva"></span><span class="ds-text" data-role="body-sm" data-tone="secondary">to Ana Silva · just now</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="what">
+    <div class="wrap stack-lg">
+      <div class="stack-sm"><span class="ds-text" data-role="label" data-tone="secondary">What we do</span><h2 class="ds-heading" data-size="lg" id="what">Design that holds up in real life</h2></div>
+      <div class="grid grid-3">
+        <article class="ds-card feature"><span class="badge-icon"><span class="ds-icon" data-icon="sparkle" aria-hidden="true"></span></span><h3 class="ds-card__title">Product design</h3><p class="ds-text" data-tone="secondary">From the first sketch to the last pixel, tested with real people.</p></article>
+        <article class="ds-card feature"><span class="badge-icon"><span class="ds-icon" data-icon="star" aria-hidden="true"></span></span><h3 class="ds-card__title">Design systems</h3><p class="ds-text" data-tone="secondary">One set of components, many brands. Like this page.</p></article>
+        <article class="ds-card feature"><span class="badge-icon"><span class="ds-icon" data-icon="heart" aria-hidden="true"></span></span><h3 class="ds-card__title">Motion</h3><p class="ds-text" data-tone="secondary">Movement that explains, never decorates for its own sake.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="work" style="background:var(--color-background-subtle)">
+    <div class="wrap stack-lg">
+      <div class="between"><h2 class="ds-heading" data-size="lg" id="work">Selected work</h2><a class="ds-link" data-variant="standalone" href="#">All projects<span class="ds-icon ds-link__icon" data-icon="arrow-right" aria-hidden="true"></span></a></div>
+      <div class="grid grid-3">
+        <article class="ds-card"><div class="ds-card__media art"></div><header class="ds-card__header"><div class="ds-card__titles"><h3 class="ds-card__title"><a class="ds-card__link" href="#">Sending money abroad</a></h3><p class="ds-card__subtitle">Fintech · 2026</p></div></header><div class="row"><span class="ds-tag">Research</span><span class="ds-tag">App</span></div></article>
+        <article class="ds-card"><div class="ds-card__media art-2"></div><header class="ds-card__header"><div class="ds-card__titles"><h3 class="ds-card__title"><a class="ds-card__link" href="#">A design system for six brands</a></h3><p class="ds-card__subtitle">Platform · 2026</p></div></header><div class="row"><span class="ds-tag">Systems</span><span class="ds-tag">Motion</span></div></article>
+        <article class="ds-card"><div class="ds-card__media art"></div><header class="ds-card__header"><div class="ds-card__titles"><h3 class="ds-card__title"><a class="ds-card__link" href="#">Onboarding in 90 seconds</a></h3><p class="ds-card__subtitle">Banking · 2025</p></div></header><div class="row"><span class="ds-tag">Onboarding</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-label="Results">
+    <div class="stats">
+      <div class="stat"><b class="num">3×</b><span class="ds-text" data-tone="secondary">faster to ship new brands</span></div>
+      <div class="stat"><b class="num">−32%</b><span class="ds-text" data-tone="secondary">drop-off in onboarding</span></div>
+      <div class="stat"><b class="num">AA</b><span class="ds-text" data-tone="secondary">contrast in every theme</span></div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-label="What clients say">
+    <figure class="ds-card stack" style="margin:0;max-width:760px;margin-inline:auto">
+      <blockquote class="quote" style="margin:0">“They turned a scary money flow into something people actually enjoy. Our support tickets halved.”</blockquote>
+      <figcaption class="row"><span class="ds-avatar" data-name="Marta Lopes"></span><span class="stack-sm" style="gap:0"><span class="ds-text" data-role="label">Marta Lopes</span><span class="ds-text" data-role="body-sm" data-tone="secondary">Head of Product, Norte Bank</span></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="block wrap" aria-labelledby="cta">
+    <div class="cta art">
+      <div class="stack-sm"><h2 class="ds-heading" data-size="lg" id="cta">Have a project in mind?</h2><p class="ds-text" data-tone="secondary">Tell us a little. We reply within two days.</p></div>
+      <form class="stack" data-validate novalidate id="contact">
+        <div class="ds-field" data-validate>
+          <label class="ds-field__label" for="email">Your email</label>
+          <div class="ds-input" data-size="lg"><span class="ds-icon" data-icon="paper-plane-tilt" aria-hidden="true"></span><input class="ds-input__field" id="email" type="email" autocomplete="email" required data-error-required="Enter your email" data-error-type="Enter an email like name@example.com"></div>
+        </div>
+        <button class="ds-button" data-variant="primary" data-size="lg" type="submit" style="align-self:flex-start"><span class="ds-button__label">Send</span></button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap between" style="flex-wrap:wrap">
+    <span class="ds-text" data-role="body-sm" data-tone="secondary">© 2026 Studio Lume (a made-up studio)</span>
+    <nav class="row" aria-label="Footer" style="gap:16px"><a class="ds-link" href="#">Instagram</a><a class="ds-link" href="#">LinkedIn</a><a class="ds-link" href="#">Imprint</a></nav>
+  </div>
+</footer>
+
+<script type="module">
+  import { showToast, setLoading } from './scenario.js';
+  document.getElementById('contact').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (document.querySelector('#contact [aria-invalid="true"]')) return;
+    const btn = e.target.querySelector('button[type=submit]');
+    setLoading(btn, true);
+    setTimeout(() => { setLoading(btn, false); e.target.reset(); showToast({ message: 'Thanks! We\'ll be in touch.', icon: 'check-circle' }); }, 1000);
+  });
+</script>
+</body>
+</html>

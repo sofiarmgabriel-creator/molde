@@ -1,0 +1,98 @@
+{
+  "space": {
+    "$description": "Spacing on a 4px grid (2px only for hairline gaps). Token name = size in px.",
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "2": { "$value": "2px" },
+    "4": { "$value": "4px" },
+    "8": { "$value": "8px" },
+    "12": { "$value": "12px" },
+    "16": { "$value": "16px" },
+    "24": { "$value": "24px" },
+    "32": { "$value": "32px" },
+    "48": { "$value": "48px" },
+    "64": { "$value": "64px" },
+    "96": { "$value": "96px" },
+    "128": { "$value": "128px" }
+  },
+  "size": {
+    "$description": "Fixed sizes for icons and touch areas.",
+    "$type": "dimension",
+    "icon": {
+      "sm": { "$value": "16px" },
+      "md": { "$value": "20px" },
+      "lg": { "$value": "24px" },
+      "xl": { "$value": "32px" }
+    },
+    "touch-target": { "$value": "48px", "$description": "Minimum tappable area (PLAN: 48×48)." },
+    "control": {
+      "$description": "Heights of buttons, inputs and other controls. Mobile is taller: fingers are bigger than cursors.",
+      "desktop": { "sm": { "$value": "32px" }, "md": { "$value": "40px" }, "lg": { "$value": "48px" } },
+      "mobile":  { "sm": { "$value": "40px" }, "md": { "$value": "48px" }, "lg": { "$value": "56px" } }
+    },
+    "avatar": {
+      "$description": "Avatar sizes: xs in dense lists and stacks, md in lists, xl on a profile.",
+      "xs": { "$value": "24px" }, "sm": { "$value": "32px" }, "md": { "$value": "40px" }, "lg": { "$value": "56px" }, "xl": { "$value": "80px" }
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "0": { "$value": "0px" },
+    "1": { "$value": "1px" },
+    "1-5": { "$value": "1.5px", "$description": "Icon strokes and soft outlines." },
+    "2": { "$value": "2px" },
+    "3": { "$value": "3px", "$description": "Focus ring." }
+  },
+  "opacity": {
+    "$description": "Percent, as a 0–1 number.",
+    "$type": "number",
+    "0": { "$value": 0 },
+    "4": { "$value": 0.04 },
+    "8": { "$value": 0.08 },
+    "12": { "$value": 0.12 },
+    "16": { "$value": 0.16 },
+    "24": { "$value": 0.24 },
+    "32": { "$value": 0.32 },
+    "48": { "$value": 0.48 },
+    "64": { "$value": 0.64 },
+    "80": { "$value": 0.8 },
+    "100": { "$value": 1 }
+  },
+  "breakpoint": {
+    "$description": "Where the layout changes. Mobile web and the app share the mobile design.",
+    "$type": "dimension",
+    "tablet": { "$value": "600px" },
+    "desktop": { "$value": "1024px" },
+    "wide": { "$value": "1440px" }
+  },
+  "grid": {
+    "mobile": {
+      "columns": { "$type": "number", "$value": 4 },
+      "margin": { "$type": "dimension", "$value": "{space.16}" },
+      "gutter": { "$type": "dimension", "$value": "{space.16}" }
+    },
+    "tablet": {
+      "columns": { "$type": "number", "$value": 8 },
+      "margin": { "$type": "dimension", "$value": "{space.24}" },
+      "gutter": { "$type": "dimension", "$value": "{space.24}" }
+    },
+    "desktop": {
+      "columns": { "$type": "number", "$value": 12 },
+      "margin": { "$type": "dimension", "$value": "{space.32}" },
+      "gutter": { "$type": "dimension", "$value": "{space.24}" },
+      "max-width": { "$type": "dimension", "$value": "1280px" }
+    }
+  },
+  "z-index": {
+    "$description": "Stacking order, so layers never fight.",
+    "$type": "number",
+    "base": { "$value": 0 },
+    "raised": { "$value": 10 },
+    "dropdown": { "$value": 100 },
+    "sticky": { "$value": 200 },
+    "overlay": { "$value": 300 },
+    "modal": { "$value": 400 },
+    "toast": { "$value": 500 },
+    "tooltip": { "$value": 600 }
+  }
+}

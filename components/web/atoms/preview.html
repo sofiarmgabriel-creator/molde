@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Atoms Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../build/web/tokens.css">
+<link rel="stylesheet" href="../../../build/web/icons.css">
+<link rel="stylesheet" href="../utilities.css">
+<link rel="stylesheet" href="../icon/icon.css">
+<link rel="stylesheet" href="../button/button.css">
+<link rel="stylesheet" href="../icon-button/icon-button.css">
+<link rel="stylesheet" href="../typography/text.css">
+<link rel="stylesheet" href="../typography/heading.css">
+<link rel="stylesheet" href="badge.css">
+<link rel="stylesheet" href="tag.css">
+<link rel="stylesheet" href="avatar.css">
+<link rel="stylesheet" href="feedback.css">
+<style>
+  /* Preview page only (not part of the components) */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-background-page); color: var(--color-text-primary); font: var(--type-body-md); transition: background .3s, color .3s; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 96px; }
+  section { padding: 32px 0; border-top: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: var(--space-stack-md); }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-page); border-bottom: 1px solid var(--color-border-subtle); }
+  .bar-in { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .bar .t { flex: 1 1 100%; display: flex; gap: 10px; align-items: baseline; }
+  .bar label { display: flex; flex-direction: column; gap: 2px; font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  .bar select { font: var(--type-body-sm); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-inline-sm); align-items: center; }
+  .matrix { overflow-x: auto; }
+  table { border-collapse: separate; border-spacing: 12px 10px; margin-left: -12px; }
+  th { font: var(--type-caption); color: var(--color-text-secondary); text-align: left; white-space: nowrap; }
+  .card { background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); padding: var(--space-inset-md); display: flex; flex-direction: column; max-width: 440px; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: var(--space-stack-sm); }
+  .tx { display: flex; align-items: center; gap: var(--space-inline-md); padding-block: var(--space-stack-sm); }
+  .tx .who { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .tx .amt { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .lab { font: var(--type-caption); color: var(--color-text-secondary); }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="t"><h1 class="ds-heading" data-size="sm">Small atoms</h1><span class="ds-text" data-role="caption" data-tone="secondary">Draft 1 · Badge, Tag, Avatar, Divider, Spinner, Skeleton</span></div>
+  <label>Theme<select id="theme">
+    <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
+    <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option></select></label>
+  <label>Mode<select id="mode"><option>light</option><option>dark</option></select></label>
+  <label>Roundness<select id="roundness"><option>sharp</option><option>soft</option><option selected>round</option><option>pill</option></select></label>
+  <label>Icon style<select id="iconStyle"><option value="outline">Outline</option><option value="filled">Filled</option></select></label>
+</div></div>
+
+<main>
+  <section style="border:0">
+    <h2 class="ds-heading" data-size="md">In use</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">A recent-activity card: avatars, badges, dividers and the notification count. Press "Reload" to see the skeleton while it loads.</p>
+    <div class="card" id="activity" aria-live="polite">
+      <div class="card-head">
+        <h3 class="ds-heading" data-size="sm">Recent activity</h3>
+        <div class="row">
+          <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Notifications, 3 new"><span class="ds-icon ds-button__icon" data-icon="bell" aria-hidden="true"></span><span class="ds-badge" data-attach data-emphasis="strong" data-tone="error" aria-hidden="true">3</span></button>
+          <button class="ds-button" data-variant="secondary" data-size="sm" id="reload"><span class="ds-button__label">Reload</span></button>
+        </div>
+      </div>
+      <div id="txList"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Badge</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">Shows a status; it can't be pressed. Subtle for lists, strong for the one thing that must catch the eye. Every pair passes 4.5 contrast in all themes.</p>
+    <div class="matrix"><table id="badges"></table></div>
+    <div class="row">
+      <span class="ds-badge" data-tone="success"><span class="ds-icon" data-icon="check" aria-hidden="true"></span>Paid</span>
+      <span class="ds-badge" data-tone="warning"><span class="ds-badge__dot"></span>Pending</span>
+      <span class="ds-badge" data-size="sm" data-tone="primary">New</span>
+      <span class="ds-badge" data-size="sm">Small</span>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Messages, 120 new"><span class="ds-icon ds-button__icon" data-icon="paper-plane-tilt" aria-hidden="true"></span><span class="ds-badge" data-attach data-emphasis="strong" data-tone="primary" aria-hidden="true">99+</span></button>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Updates, something new"><span class="ds-icon ds-button__icon" data-icon="sparkle" aria-hidden="true"></span><span class="ds-badge" data-attach data-emphasis="strong" data-tone="accent" aria-hidden="true"></span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Tag</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">Filters toggle on and off (a check appears, so it's not color alone). Removable tags have their own ✕ button; removing one moves focus to the next.</p>
+    <div class="row" role="group" aria-label="Filter by category" id="filters"></div>
+    <div class="row" id="removable"></div>
+    <div class="row"><span class="ds-tag">Fintech</span><span class="ds-tag"><span class="ds-icon" data-icon="calendar-blank" aria-hidden="true"></span>2026</span><button class="ds-tag" type="button" aria-pressed="false" disabled><span class="ds-icon ds-tag__check" data-icon="check" aria-hidden="true"></span>Disabled</button></div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Avatar</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">Initials when there's no photo; the color comes from the name, so a person always looks the same. People are circles, organizations rounded squares. The last one has a broken photo and falls back to initials.</p>
+    <div class="row">
+      <span class="ds-avatar" data-size="xs" data-name="Ana Silva" role="img" aria-label="Ana Silva"></span>
+      <span class="ds-avatar" data-size="sm" data-name="Ana Silva" role="img" aria-label="Ana Silva"></span>
+      <span class="ds-avatar" data-name="Ana Silva" role="img" aria-label="Ana Silva"></span>
+      <span class="ds-avatar" data-size="lg" data-name="Ana Silva" role="img" aria-label="Ana Silva"></span>
+      <span class="ds-avatar" data-size="xl" data-name="Ana Silva" role="img" aria-label="Ana Silva"></span>
+    </div>
+    <div class="row">
+      <span class="ds-avatar" data-name="Rui Costa" role="img" aria-label="Rui Costa, online"><span class="ds-avatar__status" data-status="online"></span></span>
+      <span class="ds-avatar" data-name="Marta Lopes" role="img" aria-label="Marta Lopes, busy"><span class="ds-avatar__status" data-status="busy"></span></span>
+      <span class="ds-avatar" data-name="Jo Kim" role="img" aria-label="Jo Kim, away"><span class="ds-avatar__status" data-status="away"></span></span>
+      <span class="ds-avatar" role="img" aria-label="Unknown person"><span class="ds-icon" data-icon="user" aria-hidden="true"></span></span>
+      <span class="ds-avatar" data-shape="square" data-name="Lisbon Bank" role="img" aria-label="Lisbon Bank"></span>
+      <span class="ds-avatar" data-shape="square" data-size="lg" data-name="Café Bica" role="img" aria-label="Café Bica"></span>
+      <span class="ds-avatar" data-size="lg" data-name="Broken Photo"><img src="missing-photo.jpg" alt="Broken Photo"></span>
+    </div>
+    <div class="row">
+      <span class="ds-avatar-group" role="img" aria-label="Ana, Rui, Marta, Jo and 3 more">
+        <span class="ds-avatar" data-size="sm" data-name="Ana Silva"></span><span class="ds-avatar" data-size="sm" data-name="Rui Costa"></span>
+        <span class="ds-avatar" data-size="sm" data-name="Marta Lopes"></span><span class="ds-avatar" data-size="sm" data-name="Jo Kim"></span>
+        <span class="ds-avatar" data-size="sm" data-more>+3</span>
+      </span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Divider</h2>
+    <div class="card" style="gap: var(--space-stack-md)">
+      <div class="ds-divider" aria-hidden="true"></div>
+      <div class="ds-divider" data-strong aria-hidden="true"></div>
+      <div class="ds-divider-label">or</div>
+      <div class="row" style="height: var(--size-control-desktop-sm)"><span class="ds-text" data-role="body-sm">Edit</span><span class="ds-divider" data-orientation="vertical" aria-hidden="true"></span><span class="ds-text" data-role="body-sm">Share</span><span class="ds-divider" data-orientation="vertical" aria-hidden="true"></span><span class="ds-text" data-role="body-sm">Delete</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Spinner</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">For short waits of unknown length. It takes the text color. With Reduce motion on, it pulses instead.</p>
+    <div class="row">
+      <span class="ds-spinner" data-size="sm" role="status" aria-label="Loading"></span>
+      <span class="ds-spinner" role="status" aria-label="Loading"></span>
+      <span class="ds-spinner" data-size="lg" role="status" aria-label="Loading"></span>
+      <span class="ds-spinner" data-size="xl" role="status" aria-label="Loading"></span>
+      <span class="ds-text" data-tone="info" style="display:inline-flex;gap:8px;align-items:center"><span class="ds-spinner" data-size="sm" aria-hidden="true"></span>Checking your IBAN…</span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Skeleton</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">The shape of what's coming, with a soft sweep. Text lines are as tall as the text; the last line is shorter.</p>
+    <div class="card" aria-busy="true" aria-label="Loading profile" style="gap: var(--space-stack-md)">
+      <div class="row" style="flex-wrap:nowrap"><span class="ds-skeleton" data-shape="circle" data-size="lg" aria-hidden="true"></span>
+        <span class="ds-skeleton-lines" aria-hidden="true"><span class="ds-skeleton" style="width:50%"></span><span class="ds-skeleton ds-text" data-role="body-sm"></span></span></div>
+      <span class="ds-skeleton" data-shape="rect" style="aspect-ratio: 16 / 9" aria-hidden="true"></span>
+      <span class="ds-skeleton-lines ds-text" aria-hidden="true"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton"></span></span>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+  import { enhanceAll } from '../button/button.js';
+  import { enhanceAvatars } from './avatar.js';
+  const html = document.documentElement;
+  for (const id of ['theme', 'mode', 'roundness', 'iconStyle']) {
+    const s = document.getElementById(id);
+    const apply = () => { html.dataset[id] = s.value; };
+    s.addEventListener('change', apply); apply();
+  }
+
+  // Badges matrix
+  const tones = ['neutral', 'primary', 'accent', 'success', 'warning', 'error', 'info'];
+  const words = { neutral: 'Draft', primary: 'New', accent: 'Featured', success: 'Paid', warning: 'Pending', error: 'Failed', info: 'Scheduled' };
+  document.getElementById('badges').innerHTML =
+    `<tr><th></th>${tones.map((t) => `<th>${t[0].toUpperCase() + t.slice(1)}</th>`).join('')}</tr>` +
+    ['subtle', 'strong'].map((e) => `<tr><th>${e[0].toUpperCase() + e.slice(1)}</th>${tones.map((t) =>
+      `<td><span class="ds-badge" data-tone="${t}" ${e === 'strong' ? 'data-emphasis="strong"' : ''}>${words[t]}</span></td>`).join('')}</tr>`).join('');
+
+  // Tags
+  const filters = ['All', 'Food', 'Travel', 'Bills', 'Shopping'];
+  document.getElementById('filters').innerHTML = filters.map((f, i) =>
+    `<button class="ds-tag" type="button" aria-pressed="${i === 1}"><span class="ds-icon ds-tag__check" data-icon="check" aria-hidden="true"></span>${f}</button>`).join('');
+  document.querySelectorAll('#filters .ds-tag').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
+  const removable = document.getElementById('removable');
+  removable.innerHTML = ['Lisbon', 'Porto', 'Madrid', 'Paris'].map((c) =>
+    `<span class="ds-tag">${c}<button class="ds-tag__remove" type="button" aria-label="Remove ${c}"><span class="ds-icon" data-icon="x" aria-hidden="true"></span></button></span>`).join('');
+  removable.addEventListener('click', (e) => {
+    const btn = e.target.closest('.ds-tag__remove'); if (!btn) return;
+    const tag = btn.closest('.ds-tag');
+    const next = tag.nextElementSibling || tag.previousElementSibling;
+    tag.remove();
+    (next?.querySelector('.ds-tag__remove') || document.getElementById('filters').lastElementChild).focus();
+  });
+
+  // Activity card, with a skeleton while "loading"
+  const tx = [
+    ['Ana Silva', 'Dinner on Friday', '−€42.50', 'success', 'Paid'],
+    ['Café Bica', 'Card payment', '−€3.20', 'warning', 'Pending', true],
+    ['Rui Costa', 'Rent share', '+€450.00', 'success', 'Received'],
+  ];
+  const list = document.getElementById('txList');
+  const real = () => tx.map(([n, d, a, tone, s, org], i) =>
+    `${i ? '<div class="ds-divider" data-inset aria-hidden="true"></div>' : ''}<div class="tx">
+      <span class="ds-avatar" data-name="${n}" ${org ? 'data-shape="square"' : ''} aria-hidden="true"></span>
+      <span class="who"><span class="ds-text" data-role="label" data-lines="1">${n}</span><span class="ds-text" data-role="body-sm" data-tone="secondary" data-lines="1">${d}</span></span>
+      <span class="amt"><span class="ds-text" data-role="label" data-numeric="tabular">${a}</span><span class="ds-badge" data-size="sm" data-tone="${tone}">${s}</span></span></div>`).join('');
+  const skeleton = () => tx.map((_, i) =>
+    `${i ? '<div class="ds-divider" data-inset aria-hidden="true"></div>' : ''}<div class="tx" aria-hidden="true"><span class="ds-skeleton" data-shape="circle"></span>
+      <span class="who"><span class="ds-skeleton-lines"><span class="ds-skeleton ds-text" data-role="label" style="width:60%"></span><span class="ds-skeleton ds-text" data-role="body-sm" style="width:40%"></span></span></span></div>`).join('');
+  const load = () => {
+    list.parentElement.setAttribute('aria-busy', 'true');
+    list.innerHTML = skeleton();
+    setTimeout(() => { list.innerHTML = real(); enhanceAvatars(list); list.parentElement.removeAttribute('aria-busy'); }, 1600);
+  };
+  document.getElementById('reload').addEventListener('click', load);
+  list.innerHTML = real();
+  enhanceAvatars();
+  enhanceAll();
+</script>
+</body>
+</html>

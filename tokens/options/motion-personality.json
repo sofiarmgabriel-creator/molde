@@ -1,0 +1,29 @@
+{
+  "$description": "Theme setting: motion personality. Default: liquid-weighty (your pick, 2026-12-02). Both are versions of your direction 'liquid that knows where it's going'; you'll choose by testing them on real components. Components only ask for a role (motion.move, motion.feedback…).",
+  "motion-personality": {
+    "liquid-silky": {
+      "$description": "Light and silky: glides and dissolves into place, no bounce.",
+      "move": { "$description": "Things changing place or size.", "spring": { "$value": "{spring.smooth}" } },
+      "feedback": { "$description": "Press, toggle, check.", "spring": { "$value": "{spring.snappy}" } },
+      "morph": { "$description": "Button → sheet, card → page.", "duration": { "$type": "duration", "$value": "{duration.500}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.liquid}" } },
+      "celebrate": { "spring": { "$value": "{spring.settle}" } },
+      "stagger": { "$type": "duration", "$value": "{stagger.normal}" }
+    },
+    "liquid-weighty": {
+      "$description": "Heavy, like mercury: flows, then lands with a small bounce.",
+      "move": { "spring": { "$value": "{spring.settle}" } },
+      "feedback": { "spring": { "$value": "{spring.snappy}" } },
+      "morph": { "duration": { "$type": "duration", "$value": "{duration.400}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.liquid}" } },
+      "celebrate": { "spring": { "$value": "{spring.bouncy}" } },
+      "stagger": { "$type": "duration", "$value": "{stagger.loose}" }
+    },
+    "reduced": {
+      "$description": "When the person turns on Reduce motion: no movement, quick fades only. State changes still show (color, icon), so feedback never disappears.",
+      "move": { "duration": { "$type": "duration", "$value": "{duration.0}" } },
+      "feedback": { "duration": { "$type": "duration", "$value": "{duration.100}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" } },
+      "morph": { "duration": { "$type": "duration", "$value": "{duration.150}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" } },
+      "celebrate": { "duration": { "$type": "duration", "$value": "{duration.200}" } },
+      "stagger": { "$type": "duration", "$value": "{duration.0}" }
+    }
+  }
+}

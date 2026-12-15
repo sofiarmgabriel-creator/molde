@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typography Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../build/web/tokens.css">
+<link rel="stylesheet" href="../../../build/web/icons.css">
+<link rel="stylesheet" href="../utilities.css">
+<link rel="stylesheet" href="../icon/icon.css">
+<link rel="stylesheet" href="text.css">
+<link rel="stylesheet" href="heading.css">
+<link rel="stylesheet" href="link.css">
+<style>
+  /* Preview page only (not part of the components) */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-background-page); color: var(--color-text-primary); font: var(--type-body-md); transition: background .3s, color .3s; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 96px; }
+  section { padding: 32px 0; border-top: 1px solid var(--color-border-subtle); display: flex; flex-direction: column; gap: var(--space-stack-md); }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-page); border-bottom: 1px solid var(--color-border-subtle); }
+  .bar-in { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .bar .t { flex: 1 1 100%; display: flex; gap: 10px; align-items: baseline; }
+  .bar label { display: flex; flex-direction: column; gap: 2px; font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  select { font: var(--type-body-sm); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+  .spec { display: grid; grid-template-columns: 140px 1fr; gap: var(--space-stack-sm) var(--space-inline-lg); align-items: baseline; }
+  .spec > .tag { font: var(--type-caption); color: var(--color-text-secondary); font-family: var(--font-family-mono); }
+  .card { background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); padding: var(--space-inset-lg); display: flex; flex-direction: column; gap: var(--space-stack-sm); max-width: 380px; }
+  .inverse { background: var(--color-background-inverse); padding: var(--space-inset-sm) var(--space-inset-md); border-radius: var(--radius-small); }
+  .money { display: grid; grid-template-columns: auto auto; gap: 4px 32px; justify-content: start; }
+  @media (max-width: 599px) { .spec { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="t"><h1 class="ds-heading" data-size="sm">Text, Heading &amp; Link</h1><span class="ds-text" data-role="caption" data-tone="secondary">Draft 1 · resize under 600px to see the mobile type scale</span></div>
+  <label>Theme<select id="theme">
+    <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
+    <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option></select></label>
+  <label>Mode<select id="mode"><option>light</option><option>dark</option></select></label>
+  <label>Roundness<select id="roundness"><option>sharp</option><option>soft</option><option selected>round</option><option>pill</option></select></label>
+</div></div>
+
+<main>
+  <section style="border:0">
+    <h2 class="ds-heading" data-size="md">In use</h2>
+    <div class="card">
+      <span class="ds-text" data-role="caption" data-tone="secondary">Case study · 6 min read</span>
+      <h3 class="ds-heading">Redesigning how people send money abroad</h3>
+      <p class="ds-text" data-tone="secondary" data-lines="2">Fees were hidden until the last step, so one in three people gave up. We moved the total to the first screen and tested it with forty customers in three countries.</p>
+      <a class="ds-link" data-variant="standalone" href="#">Read the case study<span class="ds-icon ds-link__icon" data-icon="arrow-right" aria-hidden="true"></span></a>
+    </div>
+    <p class="ds-text" data-measure="readable">Everything you send is protected. Read the <a class="ds-link" href="#">pricing guide</a> to see exactly what each transfer costs, or check the icons we use at <a class="ds-link" href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor Icons<span class="ds-icon ds-link__icon" data-icon="arrow-square-out" aria-hidden="true"></span><span class="ds-visually-hidden">(opens in a new tab)</span></a>.</p>
+    <p class="ds-text" data-role="body-sm" data-tone="error">That IBAN doesn't look right. Check the country code, or <a class="ds-link" data-tone="inherit" href="#">find your IBAN</a>.</p>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Heading sizes</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">Level (h1–h6) is the page outline; size is the look. Without a size, it follows the level. Long headings wrap into balanced lines.</p>
+    <div class="spec">
+      <span class="tag">display</span><p class="ds-heading" data-size="display" role="presentation">Liquid</p>
+      <span class="tag">lg</span><p class="ds-heading" data-size="lg" role="presentation">Total balance</p>
+      <span class="tag">md</span><p class="ds-heading" data-size="md" role="presentation">Recent activity</p>
+      <span class="tag">sm</span><p class="ds-heading" data-size="sm" role="presentation">Card details and limits for this month</p>
+      <span class="tag">secondary</span><p class="ds-heading" data-size="sm" data-tone="secondary" role="presentation">Eyebrow or subtitle</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Text roles</h2>
+    <div class="spec">
+      <span class="tag">body-lg</span><p class="ds-text" data-role="body-lg" data-measure="readable">An intro paragraph that sets the scene before the details.</p>
+      <span class="tag">body-md</span><p class="ds-text" data-measure="readable">Almost all reading text. Comfortable for long paragraphs, with generous line height.</p>
+      <span class="tag">body-sm</span><p class="ds-text" data-role="body-sm">Secondary details, dense lists and table cells.</p>
+      <span class="tag">label</span><p class="ds-text" data-role="label">Account holder</p>
+      <span class="tag">caption</span><p class="ds-text" data-role="caption">Updated 2 minutes ago</p>
+      <span class="tag">code</span><p class="ds-text" data-role="code">PT50 0002 0123 1234 5678 9015 4</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Tones</h2>
+    <div class="spec">
+      <span class="tag">primary</span><p class="ds-text">Main text</p>
+      <span class="tag">secondary</span><p class="ds-text" data-tone="secondary">Supporting text and hints</p>
+      <span class="tag">disabled</span><p class="ds-text" data-tone="disabled">Not available right now</p>
+      <span class="tag">success</span><p class="ds-text" data-tone="success">Payment sent</p>
+      <span class="tag">warning</span><p class="ds-text" data-tone="warning">Your card expires next month</p>
+      <span class="tag">error</span><p class="ds-text" data-tone="error">That IBAN doesn't look right</p>
+      <span class="tag">info</span><p class="ds-text" data-tone="info">Transfers arrive within one day</p>
+      <span class="tag">inverse</span><p class="ds-text inverse" data-tone="inverse">Text on an inverse background</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Options</h2>
+    <div class="spec">
+      <span class="tag">lines="1"</span><p class="ds-text" data-lines="1" style="max-width:260px">A long title that doesn't fit on a single line in this card</p>
+      <span class="tag">lines="2"</span><p class="ds-text" data-lines="2" style="max-width:260px">A longer description that is cut after the second line, so cards in a grid all stay the same height.</p>
+      <span class="tag">tabular</span>
+      <div class="money">
+        <span class="ds-text" data-tone="secondary">Default</span><span class="ds-text" data-tone="secondary">Tabular</span>
+        <span class="ds-text">€1,111.11</span><span class="ds-text" data-numeric="tabular">€1,111.11</span>
+        <span class="ds-text">€8,808.80</span><span class="ds-text" data-numeric="tabular">€8,808.80</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="ds-heading" data-size="md">Links</h2>
+    <p class="ds-text" data-tone="secondary" data-measure="readable">Hover to thicken the underline, press for the tint, Tab for the focus ring. Inline links are always underlined, so they're never color alone.</p>
+    <div class="spec">
+      <span class="tag">inline</span><p class="ds-text">Read the <a class="ds-link" href="#">pricing guide</a> first.</p>
+      <span class="tag">standalone</span><p class="ds-text"><a class="ds-link" data-variant="standalone" href="#">See all transactions<span class="ds-icon ds-link__icon" data-icon="arrow-right" aria-hidden="true"></span></a></p>
+      <span class="tag">external</span><p class="ds-text"><a class="ds-link" href="https://phosphoricons.com" target="_blank" rel="noopener">Phosphor Icons<span class="ds-icon ds-link__icon" data-icon="arrow-square-out" aria-hidden="true"></span><span class="ds-visually-hidden">(opens in a new tab)</span></a></p>
+      <span class="tag">inherit</span><p class="ds-text" data-tone="error">Something went wrong. <a class="ds-link" data-tone="inherit" href="#">Try again</a></p>
+      <span class="tag">in a caption</span><p class="ds-text" data-role="caption" data-tone="secondary">By continuing you accept the <a class="ds-link" href="#">terms</a>.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+  const html = document.documentElement;
+  for (const id of ['theme', 'mode', 'roundness']) {
+    const s = document.getElementById(id);
+    const apply = () => { html.dataset[id] = s.value; };
+    s.addEventListener('change', apply); apply();
+  }
+  document.querySelectorAll('a[href="#"]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "$description": "Theme setting: roundness. A theme picks one preset. Components only ever ask for a role (e.g. radius.control), never a number.",
+  "roundness": {
+    "sharp": {
+      "$description": "Crisp, editorial, precise.",
+      "small": { "$type": "dimension", "$value": "{radius.2}" },
+      "control": { "$type": "dimension", "$value": "{radius.4}" },
+      "card": { "$type": "dimension", "$value": "{radius.6}" },
+      "sheet": { "$type": "dimension", "$value": "{radius.8}" }
+    },
+    "soft": {
+      "$description": "Friendly but structured.",
+      "small": { "$type": "dimension", "$value": "{radius.6}" },
+      "control": { "$type": "dimension", "$value": "{radius.12}" },
+      "card": { "$type": "dimension", "$value": "{radius.16}" },
+      "sheet": { "$type": "dimension", "$value": "{radius.24}" }
+    },
+    "round": {
+      "$description": "Like most of your moodboard: generous, calm, touchable.",
+      "small": { "$type": "dimension", "$value": "{radius.8}" },
+      "control": { "$type": "dimension", "$value": "{radius.16}" },
+      "card": { "$type": "dimension", "$value": "{radius.24}" },
+      "sheet": { "$type": "dimension", "$value": "{radius.32}" }
+    },
+    "pill": {
+      "$description": "Fully rounded controls, very soft cards. The most playful.",
+      "small": { "$type": "dimension", "$value": "{radius.12}" },
+      "control": { "$type": "dimension", "$value": "{radius.full}" },
+      "card": { "$type": "dimension", "$value": "{radius.32}" },
+      "sheet": { "$type": "dimension", "$value": "{radius.40}" }
+    }
+  }
+}

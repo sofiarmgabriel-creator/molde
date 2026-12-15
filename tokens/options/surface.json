@@ -1,0 +1,262 @@
+{
+  "$description": "Theme setting: surface style. Describes the MATERIAL of a raised surface (card, sheet, menu). Colors come from the theme's palette; these are the physical properties. Every style has a 'reduced' fallback for Reduce transparency / high contrast / low-power devices, which is always solid and readable.",
+  "surface": {
+    "flat": {
+      "$description": "Solid color, thin edge, no shadow: exactly the look before surfaces existed. The baseline and the default.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.100}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.0}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.12}"
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.1}"
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "$css": {
+        "elevation": "0 0 0 transparent"
+      }
+    },
+    "glass": {
+      "$description": "Frosted, translucent, with a light top edge. Needs something behind it to look like glass.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.48}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.24}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.48}",
+        "$description": "Border is drawn in white: the glass edge catching light."
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.64}"
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.3}"
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.4}"
+      },
+      "$css": {
+        "edge-color": "var(--color-white)",
+        "page": "radial-gradient(60% 50% at 12% 8%, var(--color-background-primary-subtle), transparent 70%), radial-gradient(50% 45% at 90% 20%, var(--color-background-accent-subtle), transparent 70%), radial-gradient(70% 60% at 60% 100%, var(--color-background-info-subtle), transparent 70%), var(--color-background-page)",
+        "field-extra": "inset 0 1px 0 var(--_light), inset 0 -1px 0 var(--_ink-soft), 0 4px 12px -6px var(--_ink-soft)",
+        "secondary-fill": "color-mix(in srgb, var(--color-background-surface) 55%, transparent)",
+        "button-extra": "inset 0 0 0 1px color-mix(in srgb, var(--color-white) calc(30% * var(--_light-k, 1)), transparent), 0 8px 20px -10px var(--_ink-soft)",
+        "button-pressed-extra": "inset 0 2px 6px -2px var(--_ink-soft)",
+        "button-sheen-x": "linear-gradient(180deg, color-mix(in srgb, var(--color-white) calc(28% * var(--_light-k, 1)), transparent), transparent 50%)"
+      }
+    },
+    "clay": {
+      "$description": "Soft, puffy 3D: inner light on top, inner shade on the bottom, big soft shadow.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.100}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.0}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.0}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.64}"
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.16}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.4}"
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "$css": {
+        "glow": "inset 0 6px 10px -6px var(--_light)",
+        "field-extra": "inset 0 5px 9px -4px var(--_ink-soft), inset 0 -4px 8px -5px var(--_light)",
+        "button-extra": "inset 0 7px 10px -5px var(--_btn-light), inset 0 -7px 10px -5px var(--_ink-soft), 0 10px 18px -8px var(--_ink-soft)",
+        "button-pressed-extra": "inset 0 5px 9px -3px var(--_ink-soft)",
+        "secondary-fill": "var(--color-background-surface)"
+      }
+    },
+    "soft": {
+      "$description": "Neumorphic: same color as the background, shaped only by light and shade. PLAN rule: interactive elements always get a clear border.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.100}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.0}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.8}"
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.80}",
+        "$description": "Light shadow, top-left."
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.2}",
+        "$description": "Dark shadow, bottom-right."
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "$css": {
+        "fill-color": "var(--color-background-page)",
+        "fill-color-raised": "var(--color-background-page)",
+        "glow": "-6px -6px 14px var(--_light)",
+        "field-extra": "inset 4px 4px 8px var(--_ink-soft), inset -4px -4px 8px var(--_light)",
+        "button-extra": "-6px -6px 14px var(--_light), 6px 6px 14px var(--_ink-soft)",
+        "button-pressed-extra": "inset 4px 4px 8px var(--_ink-soft), inset -4px -4px 8px var(--_light)",
+        "secondary-fill": "var(--color-background-page)"
+      }
+    },
+    "skeuo": {
+      "$description": "Real-material feel: gradient fill, crisp bevel, texture.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.100}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.0}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.24}"
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.80}"
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.12}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.2}"
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.8}"
+      },
+      "$css": {
+        "sheen": "linear-gradient(180deg, color-mix(in srgb, var(--color-white) calc(12% * var(--_light-k, 1)), transparent), transparent 55%)",
+        "field-extra": "inset 0 3px 5px -1px var(--_ink-soft), inset 0 1px 0 var(--_ink-soft)",
+        "button-extra": "inset 0 -3px 0 var(--_ink-soft), 0 1px 0 var(--_ink-soft), 0 3px 6px -2px var(--_ink-soft)",
+        "button-pressed-extra": "inset 0 3px 6px var(--_ink-soft)",
+        "button-sheen-x": "linear-gradient(180deg, color-mix(in srgb, var(--color-white) calc(34% * var(--_light-k, 1)), transparent), transparent 55%)",
+        "secondary-fill": "var(--color-background-surface)"
+      }
+    },
+    "reduced": {
+      "$description": "The safe fallback every style switches to when the person asks for less transparency or more contrast.",
+      "fill-opacity": {
+        "$type": "number",
+        "$value": "{opacity.100}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.0}"
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": "{border-width.1}"
+      },
+      "border-opacity": {
+        "$type": "number",
+        "$value": "{opacity.32}"
+      },
+      "highlight-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "inner-shadow-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      },
+      "elevation": {
+        "$type": "shadow",
+        "$value": "{shadow.1}"
+      },
+      "grain-opacity": {
+        "$type": "number",
+        "$value": "{opacity.0}"
+      }
+    },
+    "$description": "Material properties per style. $css holds the few extra touches written as CSS (glass's bright edge and aurora page, soft's double shadow, skeuo's sheen); components/web/surface.css turns all of it into the roles components use."
+  },
+  "aurora": {
+    "$description": "Optional static gradient background for any surface style. Still, not animated (you said no to ambient motion).",
+    "enabled": {
+      "$type": "boolean",
+      "$value": false
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "font-family": {
+    "$description": "Which font does which job. Default for now; fonts are a theme setting, so a theme can point these elsewhere.",
+    "display": { "$type": "fontFamily", "$value": "{font-family.syne}" },
+    "text": { "$type": "fontFamily", "$value": "{font-family.dm-sans}" }
+  }
+}

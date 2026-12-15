@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Send money · Scenario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  /* Scenario layout only: the form on the left, the summary on the right (desktop) */
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-stack-lg); align-items: start; }
+  .aside { position: sticky; top: 88px; }
+  /* The main action keeps one width while its label changes (Send → Send €1,250.00) */
+  #next { min-width: 12rem; }
+  @media (max-width: 599px) { #next { min-width: 0; } }
+  .step[hidden] { display: none; }
+  .step { animation: step-in var(--duration-300) var(--easing-liquid); }
+  @keyframes step-in { from { opacity: 0; transform: translateX(16px); } }
+  @media (prefers-reduced-motion: reduce) { .step { animation: none; } }
+  @media (max-width: 899px) { .flow { grid-template-columns: 1fr; } .aside { display: none; } }
+</style>
+</head>
+<body>
+<header class="ds-header">
+  <div class="ds-header__bar">
+    <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Close" data-tooltip><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button>
+    <div class="stack-sm" style="flex:1;min-width:0;gap:2px"><span class="ds-text" data-role="label">Send money</span><span class="ds-text" data-role="caption" data-tone="secondary" id="stepText">Step 1 of 2 · Recipient</span></div>
+  </div>
+</header>
+
+<main class="content">
+  <div class="flow" id="flow">
+    <div class="stack-lg">
+      <!-- Steps only when the flow has 3+ steps (phones, where Review is its own step) -->
+      <ol class="ds-steps" data-variant="bar" aria-label="Send money" id="steps" hidden>
+        <li class="ds-step"><span class="ds-step__marker">1</span><span class="ds-step__label">Recipient</span></li>
+        <li class="ds-step"><span class="ds-step__marker">2</span><span class="ds-step__label">Amount</span></li>
+        <li class="ds-step"><span class="ds-step__marker">3</span><span class="ds-step__label">Review</span></li>
+      </ol>
+
+      <!-- Step 1: who -->
+      <section class="step stack" id="step1" aria-labelledby="h1">
+        <h1 class="ds-heading" data-size="md" id="h1">Who are you sending to?</h1>
+        <section class="ds-card" style="padding-block:8px" aria-label="Add someone new">
+          <ul class="ds-list">
+            <li><button class="ds-list-item" type="button" data-dialog-open="newRecipient">
+              <span class="ds-list-item__lead"><span class="ds-avatar" data-tone="primary" aria-hidden="true"><span class="ds-icon" data-icon="plus" aria-hidden="true"></span></span></span>
+              <span class="ds-list-item__content"><span class="ds-list-item__title">New recipient</span><span class="ds-list-item__text">Add a name and IBAN</span></span>
+            </button></li>
+          </ul>
+        </section>
+        <!-- Search sits with the list it filters -->
+        <section class="ds-card" style="padding-bottom:8px;margin-top:calc(var(--space-stack-lg) - var(--space-stack-md))" aria-labelledby="savedTitle">
+          <div class="ds-list-header"><h2 class="ds-list-header__title" id="savedTitle">Saved</h2><span class="ds-list-header__meta" id="savedCount"></span></div>
+          <div class="ds-search">
+            <div class="ds-input">
+              <span class="ds-icon" data-icon="magnifying-glass" aria-hidden="true"></span>
+              <input class="ds-input__field" type="search" id="search" aria-label="Search saved recipients" placeholder="Search name or IBAN" autocomplete="off">
+            </div>
+          </div>
+          <ul class="ds-list" data-dividers id="recipients" aria-labelledby="savedTitle"></ul>
+          <div class="ds-empty" data-size="sm" data-tone="neutral" id="noMatch" hidden>
+            <span class="ds-empty__art"><span class="ds-icon" data-icon="magnifying-glass" aria-hidden="true"></span></span>
+            <h3 class="ds-empty__title" id="noMatchTitle">No one matches that</h3>
+            <p class="ds-empty__text">Check the spelling, or add them as a new recipient.</p>
+            <div class="ds-empty__actions"><button class="ds-button" data-variant="secondary" data-size="sm" type="button" data-dialog-open="newRecipient"><span class="ds-icon ds-button__icon" data-icon="plus" aria-hidden="true"></span><span class="ds-button__label">New recipient</span></button></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- Step 2: how much. Desktop: this step sends (the summary on the right is the review). Phones: it goes to Review. -->
+      <form class="step ds-form" id="step2" aria-labelledby="h2" data-validate hidden novalidate>
+        <h1 class="ds-heading" data-size="md" id="h2" style="margin-bottom:calc(var(--space-stack-md) - var(--space-stack-lg))">How much?</h1>
+        <section class="ds-form__section" aria-label="Amount and speed">
+          <div class="ds-form__row">
+            <div class="ds-field" data-validate>
+              <label class="ds-field__label" for="amount">Amount</label>
+              <div class="ds-input" data-size="lg"><span class="ds-input__affix" id="sym">€</span>
+                <input class="ds-input__field num" id="amount" inputmode="decimal" autocomplete="transaction-amount" required pattern="^\d{1,7}([.,]\d{1,2})?$"
+                  data-error-required="Enter an amount" data-error-pattern="Use numbers only, like 250.00" aria-describedby="amount-hint"></div>
+              <div class="ds-field__footer"><p class="ds-field__hint" id="amount-hint">Balance: €12,480.20</p></div>
+            </div>
+            <div class="ds-field">
+              <span class="ds-field__label" id="cur-label">Currency</span>
+              <button class="ds-input ds-select" data-size="lg" type="button" id="cur" aria-labelledby="cur-label" aria-controls="cur-list"><span class="ds-select__value">Euro</span><span class="ds-icon ds-select__caret" data-icon="caret-down" aria-hidden="true"></span></button>
+              <ul class="ds-popover" id="cur-list" role="listbox" aria-labelledby="cur-label" hidden>
+                <li class="ds-option" role="option" data-value="€" aria-selected="true"><span class="ds-option__label">Euro</span><span class="ds-option__hint">EUR</span></li>
+                <li class="ds-option" role="option" data-value="$"><span class="ds-option__label">US dollar</span><span class="ds-option__hint">USD</span></li>
+                <li class="ds-option" role="option" data-value="£"><span class="ds-option__label">British pound</span><span class="ds-option__hint">GBP</span></li>
+              </ul>
+            </div>
+          </div>
+          <fieldset class="ds-field">
+            <legend class="ds-field__label">Speed</legend>
+            <div class="ds-segmented" role="radiogroup" aria-label="Speed" data-fill>
+              <label class="ds-segment"><input class="ds-segment__input" type="radio" name="speed" value="standard" checked>Standard · free</label>
+              <label class="ds-segment"><input class="ds-segment__input" type="radio" name="speed" value="instant">Instant · €1.00</label>
+            </div>
+            <div class="ds-field__footer"><p class="ds-field__hint" id="speedHint">Arrives tomorrow</p></div>
+          </fieldset>
+          <!-- The warning sits where the choice is made -->
+          <div class="ds-alert" data-tone="warning" id="instantWarn" role="status" hidden>
+            <span class="ds-icon ds-alert__icon" data-icon="warning" aria-hidden="true"></span>
+            <div class="ds-alert__body"><p class="ds-alert__title">Instant transfers can't be cancelled</p><p class="ds-alert__message">Make sure the IBAN is right before you send.</p></div>
+          </div>
+        </section>
+        <section class="ds-form__section" aria-label="Note">
+          <div class="ds-field">
+            <label class="ds-field__label" for="note">Note to recipient <span class="ds-field__optional">(optional)</span></label>
+            <div class="ds-input" data-multiline><textarea class="ds-input__field" id="note" rows="2" maxlength="140" placeholder="e.g. Dinner on Friday"></textarea></div>
+            <div class="ds-field__footer"><span class="ds-field__counter" aria-hidden="true"></span></div>
+          </div>
+        </section>
+      </form>
+
+      <!-- Step 3 (phones only): review, because there's no room for the summary next to the form -->
+      <section class="step stack" id="step3" aria-labelledby="h3" hidden>
+        <h1 class="ds-heading" data-size="md" id="h3">Check and send</h1>
+        <article class="ds-card" data-variant="highlight"><dl class="ds-summary" data-dividers id="review"></dl></article>
+      </section>
+
+
+      <!-- The buttons, right below the form (Button → "Buttons in a flow with steps"). One footer for the flow:
+           Back on the left, the main action on the right; on phones it's the bar fixed to the bottom.
+           Step 1 has no buttons (picking a person moves on), so the footer is hidden there. -->
+      <footer class="ds-actions" data-sticky id="flowActions" hidden>
+        <button class="ds-button" data-variant="ghost" data-size="lg" type="button" id="back"><span class="ds-icon ds-button__icon" data-icon="arrow-left" aria-hidden="true"></span><span class="ds-button__label">Back</span></button>
+        <span class="ds-actions__spacer"></span>
+        <button class="ds-button" data-variant="primary" data-size="lg" type="button" id="next" aria-disabled="true"><span class="ds-button__label" id="nextLabel">Review</span><span class="ds-icon ds-button__icon" id="nextIcon" data-icon="arrow-right" aria-hidden="true"></span></button>
+      </footer>
+    </div>
+
+    <aside class="aside" aria-labelledby="sumTitle">
+      <article class="ds-card" data-variant="highlight">
+        <header class="ds-card__header"><div class="ds-card__titles"><h2 class="ds-card__title" id="sumTitle">Summary</h2></div></header>
+        <dl class="ds-summary" id="summary"></dl>
+      </article>
+    </aside>
+  </div>
+</main>
+
+<!-- Add a recipient -->
+<dialog class="ds-dialog" id="newRecipient" aria-labelledby="nr-title" data-size="sm">
+  <form class="ds-form" id="nrForm" data-validate novalidate style="gap:0">
+    <div class="ds-dialog__header">
+      <h2 class="ds-dialog__title" id="nr-title">New recipient</h2>
+      <button class="ds-button ds-icon-button" data-variant="ghost" data-size="sm" type="button" aria-label="Close" data-dialog-close><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button>
+    </div>
+    <div class="ds-dialog__body">
+      <div class="ds-form__section">
+        <div class="ds-field" data-validate>
+          <label class="ds-field__label" for="nrName">Full name</label>
+          <div class="ds-input"><input class="ds-input__field" id="nrName" autocomplete="off" required data-error-required="Enter their name"></div>
+        </div>
+        <div class="ds-field" data-validate>
+          <label class="ds-field__label" for="nrIban">IBAN</label>
+          <div class="ds-input"><input class="ds-input__field num" id="nrIban" autocomplete="off" spellcheck="false" required pattern="^[A-Za-z]{2}[0-9]{2}[A-Za-z0-9 ]{10,32}$"
+            data-error-required="Enter their IBAN" data-error-pattern="Check the IBAN: 2 letters, 2 numbers, then the account (like PT50 0002 0123…)" aria-describedby="nrIbanHint"></div>
+          <div class="ds-field__footer"><p class="ds-field__hint" id="nrIbanHint">You'll find it on their bank statement or app.</p></div>
+        </div>
+        <label class="ds-choice"><input class="ds-choice__input" type="checkbox" id="nrSave" checked><span class="ds-choice__control" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="ds-choice__check" d="M5 12.5l4.5 4.5L19 7.5"/><path class="ds-choice__dash" d="M6.5 12h11"/></svg></span><span class="ds-choice__label">Save for next time</span></label>
+      </div>
+    </div>
+    <div class="ds-dialog__footer">
+      <button class="ds-button" data-variant="secondary" type="button" data-dialog-close><span class="ds-button__label">Cancel</span></button>
+      <button class="ds-button" data-variant="primary" type="submit"><span class="ds-button__label" id="nrSubmit">Continue</span></button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module">
+  import { enhance, setLoading, setError, clearError, showToast, openDialog, closeDialog } from './scenario.js';
+  const BALANCE = 12480.2;
+  let people = [['Ana Silva', 'PT50 •••• 9015'], ['Rui Costa', 'PT50 •••• 4421'], ['Marta Lopes', 'ES91 •••• 3310'], ['Jo Kim', 'GB29 •••• 7702'], ['Café Bica', 'PT50 •••• 0098']];
+  const state = { step: 1, who: null, sym: '€', amount: 0, amountText: '', speed: 'standard', note: '' };
+  const $ = (s) => document.querySelector(s);
+  const wideMq = matchMedia('(min-width: 900px)');
+  const wide = () => wideMq.matches;
+  const total = () => (wide() ? 2 : 3);
+  const LABELS = ['Recipient', 'Amount', 'Review'];
+  const fmt = (n) => `${state.sym}${n.toLocaleString('en', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const fee = () => (state.speed === 'instant' ? 1 : 0);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Recipients: tap to pick; ⋯ to remove (with Undo)
+  function renderPeople(q = '') {
+    const list = people.filter(([n, i]) => (n + i).toLowerCase().includes(q.toLowerCase()));
+    $('#recipients').innerHTML = list.map(([n, i], k) => `<li class="recipient"><button class="ds-list-item" type="button" data-who="${esc(n)}">
+      <span class="ds-list-item__lead"><span class="ds-avatar" data-name="${esc(n)}" ${n === 'Café Bica' ? 'data-shape="square"' : ''} aria-hidden="true"></span></span>
+      <span class="ds-list-item__content"><span class="ds-list-item__title">${esc(n)}</span><span class="ds-list-item__text">${esc(i)}</span></span></button>
+      <div class="ds-list-item__actions" data-collapse>
+        <button class="ds-button ds-icon-button" data-variant="ghost" type="button" aria-label="Edit ${esc(n)}" data-tooltip data-edit="${esc(n)}"><span class="ds-icon ds-button__icon" data-icon="pencil-simple" aria-hidden="true"></span></button>
+        <button class="ds-button ds-icon-button" data-variant="ghost" type="button" data-tone="danger" aria-label="Remove ${esc(n)}" data-tooltip data-remove="${esc(n)}"><span class="ds-icon ds-button__icon" data-icon="trash" aria-hidden="true"></span></button>
+        <button class="ds-button ds-icon-button ds-list-item__more" data-variant="ghost" type="button" aria-label="Options for ${esc(n)}" aria-haspopup="menu" aria-controls="rm-${k}"><span class="ds-icon ds-button__icon" data-icon="dots-three" aria-hidden="true"></span></button>
+        <div class="ds-popover" id="rm-${k}" data-align="end" role="menu" aria-label="${esc(n)}" hidden>
+          <button class="ds-option" role="menuitem" type="button" data-edit="${esc(n)}"><span class="ds-icon" data-icon="pencil-simple" aria-hidden="true"></span><span class="ds-option__label">Edit</span></button>
+          <div class="ds-popover__divider" role="separator"></div>
+          <button class="ds-option" role="menuitem" type="button" data-tone="danger" data-remove="${esc(n)}"><span class="ds-icon" data-icon="trash" aria-hidden="true"></span><span class="ds-option__label">Remove recipient</span></button>
+        </div>
+      </div></li>`).join('');
+    $('#noMatch').hidden = list.length > 0 || !q;
+    $('#noMatchTitle').textContent = `No one matches “${q}”`;
+    $('#savedCount').textContent = q ? `${list.length} of ${people.length}` : String(people.length);
+    enhance($('#recipients'));
+  }
+  $('#recipients').addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-remove]');
+    if (rm) {
+      const i = people.findIndex(([n]) => n === rm.dataset.remove), removed = people[i];
+      people = people.filter((_, k) => k !== i);
+      setTimeout(() => { renderPeople($('#search').value); $('#search').focus(); });
+      showToast({ message: `${removed[0]} removed`, icon: 'trash', action: 'Undo', onAction: () => { people.splice(i, 0, removed); renderPeople($('#search').value); } });
+      return;
+    }
+    const ed = e.target.closest('[data-edit]');
+    if (ed) { editRecipient(ed.dataset.edit); return; }
+    const b = e.target.closest('[data-who]');
+    if (b) { state.who = b.dataset.who; go(2); }
+  });
+  $('#search').addEventListener('input', (e) => renderPeople(e.target.value));
+
+  // New recipient
+  $('#nrIban').addEventListener('input', (e) => { const p = e.target.selectionStart; e.target.value = e.target.value.toUpperCase(); e.target.setSelectionRange(p, p); });
+  // The same dialog edits a saved recipient (no IBAN shown in full, so it's typed again)
+  let editing = null;
+  function setDialogMode(name) {
+    editing = name;
+    $('#nr-title').textContent = name ? 'Edit recipient' : 'New recipient';
+    $('#nrSubmit').textContent = name ? 'Save changes' : 'Continue';
+    $('#nrSave').closest('.ds-choice').hidden = !!name;
+  }
+  function editRecipient(name) {
+    $('#nrForm').reset(); setDialogMode(name);
+    $('#nrName').value = name;
+    openDialog($('#newRecipient'));
+  }
+  // Both openers (the New recipient row, and the empty search result) start a fresh form; from a search, the name is filled in
+  document.querySelectorAll('[data-dialog-open="newRecipient"]').forEach((b) => b.addEventListener('click', () => {
+    $('#nrForm').reset(); setDialogMode(null);
+    if (b.closest('#noMatch')) $('#nrName').value = $('#search').value.trim();
+  }, true));
+  $('#nrForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if ($('#nrForm [aria-invalid="true"]')) return;
+    const name = $('#nrName').value.trim(), iban = $('#nrIban').value.replace(/\s/g, '');
+    if (editing) {
+      const i = people.findIndex(([n]) => n === editing);
+      people[i] = [name, `${iban.slice(0, 4)} •••• ${iban.slice(-4)}`];
+      closeDialog($('#newRecipient')); $('#nrForm').reset(); renderPeople($('#search').value);
+      showToast({ message: `${name} updated`, icon: 'check-circle' });
+      return;
+    }
+    if ($('#nrSave').checked) people.unshift([name, `${iban.slice(0, 4)} •••• ${iban.slice(-4)}`]);
+    closeDialog($('#newRecipient'));
+    $('#nrForm').reset();
+    renderPeople($('#search').value);
+    state.who = name;
+    go(2);
+  });
+
+  // Summary (right on desktop, its own step on phones)
+  function summary() {
+    const rows = [['To', state.who || '—'], ['Amount', state.amount ? fmt(state.amount) : '—'], ['Fee', fee() ? fmt(fee()) : 'Free'], ['Arrives', state.speed === 'instant' ? 'In seconds' : 'Tomorrow']];
+    if (state.note) rows.push(['Note', esc(state.note)]);
+    const html = rows.map(([k, v]) => `<div class="ds-summary__row"><dt>${k}</dt><dd>${v}</dd></div>`).join('') +
+      `<div class="ds-summary__row" data-total><dt>Total</dt><dd>${state.amount ? fmt(state.amount + fee()) : '—'}</dd></div>`;
+    $('#summary').innerHTML = html; $('#review').innerHTML = html;
+  }
+
+  // The main button waits for the required amount, but still explains what's missing when pressed
+  const amountProblem = () => {
+    const v = state.amountText;
+    if (!v) return 'Enter an amount';
+    if (!/^\d{1,7}([.,]\d{1,2})?$/.test(v)) return 'Use numbers only, like 250.00';
+    if (state.amount < 1) return `Send at least ${fmt(1)}`;
+    if (state.amount + fee() > BALANCE) return `That's more than your balance of €12,480.20`;
+    return '';
+  };
+  // The footer's main button: only its label changes from step to step (Review → Send €250.00)
+  function updateNext() {
+    const sends = wide() || state.step === 3;
+    $('#next').setAttribute('aria-disabled', String(state.step === 2 && !!amountProblem()));
+    $('#nextLabel').textContent = sends ? (state.amount ? `Send ${fmt(state.amount + fee())}` : 'Send') : 'Review';
+    $('#nextIcon').dataset.icon = sends ? 'paper-plane-tilt' : 'arrow-right';
+  }
+  // Listens on the footer, on the way down (capture), so it hears the press even while the button waits for the amount
+  $('#flowActions').addEventListener('click', (e) => {
+    if (!e.target.closest('#next')) return;
+    if (state.step === 2) {
+      if ($('#next').getAttribute('aria-disabled') === 'true') {
+        setError($('#amount').closest('.ds-field'), amountProblem());
+        $('#amount').focus();
+        return;
+      }
+      $('#step2').requestSubmit(); // the footer sits outside the form, so it sends it
+    } else if (state.step === 3) send($('#next'));
+  }, true);
+  $('#back').addEventListener('click', () => go(state.step - 1));
+
+  function go(n) {
+    state.step = n;
+    [1, 2, 3].forEach((i) => { $(`#step${i}`).hidden = i !== n; });
+    const steps = $('#steps');
+    steps.hidden = total() < 3;
+    steps.querySelectorAll('.ds-step').forEach((li, i) => {
+      const st = i < n - 1 ? 'done' : i === n - 1 ? 'current' : '';
+      if (st) li.dataset.state = st; else delete li.dataset.state;
+      if (st === 'current') li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('.ds-step__marker').innerHTML = st === 'done' ? '<span class="ds-icon" data-icon="check" aria-hidden="true"></span>' : String(i + 1);
+      li.querySelector('.ds-step__label').innerHTML = LABELS[i] + (st === 'done' ? '<span class="ds-visually-hidden">, completed</span>' : '');
+    });
+    $('#flowActions').hidden = n === 1; // step 1 has no buttons
+    $('#stepText').textContent = `Step ${n} of ${total()} · ${LABELS[n - 1]}`;
+    summary(); updateNext();
+    const h = $(`#step${n} h1`); h.tabIndex = -1; h.focus({ preventScroll: true });
+    scrollTo({ top: 0 });
+  }
+  wideMq.addEventListener('change', () => { if (wide() && state.step === 3) go(2); else go(state.step); });
+
+  $('#cur').addEventListener('change', (e) => { state.sym = e.detail.value; $('#sym').textContent = state.sym; summary(); updateNext(); });
+  $('#step2').addEventListener('change', (e) => {
+    if (e.target.name === 'speed') {
+      state.speed = e.target.value;
+      $('#speedHint').textContent = state.speed === 'instant' ? 'Arrives in seconds' : 'Arrives tomorrow';
+      $('#instantWarn').hidden = state.speed !== 'instant';
+      summary(); updateNext();
+    }
+  });
+  $('#amount').addEventListener('input', (e) => {
+    state.amountText = e.target.value.trim();
+    state.amount = parseFloat(state.amountText.replace(',', '.')) || 0;
+    if (!amountProblem()) clearError($('#amount').closest('.ds-field'));
+    summary(); updateNext();
+  });
+  // Too much: say so when they leave the field (not while typing)
+  $('#amount').addEventListener('blur', () => { if (state.amountText && state.amount + fee() > BALANCE) setError($('#amount').closest('.ds-field'), amountProblem()); });
+  $('#note').addEventListener('input', (e) => { state.note = e.target.value.trim(); summary(); });
+
+  // Sent: no success page. A toast confirms it and the flow starts over (in the app it would close
+  // and go back to where people came from). The toast's action offers the receipt.
+  function send(btn) {
+    if (btn.getAttribute('aria-busy')) return;
+    setLoading(btn, true);
+    setTimeout(() => {
+      setLoading(btn, false);
+      const msg = `${fmt(state.amount + fee())} sent to ${state.who}. ${state.speed === 'instant' ? 'Arrives in seconds.' : 'Arrives tomorrow.'}`;
+      reset();
+      showToast({ message: msg, tone: 'success', action: 'Share receipt', onAction: () => showToast({ message: 'Receipt ready to share', icon: 'share-network' }) });
+    }, 1200);
+  }
+  $('#step2').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (amountProblem()) return;
+    if (wide()) send($('#next')); else go(3);
+  });
+  function reset() {
+    Object.assign(state, { who: null, amount: 0, amountText: '', note: '', speed: 'standard' });
+    $('#step2').reset(); $('#instantWarn').hidden = true; $('#speedHint').textContent = 'Arrives tomorrow';
+    $('#search').value = ''; renderPeople(); go(1);
+  }
+  renderPeople(); go(1);
+</script>
+</body>
+</html>

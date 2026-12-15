@@ -1,0 +1,122 @@
+{
+  "_about": "Semantic roles: what a color/size is FOR. Components only use these names. Colors are grouped by WHAT YOU'RE COLORING (background, text, border), like Figma's pickers. Naming rule: text.on-X is the text/icon color for sitting on background.X. Each role points to a job scale (primary, accent, neutral, success, warning, error, info) and a step, per light/dark mode; each palette decides which real color does each job (tokens/source/palettes.json). The build script checks contrast and nudges steps if a pair fails. Edit here, then run: python3 scripts/build_themes.py",
+
+  "color": {
+    "background": {
+      "page":             { "light": "neutral.100", "dark": "neutral.950", "about": "The page behind everything." },
+      "subtle":           { "light": "neutral.200", "dark": "neutral.900", "about": "Quiet bands and wells." },
+      "surface":          { "light": "neutral.50",  "dark": "neutral.900", "about": "Cards and panels." },
+      "surface-raised":   { "light": "neutral.50",  "dark": "neutral.800", "about": "Menus, popovers, sheets." },
+      "inverse":          { "light": "neutral.900", "dark": "neutral.100", "about": "Tooltips, snackbars." },
+      "hover":            { "light": "neutral.200", "dark": "neutral.800", "about": "Hover fill for things with no color of their own (secondary and ghost buttons, list rows)." },
+      "pressed":          { "light": "neutral.300", "dark": "neutral.700", "about": "Pressed fill for the same." },
+      "primary":          { "light": "primary.picked:600", "dark": "primary.picked:400", "about": "Main buttons, selected states. 'picked:600' = your own picked color closest to step 600." },
+      "primary-hover":    { "relative": 1, "base": "background.primary", "on": "text.on-primary", "about": "One step away from the text on it." },
+      "primary-pressed":  { "relative": 2, "base": "background.primary", "on": "text.on-primary" },
+      "primary-subtle":   { "light": "primary.100", "dark": "primary.900", "about": "Tinted backgrounds, selected rows." },
+      "accent":           { "light": "accent.picked:400", "dark": "accent.picked:400", "about": "Your warm opposite: highlights, badges, secondary actions." },
+      "accent-hover":     { "relative": 1, "base": "background.accent", "on": "text.on-accent" },
+      "accent-pressed":   { "relative": 2, "base": "background.accent", "on": "text.on-accent" },
+      "accent-subtle":    { "light": "accent.100", "dark": "accent.900" },
+      "success":          { "light": "success.600", "dark": "success.400" },
+      "success-subtle":   { "light": "success.100", "dark": "success.900" },
+      "warning":          { "light": "warning.400", "dark": "warning.400" },
+      "warning-subtle":   { "light": "warning.100", "dark": "warning.900" },
+      "error":            { "light": "error.600",   "dark": "error.400" },
+      "error-hover":      { "relative": 1, "base": "background.error", "on": "text.on-error" },
+      "error-pressed":    { "relative": 2, "base": "background.error", "on": "text.on-error" },
+      "error-subtle":     { "light": "error.100",   "dark": "error.900" },
+      "info":             { "light": "info.600",    "dark": "info.400" },
+      "info-subtle":      { "light": "info.100",    "dark": "info.900" },
+      "disabled":         { "light": "neutral.200", "dark": "neutral.800" }
+    },
+    "text": {
+      "primary":          { "light": "neutral.900", "dark": "neutral.50",  "about": "Main text." },
+      "secondary":        { "light": "neutral.700", "dark": "neutral.300", "about": "Supporting text. Still passes AA." },
+      "disabled":         { "light": "neutral.400", "dark": "neutral.600", "about": "Disabled only (exempt from contrast rules)." },
+      "inverse":          { "light": "neutral.50",  "dark": "neutral.900", "about": "Text on background.inverse." },
+      "link":             { "light": "primary.700", "dark": "primary.300", "about": "Links and text buttons." },
+      "on-primary":       { "auto": ["background.primary"], "about": "White or near-black, whichever reads better on background.primary." },
+      "on-primary-subtle":{ "light": "primary.800", "dark": "primary.100" },
+      "on-accent":        { "auto": ["background.accent"] },
+      "on-accent-subtle": { "light": "accent.800",  "dark": "accent.100" },
+      "success":          { "light": "success.700", "dark": "success.300", "about": "Success messages on page/surface or success-subtle." },
+      "on-success":       { "auto": ["background.success"] },
+      "warning":          { "light": "warning.700", "dark": "warning.300" },
+      "on-warning":       { "auto": ["background.warning"] },
+      "error":            { "light": "error.700",   "dark": "error.300" },
+      "on-error":         { "auto": ["background.error"] },
+      "info":             { "light": "info.700",    "dark": "info.300" },
+      "on-info":          { "auto": ["background.info"] }
+    },
+    "border": {
+      "subtle":           { "light": "neutral.200", "dark": "neutral.800", "about": "Dividers." },
+      "default":          { "light": "neutral.300", "dark": "neutral.700", "about": "Card outlines." },
+      "strong":           { "light": "neutral.500", "dark": "neutral.500", "about": "Input outlines: must be visible (3:1)." },
+      "focus":            { "light": "primary.500", "dark": "primary.300", "about": "Focus ring." },
+      "error":            { "light": "error.600",   "dark": "error.400",   "about": "Fields with an error." }
+    }
+  },
+
+  "contrast-checks": {
+    "_about": "Every pair the build checks: every pair the components use (see scripts/audit-contrast.mjs). 4.5 = any text (WCAG AA), 3 = large text, icons and outlines. 'fix' says which side may be nudged if it fails.",
+    "required": [
+      ["text.primary",          ["background.page", "background.subtle", "background.surface", "background.surface-raised"], 4.5, "fg"],
+      ["text.secondary",        ["background.page", "background.surface", "background.surface-raised", "background.subtle", "background.hover"], 4.5, "fg"],
+      ["text.link",             ["background.page", "background.surface", "background.subtle", "background.surface-raised"], 4.5, "fg"],
+      ["text.inverse",          ["background.inverse"], 4.5, "fg"],
+      ["text.on-primary",       ["background.primary", "background.primary-hover", "background.primary-pressed"], 4.5, "bg"],
+      ["text.on-primary-subtle",["background.primary-subtle"], 4.5, "fg"],
+      ["text.on-accent",        ["background.accent", "background.accent-hover", "background.accent-pressed"], 4.5, "bg"],
+      ["text.on-accent-subtle", ["background.accent-subtle"], 4.5, "fg"],
+      ["text.success",          ["background.surface", "background.page", "background.success-subtle"], 4.5, "fg"],
+      ["text.warning",          ["background.surface", "background.page", "background.warning-subtle"], 4.5, "fg"],
+      ["text.error",            ["background.surface", "background.page", "background.surface-raised", "background.error-subtle"], 4.5, "fg"],
+      ["text.info",             ["background.surface", "background.page", "background.info-subtle"], 4.5, "fg"],
+      ["text.on-success",       ["background.success"], 4.5, "bg"],
+      ["text.on-warning",       ["background.warning"], 4.5, "bg"],
+      ["text.on-error",         ["background.error", "background.error-hover", "background.error-pressed"], 4.5, "bg"],
+      ["text.primary",          ["background.hover", "background.pressed"], 4.5, "fg"],
+      ["text.on-info",          ["background.info"], 4.5, "bg"],
+      ["border.strong",         ["background.surface", "background.page", "background.subtle", "background.surface-raised"], 3, "fg"],
+      ["border.focus",          ["background.surface", "background.page", "background.subtle", "background.surface-raised"], 3, "fg"],
+      ["border.error",          ["background.surface", "background.page", "background.surface-raised"], 3, "fg"],
+      ["background.primary",    ["background.page", "background.surface", "background.subtle"], 3, "fg"],
+      ["text.error",            ["background.subtle"], 3, "fg"],
+      ["text.warning",          ["background.subtle"], 3, "fg"],
+      ["text.success",          ["background.subtle"], 3, "fg"],
+      ["background.success",    ["background.page"], 3, "fg"]
+    ],
+    "recommended": [
+      ["background.primary", ["background.surface", "background.page"], 3, "A primary button should stand out from the page even without its label."],
+      ["background.accent",  ["background.surface"], 3, "Light accents (lime, gold) may not; then pair them with a border or keep them for decoration."]
+    ]
+  },
+
+  "type": {
+    "_about": "Type roles. size = step on the desktop/mobile font-size scale; family = display or text (the theme decides which font that is).",
+    "display":    { "family": "display", "size": 6, "weight": "semibold", "line-height": "tight",   "letter-spacing": "tighter" },
+    "heading-lg": { "family": "display", "size": 4, "weight": "semibold", "line-height": "tight",   "letter-spacing": "tighter" },
+    "heading-md": { "family": "display", "size": 3, "weight": "semibold", "line-height": "snug",    "letter-spacing": "tight" },
+    "heading-sm": { "family": "display", "size": 2, "weight": "semibold", "line-height": "snug",    "letter-spacing": "tight" },
+    "heading-xs": { "family": "display", "size": 1, "weight": "semibold", "line-height": "snug",    "letter-spacing": "tight" },
+    "body-lg":    { "family": "text",    "size": 1, "weight": "regular",  "line-height": "relaxed", "letter-spacing": "normal" },
+    "body-md":    { "family": "text",    "size": 0, "weight": "regular",  "line-height": "relaxed", "letter-spacing": "normal" },
+    "body-sm":    { "family": "text",    "size": -1, "weight": "regular", "line-height": "normal",  "letter-spacing": "normal" },
+    "label":      { "family": "text",    "size": -1, "weight": "semibold", "line-height": "snug",   "letter-spacing": "normal" },
+    "caption":    { "family": "text",    "size": -2, "weight": "medium",  "line-height": "normal",  "letter-spacing": "normal" },
+    "code":       { "family": "mono",    "size": -1, "weight": "regular", "line-height": "normal",  "letter-spacing": "normal" }
+  },
+
+  "space": {
+    "_about": "Spacing roles. inset = padding inside a box, stack = vertical gap between blocks, inline = horizontal gap between items.",
+    "inset":  { "xs": "space.4", "sm": "space.8", "md": "space.16", "lg": "space.24", "xl": "space.32" },
+    "stack":  { "xs": "space.4", "sm": "space.8", "md": "space.16", "lg": "space.32", "xl": "space.64" },
+    "inline": { "xs": "space.4", "sm": "space.8", "md": "space.12", "lg": "space.16", "xl": "space.24" }
+  },
+
+  "radius": {
+    "_about": "Corner roles. The theme's roundness preset (tokens/options/roundness.json) decides the numbers.",
+    "order": ["small", "control", "card", "sheet"]
+  }
+}

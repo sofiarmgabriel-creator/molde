@@ -1,0 +1,7 @@
+{
+  "focus-ring": {
+    "$description": "The keyboard focus ring, the same everywhere.",
+    "width": { "$type": "dimension", "$value": "{border-width.3}" },
+    "offset": { "$type": "dimension", "$value": "{space.2}", "$description": "Gap between the element and the ring." }
+  }
+}

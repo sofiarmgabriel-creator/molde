@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sandbox</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/utilities.css">
+<link rel="stylesheet" href="/components/web/surface.css">
+<link rel="stylesheet" href="/components/web/icon/icon.css">
+<link rel="stylesheet" href="/components/web/content/chart.css">
+<link rel="stylesheet" href="/components/web/button/button.css">
+<link rel="stylesheet" href="/components/web/icon-button/icon-button.css">
+<link rel="stylesheet" href="/components/web/typography/text.css">
+<link rel="stylesheet" href="/components/web/typography/heading.css">
+<link rel="stylesheet" href="/components/web/typography/link.css">
+<link rel="stylesheet" href="/components/web/forms/input.css">
+<link rel="stylesheet" href="/components/web/forms/choice.css">
+<link rel="stylesheet" href="/components/web/forms/switch.css">
+<link rel="stylesheet" href="/components/web/forms/field.css">
+<link rel="stylesheet" href="/components/web/forms/popover.css">
+<link rel="stylesheet" href="/components/web/forms/search.css">
+<link rel="stylesheet" href="/components/web/atoms/progress.css">
+<link rel="stylesheet" href="/components/web/messages/tooltip.css">
+<link rel="stylesheet" href="/components/web/messages/alert.css">
+<link rel="stylesheet" href="/components/web/messages/toast.css">
+<link rel="stylesheet" href="/components/web/containers/card.css">
+<link rel="stylesheet" href="/components/web/containers/list.css">
+<link rel="stylesheet" href="/components/web/navigation/tabs.css">
+<link rel="stylesheet" href="/components/web/navigation/segmented.css">
+<link rel="stylesheet" href="/components/web/overlays/dialog.css">
+<link rel="stylesheet" href="/components/web/overlays/header.css">
+<link rel="stylesheet" href="/components/web/overlays/tabbar.css">
+<link rel="stylesheet" href="/components/web/atoms/badge.css">
+<link rel="stylesheet" href="/components/web/atoms/tag.css">
+<link rel="stylesheet" href="/components/web/atoms/avatar.css">
+<link rel="stylesheet" href="/components/web/atoms/feedback.css">
+<link rel="stylesheet" href="/components/web/content/summary.css">
+<link rel="stylesheet" href="/components/web/content/stat.css">
+<link rel="stylesheet" href="/components/web/content/empty.css">
+<link rel="stylesheet" href="/components/web/navigation/breadcrumb.css">
+<link rel="stylesheet" href="/components/web/navigation/pagination.css">
+<link rel="stylesheet" href="/components/web/layout/footer.css">
+<link rel="stylesheet" href="/components/web/layout/actions.css">
+<style>
+  /* The sandbox stage only (not part of the components) */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--surface-page, var(--color-background-page)); background-attachment: fixed; color: var(--color-text-primary); font: var(--type-body-md); }
+  body[data-bg="surface"] { background: var(--color-background-surface); }
+  #stage { min-height: 160px; padding: 40px 24px; display: flex; align-items: center; justify-content: center; }
+  #stage > * { max-width: 100%; }
+  .sb-wide { width: 100%; max-width: 420px; }
+  /* Static samples of hover and focus (marked by the docs site, never in real code) */
+  .ds-button[data-sb-state="hover"] { background: var(--_bg-hover); }
+  .ds-button[data-sb-state="focus"], .ds-input[data-sb-state="focus"] { outline-color: var(--color-border-focus); outline-offset: var(--focus-ring-offset); }
+  .ds-input[data-sb-state="hover"] { --_outline: var(--color-text-secondary); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script type="module">
+  import { enhanceAll } from '/components/web/button/button.js';
+  import { enhanceAvatars } from '/components/web/atoms/avatar.js';
+  import { enhanceForms } from '/components/web/forms/forms.js';
+  import { enhanceFields } from '/components/web/forms/field.js';
+  import { enhancePopovers } from '/components/web/forms/popover.js';
+  import { enhanceSearch, attachSearch } from '/components/web/forms/search.js';
+  import '/components/web/messages/tooltip.js';
+  import '/components/web/messages/alert.js';
+  import { showToast } from '/components/web/messages/toast.js';
+  import { enhanceTabs } from '/components/web/navigation/tabs.js';
+  import { enhanceSegmented } from '/components/web/navigation/segmented.js';
+  import '/components/web/overlays/dialog.js';
+  import { enhanceHeaders } from '/components/web/overlays/header.js';
+  import { animateStat } from '/components/web/content/stat.js';
+  import { applyDisplayFont, applyHeadingTuning } from '/docs/fonts.js';
+  const stage = document.getElementById('stage');
+  const report = () => parent.postMessage({ type: 'height', h: Math.ceil(document.body.getBoundingClientRect().height) }, location.origin);
+  new ResizeObserver(report).observe(document.body);
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin) return;
+    const { type, settings, html, bg } = e.data || {};
+    if (settings) { Object.assign(document.documentElement.dataset, settings); applyDisplayFont(document, settings.displayFont); applyHeadingTuning(document, settings.headingWeight, settings.headingSpacing); }
+    if (type === 'render') {
+      document.body.dataset.bg = bg;
+      stage.innerHTML = html;
+      stage.querySelectorAll('[data-indeterminate]').forEach((i) => { i.indeterminate = true; });
+      enhanceAll(stage); enhanceAvatars(stage); enhanceForms(stage); enhanceFields(stage); enhancePopovers(stage); enhanceTabs(stage); enhanceSegmented(stage); enhanceHeaders(stage); enhanceSearch(stage);
+      // Sandboxes whose code includes a module script (Bar chart): run it, so the code shown is exactly what draws it
+      stage.querySelectorAll('script[type="module"]').forEach((old) => {
+        const run = document.createElement('script'); run.type = 'module'; run.textContent = old.textContent; old.replaceWith(run);
+        setTimeout(report, 150); // the script draws after this render, so measure again
+      });
+      // Stat sandbox: count up to the shown value
+      stage.querySelectorAll('[data-demo-count]').forEach((el) => {
+        const text = el.textContent, m = text.match(/[\d,.]+/);
+        if (!m) return;
+        const to = parseFloat(m[0].replace(/,/g, '')), dec = (m[0].split('.')[1] || '').length;
+        el.dataset.value = 0;
+        animateStat(el, to, (n) => text.replace(m[0], n.toLocaleString('en', { minimumFractionDigits: dec, maximumFractionDigits: dec })), 900);
+      });
+      // Demo data for the Search sandbox
+      const demo = stage.querySelector('.ds-search[data-demo]');
+      if (demo) {
+        const people = [['Ana Silva', 'PT50 •••• 9015'], ['Rui Costa', 'PT50 •••• 4421'], ['Marta Lopes', 'ES91 •••• 3310'], ['Jo Kim', 'GB29 •••• 7702'], ['Café Bica', 'PT50 •••• 0098'], ['Lisbon Metro', 'PT50 •••• 1180']];
+        const slow = demo.dataset.demo === 'slow';
+        attachSearch(demo, {
+          recent: demo.dataset.recent === 'true' ? ['Ana Silva', 'Lisbon Metro'] : [],
+          suggest: (q) => { const r = people.filter(([n, i]) => (n + i).toLowerCase().includes(q.toLowerCase())).map(([n, i]) => ({ label: n, hint: i, icon: 'user', value: n })); return slow ? new Promise((res) => setTimeout(() => res(r), 700)) : r; },
+          emptyText: (q) => `No one called "${q}". Try the last 4 digits of the IBAN.`,
+          onSelect: (it) => showToast({ message: `Picked ${it.label}`, icon: 'check-circle' }),
+        });
+      }
+      report();
+    }
+  });
+
+  // Make the sandbox interactive: toggles flip, removable tags go away, links don't navigate
+  stage.addEventListener('click', (e) => {
+    const tb = e.target.closest('.ds-tabbar__item');
+    if (tb) { e.preventDefault(); tb.parentElement.querySelectorAll('.ds-tabbar__item').forEach((x) => x.toggleAttribute('aria-current', false)); tb.setAttribute('aria-current', 'page'); return; }
+    const demo = e.target.closest('[data-demo-toast]');
+    if (demo) { const o = JSON.parse(demo.dataset.demoToast); showToast({ ...o, onAction: () => showToast({ message: 'Done: ' + o.action.toLowerCase() }) }); return; }
+    const rm = e.target.closest('.ds-tag__remove');
+    if (rm) { rm.closest('.ds-tag').remove(); return; }
+    const t = e.target.closest('[aria-pressed]');
+    if (t && t.getAttribute('aria-disabled') !== 'true' && !t.disabled) {
+      const value = t.getAttribute('aria-pressed') !== 'true';
+      t.setAttribute('aria-pressed', String(value));
+      parent.postMessage({ type: 'pressed', value }, location.origin);
+    }
+    const a = e.target.closest('a[href]');
+    if (a) e.preventDefault();
+  });
+</script>
+</body>
+</html>

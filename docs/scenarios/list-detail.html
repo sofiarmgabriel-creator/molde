@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Activity · Scenario</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  .panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-stack-lg); align-items: start; }
+  .detail { position: sticky; top: 88px; }
+  .group { padding: var(--space-stack-sm) var(--space-inset-md) 4px; font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.06em; }
+  .amount { font: var(--type-heading-lg); letter-spacing: var(--type-heading-lg-letter-spacing); }
+  .facts dt { color: var(--color-text-secondary); font: var(--type-body-sm); }
+  .facts dd { margin: 0; font: var(--type-label); text-align: right; }
+  .facts div { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--color-border-subtle); }
+  .facts div:last-child { border: 0; }
+  .detail-in { animation: d-in var(--duration-300) var(--easing-liquid); }
+  @keyframes d-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .detail-in { animation: none; } }
+  .back { display: none; }
+  @media (max-width: 899px) {
+    .panes { grid-template-columns: 1fr; }
+    .panes[data-showing="detail"] .list-pane { display: none; }
+    .panes:not([data-showing="detail"]) .detail { display: none; }
+    .detail { position: static; }
+    .back { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="app-side" aria-label="Main">
+    <span class="brand">Liquid</span>
+    <ul class="ds-list">
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Home</span></span></a></li>
+      <li><a class="ds-list-item" href="#" aria-current="page"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Activity</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Cards</span></span></a></li>
+      <li><a class="ds-list-item" href="#"><span class="ds-list-item__lead"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span><span class="ds-list-item__content"><span class="ds-list-item__title">Settings</span></span></a></li>
+    </ul>
+  </nav>
+  <div class="app-main">
+    <header class="ds-header">
+      <div class="ds-header__bar">
+      <button class="ds-button ds-icon-button back" data-variant="ghost" aria-label="Back to activity" id="back"><span class="ds-icon ds-button__icon" data-icon="arrow-left" aria-hidden="true"></span></button>
+      <h1 class="ds-header__title" id="barTitle">Activity</h1>
+      <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="Download statement" data-tooltip><span class="ds-icon ds-button__icon" data-icon="download-simple" aria-hidden="true"></span></button>
+    </div>
+    </header>
+    <main class="content">
+      <div class="panes" id="panes">
+        <section class="list-pane stack" aria-label="Transactions">
+          <div class="ds-search" data-shortcut>
+            <div class="ds-input">
+              <span class="ds-icon" data-icon="magnifying-glass" aria-hidden="true"></span>
+              <input class="ds-input__field" type="search" id="q" aria-label="Search activity" placeholder="Search people and notes">
+            </div>
+          </div>
+          <div class="ds-tabs" role="tablist" aria-label="Show" data-fill id="filter">
+            <button class="ds-tab" role="tab" id="t-all" aria-selected="true" data-f="all">All</button>
+            <button class="ds-tab" role="tab" id="t-in" aria-selected="false" data-f="in">Income</button>
+            <button class="ds-tab" role="tab" id="t-out" aria-selected="false" data-f="out">Spending</button>
+          </div>
+          <div class="ds-card" style="padding-block:4px" id="listCard"><div id="list"></div></div>
+          <p class="ds-text" data-tone="secondary" id="empty" hidden>Nothing matches. Try another word, or <a class="ds-link" href="#" id="clear">clear the search</a>.</p>
+        </section>
+        <section class="detail" id="detail" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+</div>
+<nav class="ds-tabbar" aria-label="Main">
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span>Home</a>
+  <a class="ds-tabbar__item" href="#" aria-current="page"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="list" aria-hidden="true"></span></span>Activity</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="credit-card" aria-hidden="true"></span></span>Cards</a>
+  <a class="ds-tabbar__item" href="#"><span class="ds-tabbar__icon"><span class="ds-icon" data-icon="gear" aria-hidden="true"></span></span>Settings</a>
+</nav>
+
+<script type="module">
+  import { enhance, showToast } from './scenario.js';
+  const $ = (s) => document.querySelector(s);
+  const tx = [
+    { id: 1, n: 'Ana Silva', d: 'Dinner on Friday', a: -42.5, day: 'Today', s: 'Paid', tone: 'success', cat: 'Eating out', ref: 'TX-90314' },
+    { id: 2, n: 'Café Bica', d: 'Card payment', a: -3.2, day: 'Today', s: 'Pending', tone: 'warning', cat: 'Eating out', ref: 'TX-90311', org: 1 },
+    { id: 3, n: 'Rui Costa', d: 'Rent share', a: 450, day: 'Yesterday', s: 'Received', tone: 'success', cat: 'Housing', ref: 'TX-90288' },
+    { id: 4, n: 'Lisbon Metro', d: 'Monthly pass', a: -40, day: 'Yesterday', s: 'Paid', tone: 'success', cat: 'Transport', ref: 'TX-90270', org: 1 },
+    { id: 5, n: 'Studio Norte', d: 'Invoice #24', a: 1200, day: 'Monday', s: 'Received', tone: 'success', cat: 'Work', ref: 'TX-90201', org: 1 },
+    { id: 6, n: 'Marta Lopes', d: 'Concert tickets', a: -64, day: 'Monday', s: 'Failed', tone: 'error', cat: 'Fun', ref: 'TX-90199' },
+  ];
+  const money = (a) => `${a < 0 ? '−' : '+'}€${Math.abs(a).toLocaleString('en', { minimumFractionDigits: 2 })}`;
+  let filter = 'all', current = 1;
+
+  function renderList() {
+    const q = $('#q').value.trim().toLowerCase();
+    const rows = tx.filter((t) => (filter === 'all' || (filter === 'in' ? t.a > 0 : t.a < 0)) && (t.n + t.d).toLowerCase().includes(q));
+    const days = [...new Set(rows.map((t) => t.day))];
+    $('#list').innerHTML = days.map((day) => `<h2 class="group">${day}</h2><ul class="ds-list" data-dividers>${rows.filter((t) => t.day === day).map((t) => `<li>
+      <a class="ds-list-item" href="#tx-${t.id}" data-id="${t.id}" ${t.id === current ? 'aria-current="true"' : ''}>
+        <span class="ds-list-item__lead"><span class="ds-avatar" data-name="${t.n}" ${t.org ? 'data-shape="square"' : ''} aria-hidden="true"></span></span>
+        <span class="ds-list-item__content"><span class="ds-list-item__title">${t.n}</span><span class="ds-list-item__text">${t.d}</span></span>
+        <span class="ds-list-item__trail" style="flex-direction:column;align-items:flex-end;gap:2px"><strong>${money(t.a)}</strong>${t.s !== 'Paid' && t.s !== 'Received' ? `<span class="ds-badge" data-size="sm" data-tone="${t.tone}">${t.s}</span>` : ''}</span>
+      </a></li>`).join('')}</ul>`).join('');
+    $('#empty').hidden = rows.length > 0;
+    $('#listCard').hidden = !rows.length;
+    enhance($('#list'));
+  }
+
+  function renderDetail(id, fromList) {
+    current = id;
+    const t = tx.find((x) => x.id === id);
+    $('#detail').innerHTML = `<article class="ds-card detail-in stack" aria-labelledby="dn">
+      <header class="ds-card__header">
+        <span class="ds-avatar" data-size="lg" data-name="${t.n}" ${t.org ? 'data-shape="square"' : ''} aria-hidden="true"></span>
+        <div class="ds-card__titles"><h2 class="ds-card__title" id="dn">${t.n}</h2><p class="ds-card__subtitle">${t.d}</p></div>
+        <button class="ds-button ds-icon-button" data-variant="ghost" aria-label="More options for this payment" aria-haspopup="menu" aria-controls="txMenu" data-tooltip="More options"><span class="ds-icon ds-button__icon" data-icon="dots-three" aria-hidden="true"></span></button>
+        <div class="ds-popover" id="txMenu" data-align="end" role="menu" aria-label="Payment" hidden>
+          <button class="ds-option" role="menuitem" type="button" data-act="split"><span class="ds-icon" data-icon="users" aria-hidden="true"></span><span class="ds-option__label">Split bill</span></button>
+          <button class="ds-option" role="menuitem" type="button" data-act="receipt"><span class="ds-icon" data-icon="download-simple" aria-hidden="true"></span><span class="ds-option__label">Download receipt</span></button>
+          <button class="ds-option" role="menuitem" type="button" data-act="copy"><span class="ds-icon" data-icon="copy" aria-hidden="true"></span><span class="ds-option__label">Copy reference</span></button>
+          <div class="ds-popover__divider" role="separator"></div>
+          <button class="ds-option" role="menuitem" type="button" data-act="report"><span class="ds-icon" data-icon="warning-circle" aria-hidden="true"></span><span class="ds-option__label">Report a problem</span></button>
+        </div>
+      </header>
+      <div class="row"><span class="amount num">${money(t.a)}</span><span class="ds-badge" data-tone="${t.tone}">${t.s}</span></div>
+      ${t.s === 'Failed' ? `<div class="ds-alert" data-tone="error"><span class="ds-icon ds-alert__icon" data-icon="warning-circle" aria-hidden="true"></span><div class="ds-alert__body"><p class="ds-alert__title">This payment didn't go through</p><p class="ds-alert__message">The card was declined. No money left your account.</p><div class="ds-alert__actions"><a class="ds-link" data-tone="inherit" href="#">Try again</a></div></div></div>` : ''}
+      <dl class="facts" style="margin:0">
+        <div><dt>Date</dt><dd>${t.day}, 14:32</dd></div><div><dt>Category</dt><dd>${t.cat}</dd></div>
+        <div><dt>Reference</dt><dd class="ds-text" data-role="code">${t.ref}</dd></div><div><dt>Account</dt><dd>Main · •••• 4421</dd></div>
+      </dl>
+      <footer class="ds-card__footer">
+        <button class="ds-button" data-variant="secondary" data-act="receipt"><span class="ds-button__label">Receipt</span><span class="ds-icon ds-button__icon" data-icon="download-simple" aria-hidden="true"></span></button>
+        <button class="ds-button" data-variant="primary" data-act="split"><span class="ds-icon ds-button__icon" data-icon="users" aria-hidden="true"></span><span class="ds-button__label">Split bill</span></button>
+      </footer>
+    </article>`;
+    enhance($('#detail'));
+    document.querySelectorAll('#list [data-id]').forEach((a) => (Number(a.dataset.id) === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (fromList && matchMedia('(max-width: 899px)').matches) {
+      $('#panes').dataset.showing = 'detail';
+      $('#barTitle').textContent = t.n;
+      $('#dn').tabIndex = -1; $('#dn').focus();
+      scrollTo(0, 0);
+    }
+  }
+
+  $('#list').addEventListener('click', (e) => { const a = e.target.closest('[data-id]'); if (a) { e.preventDefault(); renderDetail(Number(a.dataset.id), true); } });
+  $('#back').addEventListener('click', () => { delete $('#panes').dataset.showing; $('#barTitle').textContent = 'Activity'; document.querySelector(`#list [data-id="${current}"]`)?.focus(); });
+  $('#q').addEventListener('input', renderList);
+  $('#clear').addEventListener('click', (e) => { e.preventDefault(); $('#q').value = ''; renderList(); $('#q').focus(); });
+  $('#filter').addEventListener('change', (e) => { filter = e.detail.tab.dataset.f; renderList(); });
+  $('#detail').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const msg = { split: 'Split request sent', receipt: 'Receipt downloaded', copy: 'Reference copied', report: 'We got your report' }[b.dataset.act];
+    showToast({ message: msg, icon: 'check-circle' });
+  });
+  renderList(); renderDetail(1, false);
+</script>
+</body>
+</html>

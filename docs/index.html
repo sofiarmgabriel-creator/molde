@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molde Design System</title>
+<link rel="icon" href="/docs/molde.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&display=swap" rel="stylesheet"> <!-- the Molde wordmark only -->
+<!-- The docs site is built with the system itself -->
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip ds-link" href="#main">Skip to content</a>
+
+<!-- Navigation rail (Material 3 pattern): sections as icon + label. Becomes a bottom bar on phones. -->
+<nav class="rail" aria-label="Sections">
+  <a class="rail-item" href="#/" data-rail="home"><span class="rail-pill"><span class="ds-icon" data-icon="house" aria-hidden="true"></span></span><span class="rail-label">Home</span></a>
+  <button class="rail-item" type="button" data-rail="foundations" aria-expanded="false" aria-controls="drawer"><span class="rail-pill"><span class="ds-icon" data-icon="eye" aria-hidden="true"></span></span><span class="rail-label">Foundations</span></button>
+  <button class="rail-item" type="button" data-rail="patterns" aria-expanded="false" aria-controls="drawer"><span class="rail-pill"><span class="ds-icon" data-icon="star" aria-hidden="true"></span></span><span class="rail-label">Patterns</span></button>
+  <button class="rail-item" type="button" data-rail="components" aria-expanded="false" aria-controls="drawer"><span class="rail-pill"><span class="ds-icon" data-icon="squares-four" aria-hidden="true"></span></span><span class="rail-label">Components</span></button>
+</nav>
+
+<!-- Navigation drawer: the pages of the section picked in the rail -->
+<aside class="drawer" id="drawer" aria-label="Pages" data-open="false">
+  <div class="drawer-panel" data-panel="foundations" hidden></div>
+  <div class="drawer-panel" data-panel="components" hidden></div>
+  <div class="drawer-panel" data-panel="patterns" hidden></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- Theme controller: floats over every page, so you see the page change while you adjust it -->
+<button class="ds-button theme-fab" data-variant="secondary" type="button" popovertarget="themePanel"><span class="ds-icon ds-button__icon" data-icon="pencil-simple" aria-hidden="true"></span><span class="ds-button__label">Style Controller</span></button>
+<div class="theme-panel" id="themePanel" popover role="dialog" aria-labelledby="themeTitle">
+  <div class="theme-head"><h2 class="drawer-title" id="themeTitle">Style Controller</h2>
+    <!-- Light / dark, top right of the controller (still part of the settings form) -->
+      <div class="ds-segmented mode-toggle" id="modeToggle" role="radiogroup" aria-label="Color mode" data-size="sm">
+      <label class="ds-segment"><input class="ds-segment__input" type="radio" name="mode" value="light" form="settings" aria-label="Light"><span class="ds-icon" data-icon="sun" aria-hidden="true"></span></label>
+      <label class="ds-segment"><input class="ds-segment__input" type="radio" name="mode" value="dark" form="settings" aria-label="Dark"><span class="ds-icon" data-icon="moon" aria-hidden="true"></span></label>
+    </div>
+    <button class="ds-button ds-icon-button" data-variant="ghost" data-size="sm" type="button" popovertarget="themePanel" popovertargetaction="hide" aria-label="Close Style Controller"><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button></div>
+  <p class="ds-text" data-role="body-sm" data-tone="secondary">Changes this whole site and every sandbox. Remembered on this browser.</p>
+    <form class="settings" id="settings" aria-label="Style settings">
+      <div class="group" role="group" aria-labelledby="g-color"><h3 id="g-color">Color and surface</h3>
+        <label>Palette<span class="ds-input" data-size="sm"><select class="ds-input__field" name="theme">
+        <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
+        <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option><option value="solar">Solar (new)</option><option value="bluechip">Bluechip (new)</option><option value="ember">Ember (new)</option></select></span></label>
+        <label>Surface<span class="ds-input" data-size="sm"><select class="ds-input__field" name="surface"><option value="theme">Theme default</option><option value="flat">Flat</option><option value="glass">Glass</option><option value="clay">Clay</option><option value="soft">Soft</option><option value="skeuo">Skeuo</option></select></span></label>
+      </div>
+      <div class="group" role="group" aria-labelledby="g-shape"><h3 id="g-shape">Shape and motion</h3>
+        <div class="field"><span aria-hidden="true">Roundness</span><div class="ds-segmented" role="radiogroup" aria-label="Roundness" data-size="sm" data-fill>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="roundness" value="sharp">Sharp</label>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="roundness" value="soft">Soft</label>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="roundness" value="round">Round</label>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="roundness" value="pill">Pill</label>
+        </div></div>
+        <div class="field"><span aria-hidden="true">Icons</span><div class="ds-segmented" role="radiogroup" aria-label="Icons" data-size="sm" data-fill>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="iconStyle" value="outline">Outline</label>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="iconStyle" value="filled">Filled</label>
+        </div></div>
+        <div class="field"><span aria-hidden="true">Motion</span><div class="ds-segmented" role="radiogroup" aria-label="Motion" data-size="sm" data-fill>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="motion" value="liquid-weighty">Weighty</label>
+          <label class="ds-segment"><input class="ds-segment__input" type="radio" name="motion" value="liquid-silky">Silky</label>
+        </div></div>
+      </div>
+      <details class="group"><summary>Headings (preview)<span class="ds-icon" data-icon="caret-down" aria-hidden="true"></span></summary>
+        <label>Font<span class="ds-input" data-size="sm"><select class="ds-input__field" name="displayFont"></select></span></label>
+        <label>Weight<span class="ds-input" data-size="sm"><select class="ds-input__field" name="headingWeight"><option value="500">Medium (500)</option><option value="600">Semibold (600)</option></select></span></label>
+        <label>Letter spacing<span class="ds-input" data-size="sm"><select class="ds-input__field" name="headingSpacing"><option value="tight">Tight (current)</option><option value="relaxed">Relaxed</option></select></span></label>
+      </details>
+    </form>
+</div>
+
+<main class="main" id="main" tabindex="-1"></main>
+<script type="module" src="site.js"></script>
+</body>
+</html>

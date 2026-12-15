@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Icon Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../build/web/tokens.css">
+<link rel="stylesheet" href="../../../build/web/icons.css">
+<link rel="stylesheet" href="icon.css">
+<style>
+  /* Preview page only (not part of the component) */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--color-background-page); color: var(--color-text-primary); font: var(--type-body-md); transition: background .3s, color .3s; }
+  main { max-width: 1100px; margin: 0 auto; padding: 0 16px 96px; }
+  h1, h2 { font: var(--type-heading-sm); margin: 0 0 4px; }
+  .lead { color: var(--color-text-secondary); margin: 0 0 20px; max-width: 68ch; }
+  section { padding: 32px 0; border-top: 1px solid var(--color-border-subtle); }
+  .bar { position: sticky; top: 0; z-index: 10; background: var(--color-background-page); border-bottom: 1px solid var(--color-border-subtle); }
+  .bar-in { max-width: 1100px; margin: 0 auto; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; }
+  .bar .t { flex: 1 1 100%; display: flex; gap: 10px; align-items: baseline; }
+  .bar label { display: flex; flex-direction: column; gap: 2px; font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .04em; }
+  select { font: var(--type-body-sm); color: var(--color-text-primary); background: var(--color-background-surface); border: 1px solid var(--color-border-strong); border-radius: 8px; padding: 6px 8px; min-height: 36px; }
+  .hint { font: var(--type-caption); color: var(--color-text-secondary); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+  .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border-radius: var(--radius-card); background: var(--color-background-surface); border: 1px solid var(--color-border-subtle); }
+  .cell code { font: var(--type-caption); color: var(--color-text-secondary); text-align: center; word-break: break-word; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .swatch { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-control); }
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="t"><h1>Icon</h1><span class="hint">Draft 1 · Phosphor Icons (MIT) · <span id="count"></span></span></div>
+  <label>Theme<select id="theme">
+    <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
+    <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option></select></label>
+  <label>Mode<select id="mode"><option>light</option><option>dark</option></select></label>
+  <label>Icon style<select id="iconStyle"><option value="outline">Outline</option><option value="filled">Filled</option></select></label>
+</div></div>
+
+<main>
+  <section style="border:0">
+    <h2>Sizes</h2>
+    <p class="lead">16, 20 (default), 24 and 32px. Icons take the color of the text around them.</p>
+    <div class="row">
+      <span class="ds-icon" data-icon="sparkle" data-size="sm" aria-hidden="true"></span>
+      <span class="ds-icon" data-icon="sparkle" aria-hidden="true"></span>
+      <span class="ds-icon" data-icon="sparkle" data-size="lg" aria-hidden="true"></span>
+      <span class="ds-icon" data-icon="sparkle" data-size="xl" aria-hidden="true"></span>
+    </div>
+  </section>
+  <section>
+    <h2>Color comes from the text</h2>
+    <p class="lead">No icon colors to maintain: on a primary fill it is white, on an error message it is red.</p>
+    <div class="row">
+      <span class="swatch" style="background:var(--color-background-primary);color:var(--color-text-on-primary)"><span class="ds-icon" data-icon="paper-plane-tilt" aria-hidden="true"></span>On primary</span>
+      <span class="swatch" style="background:var(--color-background-accent);color:var(--color-text-on-accent)"><span class="ds-icon" data-icon="sparkle" aria-hidden="true"></span>On accent</span>
+      <span class="swatch" style="color:var(--color-text-error)"><span class="ds-icon" data-icon="warning-circle" aria-hidden="true"></span>Error</span>
+      <span class="swatch" style="color:var(--color-text-success)"><span class="ds-icon" data-icon="check-circle" aria-hidden="true"></span>Success</span>
+      <span class="swatch" style="color:var(--color-text-secondary)"><span class="ds-icon" data-icon="info" aria-hidden="true"></span>Secondary</span>
+    </div>
+  </section>
+  <section>
+    <h2>The set</h2>
+    <p class="lead">Switch "Icon style" above to see every icon filled. To add one, find it on phosphoricons.com, add its name to <code>components/icon/icons.json</code> and run <code>npm run icons</code>.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<script type="module">
+  const html = document.documentElement;
+  const attr = { theme: 'theme', mode: 'mode', iconStyle: 'iconStyle' };
+  for (const id of Object.keys(attr)) {
+    const s = document.getElementById(id);
+    const apply = () => { html.dataset[attr[id]] = s.value; };
+    s.addEventListener('change', apply); apply();
+  }
+  const { icons } = await (await fetch('../../icon/icons.json')).json();
+  document.getElementById('count').textContent = `${icons.length} icons`;
+  document.getElementById('grid').innerHTML = icons.map((n) =>
+    `<div class="cell"><span class="ds-icon" data-icon="${n}" data-size="lg" aria-hidden="true"></span><code>${n}</code></div>`).join('');
+</script>
+</body>
+</html>

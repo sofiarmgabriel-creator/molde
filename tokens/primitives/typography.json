@@ -1,0 +1,63 @@
+{
+  "font-family": {
+    "$description": "Every candidate font. A theme picks one display + one text font; the theme selector lets you compare. All free.",
+    "$type": "fontFamily",
+    "dm-sans": { "$value": ["DM Sans", "system-ui", "sans-serif"], "$description": "Text candidate. Google Fonts, OFL." },
+    "inter": { "$value": ["Inter", "system-ui", "sans-serif"], "$description": "Text candidate. Google Fonts, OFL. On the AI-default blocklist if used alone." },
+    "syne": { "$value": ["Syne", "DM Sans", "sans-serif"], "$description": "Display font (chosen 2026-12-04). Google Fonts, OFL." },
+    "geist": { "$value": ["Geist", "DM Sans", "sans-serif"], "$description": "Second display font (added 2026-12-09). Clean, technical, neutral grotesk by Vercel. Google Fonts, OFL. Weights 100–900." },
+    "space-mono": { "$value": ["Space Mono", "ui-monospace", "monospace"], "$description": "Third display font (added 2026-12-10). Monospaced, retro-technical, by Colophon for Google. Google Fonts, OFL. Only two weights: 400 and 700 (no 500/600, so medium and semibold show as 400 or 700). Wide letters: headings take more room." },
+    "clash-display": { "$value": ["Clash Display", "DM Sans", "sans-serif"], "$description": "Display candidate. Fontshare (ITF Free Font License)." },
+    "cabinet-grotesk": { "$value": ["Cabinet Grotesk", "DM Sans", "sans-serif"], "$description": "Display candidate. Fontshare (ITF Free Font License)." },
+    "bebas-neue": { "$value": ["Bebas Neue", "Impact", "sans-serif"], "$description": "Display candidate. Google Fonts, OFL. Capitals only, one weight: short headings only." },
+    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+  },
+  "font-weight": {
+    "$type": "fontWeight",
+    "regular": { "$value": 400 },
+    "medium": { "$value": 500 },
+    "semibold": { "$value": 600 },
+    "bold": { "$value": 700 }
+  },
+  "font-size": {
+    "$description": "Two scales from a 16px base: desktop grows by ×1.333 per step (dramatic), mobile by ×1.2 (compact). Rounded to whole pixels.",
+    "$type": "dimension",
+    "desktop": {
+      "-2": { "$value": "12px" },
+      "-1": { "$value": "14px" },
+      "0": { "$value": "16px" },
+      "1": { "$value": "21px" },
+      "2": { "$value": "28px" },
+      "3": { "$value": "38px" },
+      "4": { "$value": "50px" },
+      "5": { "$value": "67px" },
+      "6": { "$value": "90px" }
+    },
+    "mobile": {
+      "-2": { "$value": "12px" },
+      "-1": { "$value": "14px" },
+      "0": { "$value": "16px" },
+      "1": { "$value": "19px" },
+      "2": { "$value": "23px" },
+      "3": { "$value": "28px" },
+      "4": { "$value": "33px" },
+      "5": { "$value": "40px" },
+      "6": { "$value": "48px" }
+    }
+  },
+  "line-height": {
+    "$description": "Multipliers. Big type needs tighter lines.",
+    "$type": "number",
+    "tight": { "$value": 1.05 },
+    "snug": { "$value": 1.2 },
+    "normal": { "$value": 1.4 },
+    "relaxed": { "$value": 1.55 }
+  },
+  "letter-spacing": {
+    "$type": "dimension",
+    "tighter": { "$value": "-0.03em", "$description": "Huge display sizes." },
+    "tight": { "$value": "-0.015em" },
+    "normal": { "$value": "0em" },
+    "wide": { "$value": "0.04em", "$description": "Capitals (labels, Bebas Neue)." }
+  }
+}

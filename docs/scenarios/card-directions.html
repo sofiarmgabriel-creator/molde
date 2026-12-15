@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Card directions · Exploration</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/build/web/tokens.css">
+<link rel="stylesheet" href="/build/web/icons.css">
+<link rel="stylesheet" href="/components/web/ds.css">
+<link rel="stylesheet" href="scenario.css">
+<style>
+  /* Exploration only: five ways to make cards bolder, built from theme roles so they work in every palette.
+     Nothing here is part of the system yet. Pick a direction (or mix), then it becomes a Card variant. */
+  .page { max-width: 1120px; margin: 0 auto; padding: var(--space-inset-xl) var(--space-inset-lg); display: flex; flex-direction: column; gap: var(--space-stack-xl); }
+  .dir { display: grid; grid-template-columns: 260px 1fr; gap: var(--space-stack-lg); align-items: start; }
+  .dir__about { display: flex; flex-direction: column; gap: var(--space-stack-sm); position: sticky; top: var(--space-inset-lg); }
+  .dir__tag { font: var(--type-caption); color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: .08em; }
+  .dir__refs { font: var(--type-body-sm); color: var(--color-text-secondary); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-stack-md); }
+  @media (max-width: 860px) { .dir { grid-template-columns: 1fr; } .dir__about { position: static; } }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+
+  .x-card { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-stack-md); padding: var(--space-inset-lg); border-radius: var(--radius-card); }
+  .x-card .label { font: var(--type-label); opacity: .85; }
+  .x-card .big { font: var(--type-heading-lg); font-family: var(--font-family-display, inherit); font-size: 40px; letter-spacing: -0.02em; line-height: 1; }
+  .x-card .sub { font: var(--type-body-sm); opacity: .85; }
+  .x-card .row { gap: var(--space-inline-sm); }
+
+  /* A · Glow: color light inside the card, made from the theme's primary and accent (no images needed) */
+  .glow { background: var(--color-background-surface); color: var(--color-text-primary); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .glow::before, .glow::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; filter: blur(40px); opacity: .9; }
+  .glow::before { width: 70%; aspect-ratio: 1; right: -20%; top: -30%; background: var(--color-background-primary); }
+  .glow::after { width: 55%; aspect-ratio: 1; right: 10%; bottom: -35%; background: var(--color-background-accent); }
+  .glow .sub, .glow .label { color: var(--color-text-secondary); opacity: 1; }
+
+  /* B · Photo: a full-bleed picture with the text on a dark fade at the bottom, so it stays readable on any photo.
+     Exploration only: these two are free Unsplash photos linked from their site, not saved in the project. */
+  .photo { color: var(--color-white, #fff); }
+  .photo .ph { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; background: #0D0B1A; } /* lint-tokens-ignore: dark while the photo loads */
+  .photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgb(0 0 0 / .45), transparent 35%, rgb(0 0 0 / .7)); } /* lint-tokens-ignore */
+  .photo .ph-note { position: absolute; top: var(--space-inset-md); right: var(--space-inset-md); font: var(--type-caption); padding: 2px 8px; border-radius: var(--radius-full); background: rgb(0 0 0 / .35); color: inherit; text-decoration: none; } /* lint-tokens-ignore */
+  .photo .ph-note:hover { text-decoration: underline; }
+
+  /* C · Object: one bold 3D-looking object breaking out of the card (an illustration or a cut-out photo in real use) */
+  .object { background: var(--color-background-primary-subtle); color: var(--color-text-on-primary-subtle); overflow: visible; margin-top: 40px; }
+  .object .orb { position: absolute; right: var(--space-inset-lg); top: -40px; width: 120px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+    background: radial-gradient(circle at 32% 28%, var(--color-white, #fff) 0 6%, transparent 30%), radial-gradient(circle at 50% 55%, var(--color-background-accent), var(--color-background-primary) 75%);
+    box-shadow: 0 24px 40px -16px var(--color-background-primary), inset -8px -12px 24px rgb(0 0 0 / .25); color: var(--color-text-on-primary); } /* lint-tokens-ignore */
+  .object .orb .ds-icon { --_size: 44px; }
+
+  /* D · Tinted: each card wears a pale tint of a different palette color (good for a grid of stats) */
+  .tint-a { background: linear-gradient(160deg, var(--color-background-primary-subtle), var(--color-background-surface)); color: var(--color-text-on-primary-subtle); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .tint-b { background: linear-gradient(160deg, var(--color-background-accent-subtle), var(--color-background-surface)); color: var(--color-text-on-accent-subtle); box-shadow: inset 0 0 0 1px var(--color-border-subtle); }
+  .tint-a .ico, .tint-b .ico { width: 44px; height: 44px; border-radius: var(--radius-control); display: grid; place-items: center; background: var(--color-background-surface); box-shadow: var(--shadow-1); }
+
+  /* E · Inverse: a dark card on a light page (or light on dark), with one hot accent */
+  .inverse { background: var(--color-background-inverse); color: var(--color-text-inverse); }
+  .inverse .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-background-accent); display: inline-block; margin-inline-end: 6px; }
+  .inverse .bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--color-text-inverse) 20%, transparent); overflow: hidden; }
+  .inverse .bar i { display: block; height: 100%; width: 64%; background: var(--color-background-accent); border-radius: inherit; }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="stack-sm">
+    <span class="dir__tag">Exploration · A, B, D and E are now Card variants (see Card)</span>
+    <h1 class="ds-heading" data-size="lg">Bolder cards: five directions</h1>
+    <p class="ds-text" data-role="body-lg" data-tone="secondary">Each one is built from your theme colors, so switch the palette and mode in the docs to see it in every theme. Pick one or mix two; the winner becomes a Card variant on web and app.</p>
+  </header>
+
+  <section class="dir" aria-labelledby="dA">
+    <div class="dir__about"><span class="dir__tag">A</span><h2 class="ds-heading" data-size="sm" id="dA">Glow</h2>
+      <p class="ds-text" data-tone="secondary">Soft light from the theme's main and accent colors, inside the card. Bold without any images.</p>
+      <p class="dir__refs">Like Luma AI, Seto, Solar Foods</p></div>
+    <div class="cards">
+      <article class="x-card glow"><span class="label">Total balance</span><div><div class="big">€12,480</div><p class="sub">+€320 this month</p></div>
+        <div class="row"><button class="ds-button" data-variant="primary" data-size="sm"><span class="ds-button__label">Send</span></button><button class="ds-button" data-variant="secondary" data-size="sm"><span class="ds-button__label">Add money</span></button></div></article>
+      <article class="x-card glow"><span class="label">New</span><div><div class="big" style="font-size:28px">Split bills in one tap</div><p class="sub">Share a payment with friends and track who paid.</p></div>
+        <div class="row"><button class="ds-button" data-variant="ghost" data-size="sm"><span class="ds-button__label">Try it</span><span class="ds-icon ds-button__icon" data-icon="arrow-right" aria-hidden="true"></span></button></div></article>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="dB">
+    <div class="dir__about"><span class="dir__tag">B</span><h2 class="ds-heading" data-size="sm" id="dB">Photo</h2>
+      <p class="ds-text" data-tone="secondary">A full-bleed picture with the text on a dark fade. The most emotional; needs a set of photos (people, places, objects) that feel like your brand.</p>
+      <p class="dir__refs">Like Bluechip26, Solar Foods</p></div>
+    <div class="cards">
+      <article class="x-card photo"><img class="ph" alt="" src="https://images.unsplash.com/photo-1585208798174-6cedd86e019a?w=900&q=75&auto=format&fit=crop"><a class="ph-note" href="https://unsplash.com/photos/yellow-tram-in-historic-lisbon-street-ljhCEaHYWJ8" target="_blank" rel="noopener">Photo: Unsplash</a><span class="label">Savings goal</span><div><div class="big">Lisbon trip</div><p class="sub">€840 of €1,200 · 3 months left</p></div></article>
+      <article class="x-card photo"><img class="ph" alt="" src="https://images.unsplash.com/photo-1537724326059-2ea20251b9c8?w=900&q=75&auto=format&fit=crop"><a class="ph-note" href="https://unsplash.com/@alesnesetril" target="_blank" rel="noopener">Photo: Unsplash</a><span class="label">Card</span><div><div class="big" style="font-size:28px">Your metal card is on its way</div><p class="sub">Arrives Friday</p></div></article>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="dC">
+    <div class="dir__about"><span class="dir__tag">C</span><h2 class="ds-heading" data-size="sm" id="dC">Object</h2>
+      <p class="ds-text" data-tone="secondary">One bold 3D object or cut-out photo that breaks out of the card's edge. Playful and memorable; works best for one hero card per screen.</p>
+      <p class="dir__refs">Like Abivax, Silv, Seto</p></div>
+    <div class="cards">
+      <article class="x-card object"><span class="orb" aria-hidden="true"><span class="ds-icon" data-icon="wallet" data-weight="filled"></span></span><span class="label">Savings</span><div><div class="big">€3,200</div><p class="sub">4% a year, paid monthly</p></div></article>
+      <article class="x-card object"><span class="orb" aria-hidden="true"><span class="ds-icon" data-icon="lock-simple" data-weight="filled"></span></span><span class="label">Security</span><div><div class="big" style="font-size:28px">Your account is protected</div><p class="sub">Face ID and card freeze are on</p></div></article>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="dD">
+    <div class="dir__about"><span class="dir__tag">D</span><h2 class="ds-heading" data-size="sm" id="dD">Tinted</h2>
+      <p class="ds-text" data-tone="secondary">Each card wears a pale wash of a different palette color, with an icon tile. Calm, and great for a grid of numbers.</p>
+      <p class="dir__refs">Like Healthy</p></div>
+    <div class="cards">
+      <article class="x-card tint-a"><span class="ico"><span class="ds-icon" data-icon="arrow-down" aria-hidden="true"></span></span><div><span class="label">Income</span><div class="big">€4,250</div><p class="sub">This month</p></div></article>
+      <article class="x-card tint-b"><span class="ico"><span class="ds-icon" data-icon="arrow-up" aria-hidden="true"></span></span><div><span class="label">Spending</span><div class="big">€1,930</div><p class="sub">This month</p></div></article>
+    </div>
+  </section>
+
+  <section class="dir" aria-labelledby="dE">
+    <div class="dir__about"><span class="dir__tag">E</span><h2 class="ds-heading" data-size="sm" id="dE">Inverse</h2>
+      <p class="ds-text" data-tone="secondary">A dark card on a light page (light on dark in dark mode) with one hot accent. The strongest contrast; use it for the one card that matters most.</p>
+      <p class="dir__refs">Like Swap, Seto</p></div>
+    <div class="cards">
+      <article class="x-card inverse"><span class="label"><span class="dot" aria-hidden="true"></span>Budget · Groceries</span><div><div class="big">€420</div><p class="sub">of €500 this month</p></div><div class="bar" aria-hidden="true"><i></i></div></article>
+      <article class="x-card inverse"><span class="label">Quick swap</span><div><div class="big" style="font-size:28px">EUR → USD</div><p class="sub">1 EUR = 1.08 USD · no fee today</p></div>
+        <div class="row"><button class="ds-button" data-variant="accent" data-size="sm"><span class="ds-button__label">Swap now</span></button></div></article>
+    </div>
+  </section>
+</main>
+<script type="module">import './scenario.js';</script>
+</body>
+</html>

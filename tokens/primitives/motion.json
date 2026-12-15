@@ -1,0 +1,60 @@
+{
+  "duration": {
+    "$description": "How long things take. Small things move fast, big things take longer: feedback ≤150ms, transitions 200–400ms, signature moments up to 1000ms.",
+    "$type": "duration",
+    "0": { "$value": "0ms" },
+    "50": { "$value": "50ms" },
+    "100": { "$value": "100ms" },
+    "150": { "$value": "150ms" },
+    "200": { "$value": "200ms" },
+    "250": { "$value": "250ms" },
+    "300": { "$value": "300ms" },
+    "400": { "$value": "400ms" },
+    "500": { "$value": "500ms" },
+    "700": { "$value": "700ms" },
+    "1000": { "$value": "1000ms" }
+  },
+  "easing": {
+    "$description": "Curves for time-based motion (fades, color changes, progress). Movement uses springs instead.",
+    "$type": "cubicBezier",
+    "linear": { "$value": [0, 0, 1, 1], "$description": "Only for progress and loops." },
+    "standard": { "$value": [0.2, 0, 0, 1], "$description": "Moving within the screen." },
+    "enter": { "$value": [0, 0, 0, 1], "$description": "Arriving: fast start, long gentle landing." },
+    "exit": { "$value": [0.3, 0, 1, 1], "$description": "Leaving: quick and quiet." },
+    "liquid": { "$value": [0.32, 0.72, 0, 1], "$description": "Your direction: flows, then settles slowly. For morphs and shared elements." }
+  },
+  "spring": {
+    "$description": "Physics for anything that moves or follows a finger. stiffness = how strongly it pulls to its target, damping = how fast the bounce dies, mass = how heavy it feels. Not a standard token type yet, so each value is a plain number.",
+    "smooth": {
+      "$description": "No bounce. Silky.",
+      "stiffness": { "$type": "number", "$value": 170 },
+      "damping": { "$type": "number", "$value": 26 },
+      "mass": { "$type": "number", "$value": 1 }
+    },
+    "settle": {
+      "$description": "A tiny overshoot, then settles: lands with weight.",
+      "stiffness": { "$type": "number", "$value": 220 },
+      "damping": { "$type": "number", "$value": 20 },
+      "mass": { "$type": "number", "$value": 1.1 }
+    },
+    "bouncy": {
+      "$description": "Visible bounce. Celebration and reward moments only.",
+      "stiffness": { "$type": "number", "$value": 260 },
+      "damping": { "$type": "number", "$value": 12 },
+      "mass": { "$type": "number", "$value": 1 }
+    },
+    "snappy": {
+      "$description": "Quick, no bounce. Small feedback like toggles and presses.",
+      "stiffness": { "$type": "number", "$value": 500 },
+      "damping": { "$type": "number", "$value": 40 },
+      "mass": { "$type": "number", "$value": 1 }
+    }
+  },
+  "stagger": {
+    "$description": "Delay between items arriving one after another.",
+    "$type": "duration",
+    "tight": { "$value": "30ms" },
+    "normal": { "$value": "50ms" },
+    "loose": { "$value": "80ms" }
+  }
+}
