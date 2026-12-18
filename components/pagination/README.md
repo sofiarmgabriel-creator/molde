@@ -4,6 +4,10 @@
 
 Moves through long results one page at a time: search results, statements, tables. On phones, lists usually load more as you scroll; use Pagination there only when people need to find their way back to a page.
 
+## When to use
+- **Use it for** moving through long results one page at a time: search results, statements, tables.
+- **Use [Button](../button/README.md) instead** for a "Load more" action in a feed.
+
 ## Anatomy
 **Previous** and **Next** (Icon buttons) · **page numbers**: the first, the last, the current with its neighbours, and … for the gaps, never more than 7 · on phones, **"Page 3 of 12"** replaces the numbers.
 
@@ -22,10 +26,3 @@ Moves through long results one page at a time: search results, statements, table
 - A `nav` named "Pages"; the current page has `aria-current="page"`; each number is read as "Page 3".
 - Previous / Next have names ("Previous page") and `rel="prev|next"`.
 - Disabled ones use `aria-disabled="true"`, not removed, so the count of controls stays the same.
-
-## Files
-Web [`components/web/navigation/pagination.css`](../web/navigation/pagination.css), [`pagination.js`](../web/navigation/pagination.js) (`renderPagination`, `pageItems`) · App [`components/native/Pagination.tsx`](../native/Pagination.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: numbers with gaps, previous/next, disabled ends, phone status · used in Activity
-- [ ] Figma paused · [ ] screen reader test

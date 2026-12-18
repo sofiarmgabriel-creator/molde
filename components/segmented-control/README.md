@@ -4,6 +4,12 @@
 
 A compact row of 2–5 options where **exactly one** is on: "Week · Month · Year", "List · Grid", "Buy · Sell".
 
+## When to use
+- **Use it for** two to five options where exactly one is on: Week · Month · Year.
+- **Use [Tabs](../tabs/README.md) instead** for different sections of content.
+- **Use [Radio](../radio/README.md) instead** for a choice inside a form.
+- **Use [Tag](../tag/README.md) instead** for filters that can be on at the same time.
+
 ## Anatomy
 A track (`background/subtle`) with the options side by side · a **thumb** behind the current one (`background/surface-raised`, elevation 1) · each option: a label, an icon, or both.
 
@@ -23,10 +29,3 @@ A track (`background/subtle`) with the options side by side · a **thumb** behin
 - Built from real radio buttons in a group (`radiogroup`), so screen readers say "Month, 2 of 3, selected".
 - **Keyboard:** Tab reaches the group, ← → change the option.
 - Icon-only options have an `aria-label`.
-
-## Files
-Web [`components/web/navigation/segmented.css`](../web/navigation/segmented.css), `segmented.js` · App [`components/native/SegmentedControl.tsx`](../native/SegmentedControl.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: 2–5 options, labels and icons, sizes, fill width, sliding stretchy thumb, keyboard
-- [ ] Figma paused · [ ] real phone and screen reader test

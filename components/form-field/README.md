@@ -4,6 +4,10 @@
 
 Everything around a control that helps people fill it in: the **label**, a **hint**, an **error message** and, for limited text, a **counter**. It wraps an Input, a Textarea, a Select, or a group of checkboxes.
 
+## When to use
+- **Use it for** any control that people fill in: it adds the label, hint, error message and counter.
+- **Use [Input](../input/README.md) instead** for just the box people type into.
+
 ## Anatomy
 Label (and "(optional)") · the control · below it, the hint **or** the error message, and the counter on the right.
 
@@ -37,13 +41,3 @@ Label (and "(optional)") · the control · below it, the hint **or** the error m
 - An error sets `aria-invalid="true"` on the control. When errors appear after submit, the first one is focused, so it's announced.
 - Groups of checkboxes or radios use a `<fieldset>` with the label as `<legend>`.
 - The counter is shown, and also read out when people are close to the limit.
-
-## Files
-- Web: [`components/web/forms/field.css`](../web/forms/field.css) and `field.js` (error timing, counter, submit check), in the Form controls preview and the sandbox
-- App: [`components/native/FormField.tsx`](../native/FormField.tsx)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web + app: label, optional, hint, error with icon, counter, groups (fieldset)
-- [x] Error timing from the plan's rule: after leaving a touched field or on submit, cleared while fixing, first error focused
-- [ ] Figma: paused · [ ] real phone and screen reader test

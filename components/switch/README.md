@@ -4,6 +4,10 @@
 
 Turns one setting **on or off immediately**, like a light switch: notifications, dark mode, Face ID. If the change only happens after pressing "Save", use a **Checkbox** instead.
 
+## When to use
+- **Use it for** a setting that turns on or off immediately: notifications, dark mode, Face ID.
+- **Use [Checkbox](../checkbox/README.md) instead** for a choice that applies after pressing Save.
+
 ## Anatomy
 Track (40×24) · thumb · label (and optional hint). The label can sit **after** the switch (default) or **before** it, stretched across the row, as in settings lists.
 
@@ -26,12 +30,3 @@ Track (40×24) · thumb · label (and optional hint). The label can sit **after*
 - `role="switch"` (web) / `switch` role (app): announced as "Notifications, switch, on".
 - On and off differ by **position**, not only color.
 - Mobile: the row is at least 48px tall. Reduced motion: it jumps instead of sliding.
-
-## Files
-- Web: [`components/web/forms/switch.css`](../web/forms/switch.css)
-- App: [`components/native/Switch.tsx`](../native/Switch.tsx)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web and app: on/off, liquid stretch, spring slide, label before/after, every state
-- [ ] Figma: paused · [ ] real phone and screen reader test

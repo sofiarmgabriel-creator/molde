@@ -6,6 +6,11 @@ A box people type into. **Input** is one line (name, amount, email); **Textarea*
 
 An input is never used alone: it always sits in a **Form field**, which adds the visible label, the hint and the error message.
 
+## When to use
+- **Use it for** free text in one line (Input) or several lines (Textarea): a name, an amount, a message.
+- **Use [Select](../select/README.md) instead** for picking from a fixed list.
+- **Use [Search](../search/README.md) instead** for finding something by typing.
+
 ## Anatomy
 Outline box · optional **leading icon** (🔍 search, ✉ email) · optional **prefix/suffix** text (€, kg, .com) · the text · optional **trailing action** (an Icon button: clear, show password).
 
@@ -43,14 +48,3 @@ Same heights as Button, so an input and a button sit perfectly in a row. **On mo
 - Always a visible label, linked to the input (`<label for>` on web, `accessibilityLabel` on the app).
 - Errors: `aria-invalid` + message linked with `aria-describedby` (Form field).
 - The right keyboard: `type="email"`, `inputmode="decimal"`, `autocomplete="…"` on web, `keyboardType` / `textContentType` on the app.
-
-## Files
-- Web: [`components/web/forms/input.css`](../web/forms/input.css), preview `components/web/forms/preview.html`, `forms.js` (textarea growing in all browsers)
-- App: [`components/native/Input.tsx`](../native/Input.tsx) (`<Input>` and `<Input multiline>`)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web: sizes, icons, prefix/suffix, trailing action, every state, textarea that grows
-- [x] App: same, type-checked
-- [x] Form field (label, hint, error message): done 2026-12-02
-- [ ] Figma: paused · [ ] real phone and screen reader test

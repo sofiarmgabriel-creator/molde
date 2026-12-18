@@ -4,6 +4,11 @@
 
 One row in a list: a transaction, a contact, a setting, a menu of pages. Lists are the most common pattern in apps.
 
+## When to use
+- **Use it for** one row in a list: a transaction, a contact, a setting, a menu of pages.
+- **Use [Card](../card/README.md) instead** for one subject with several parts.
+- **Use [Summary list](../summary-list/README.md) instead** for label and value pairs.
+
 ## Anatomy
 **Leading** (optional): an icon, an Avatar, or a checkbox · **content**: title (`body-md`), optional supporting text (`body-sm`, secondary) and an optional overline (`caption`) · **trailing** (optional): meta text ("€42.50", "2 min ago"), a Badge, a Switch, or a › chevron when it opens something.
 
@@ -34,15 +39,6 @@ Groups rows under a heading: "Today", "Notifications". A real heading (`h2`/`h3`
 - The list is a real list (`ul`/`li`), so screen readers say "list, 12 items".
 - An interactive row is one link or button; its name is the title, and the supporting text is read as its description.
 - A row with a Switch or checkbox: the whole row toggles it, and the control carries the name.
-
-## Files
-Web [`components/web/containers/list.css`](../web/containers/list.css) · App [`components/native/List.tsx`](../native/List.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: leading icon/avatar/checkbox, 1–3 lines, trailing meta/badge/switch/chevron, interactive, current, disabled, inset dividers
-- [x] Section header with meta, action and sticky option (2026-12-03), used in Activity and Settings
-- [ ] Swipe actions on phones (archive, delete): when a scenario needs it
-- [ ] Figma paused · [ ] real phone and screen reader test
 
 ## Hover and a second action
 - Hover and press use a **see-through tint** of the text color, not a solid grey, so rows look right on every surface and in dark mode.

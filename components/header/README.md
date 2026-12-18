@@ -4,6 +4,11 @@
 
 The bar at the top of a screen: where you are, how to go back, and the main actions for that screen.
 
+## When to use
+- **Use it for** the top of a screen: where you are, how to go back and the main actions.
+- **Use [Breadcrumb](../breadcrumb/README.md) instead** for showing a page's place on a website.
+- **Use [Tabs](../tabs/README.md) instead** for switching between views on the same page.
+
 ## Variants
 | Variant | Looks | Use |
 |---|---|---|
@@ -27,10 +32,3 @@ The bar at the top of a screen: where you are, how to go back, and the main acti
 - A `<header>` landmark; the title is the page's `h1`.
 - Website navigation is a `<nav>` with `aria-current="page"` on the current link.
 - The phone menu button says "Menu" and opens a Drawer that traps focus.
-
-## Files
-Web [`components/web/overlays/header.css`](../web/overlays/header.css), `header.js` (scroll line, large title) · App [`components/native/Header.tsx`](../native/Header.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: app, large title that flows into the bar, website with phone menu, scroll line
-- [ ] Figma paused · [ ] real phone and screen reader test

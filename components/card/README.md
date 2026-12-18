@@ -4,6 +4,11 @@
 
 A container for **one subject**: a transaction summary, a case study, an account. It groups related things so they read as one.
 
+## When to use
+- **Use it for** grouping the things about one subject so they read as one: a transaction, a case study, an account.
+- **Use [List item](../list-item/README.md) instead** for many similar rows.
+- **Use [Summary list](../summary-list/README.md) instead** for label and value pairs.
+
 ## Variants
 | Variant | Looks | Use |
 |---|---|---|
@@ -54,12 +59,3 @@ Optional **media** at the top (image, edge to edge) · **header**: title (`headi
 - A clickable card is built around a real link or button (its title), stretched over the card, so screen readers hear "Trip to Lisbon, link" instead of every word in the card.
 - Inner buttons sit above that link, so they stay reachable by mouse, touch and keyboard.
 - Titles are real headings (level set by the page), so cards appear in the page outline.
-
-## Files
-Web [`components/web/containers/card.css`](../web/containers/card.css) · App [`components/native/Card.tsx`](../native/Card.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: 3 variants, media, header, body, footer, clickable card with hover, press and focus
-- [x] Bold cards (2026-12-04): Glow, Tinted, Inverse, Photo; accent color, big number, icon tile. App type-checked, not yet run on a phone
-- [ ] Selectable card (pick one plan, like a big radio): when a scenario needs it
-- [ ] Figma paused · [ ] real phone and screen reader test

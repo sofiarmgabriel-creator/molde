@@ -33,16 +33,6 @@ Same panel as **Select** (`background/surface-raised`, elevation 3, 200px minimu
 - The trigger has `aria-haspopup="menu"` and `aria-expanded`; the panel is a `menu` with `menuitem`s.
 - **Keyboard:** Enter, Space or ↓ opens on the first item, ↑ on the last · ↑ ↓ move · Home / End · typing a letter jumps · Enter runs the action · Esc closes · focus returns to the trigger.
 
-## Files
-- Web: [`components/web/forms/popover.css`](../web/forms/popover.css) (shared with Select), [`popover.js`](../web/forms/popover.js)
-- App: [`components/native/Menu.tsx`](../native/Menu.tsx) (an action sheet)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web: button or icon-button trigger, icons, hints, dividers, group label, radio choices, destructive, disabled, keyboard, action sheet on phones
-- [x] App: action sheet, type-checked
-- [ ] Submenus (only if needed) · [ ] Figma: paused · [ ] real phone and screen reader test
-
 ## When to use a ⋯ menu on a row
 Only for 3 or more actions, or when the row has no room for icon buttons (phones). For 1–2 actions, show icon buttons on the row. See List item → Row actions.
 

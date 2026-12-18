@@ -5,6 +5,7 @@
     "arrow-left",
     "arrow-up",
     "arrow-down",
+    "arrow-counter-clockwise",
     "caret-down",
     "caret-up",
     "caret-left",
@@ -56,6 +57,7 @@
     "linkedin-logo"
   ],
   "filledUsesBold": [
+    "arrow-counter-clockwise",
     "check",
     "x",
     "plus",

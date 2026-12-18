@@ -4,6 +4,11 @@
 
 A picture of a person or organization. When there's no photo, it shows **initials**; with no name either, a person icon.
 
+## When to use
+- **Use it for** showing who a person or organization is, next to their name, in lists, headers and groups.
+- **Use [Icon](../icon/README.md) instead** for a symbol for an action or a state.
+- **Use [Badge](../badge/README.md) instead** for a status or a count.
+
 ## Sizes
 xs 24 · sm 32 · **md 40** (default) · lg 56 · xl 80 (new `size/avatar` tokens).
 
@@ -23,10 +28,3 @@ xs 24 · sm 32 · **md 40** (default) · lg 56 · xl 80 (new `size/avatar` token
 ## Accessibility
 - Photo avatars have alt text (the name) unless the name is written right next to them; then the avatar is decorative (`alt=""`), so the name isn't read twice.
 - The status dot also needs words ("Online") nearby or in the label.
-
-## Files
-Web `components/web/atoms/avatar.css` + `avatar.js` (photo fallback, initials color) · App `components/native/Avatar.tsx` · Figma paused
-
-## Definition of Done (2026-12-02)
-- [x] Web + app: 5 sizes, photo / initials / icon, square for organizations, status dot, group
-- [ ] Figma: paused · [ ] real phone and screen reader test

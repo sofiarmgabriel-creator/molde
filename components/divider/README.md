@@ -4,6 +4,10 @@
 
 A thin line that separates groups: list rows, sections, "or" between two options.
 
+## When to use
+- **Use it for** separating groups when space alone isn't enough: list rows, sections, "or" between two options.
+- **Use [Card](../card/README.md) instead** for grouping things into one subject.
+
 ## Variants
 - **Horizontal** (default) or **vertical** (between items in a row, e.g. a toolbar).
 - **Strong**: a clearer break.
@@ -24,9 +28,3 @@ A thin line that separates groups: list rows, sections, "or" between two options
 
 ## Accessibility
 Decorative by default (hidden from screen readers). A divider between real sections of a page uses `<hr>` (`role="separator"`), so screen readers announce the break.
-
-## Files
-Web `components/web/atoms/feedback.css` · App `components/native/Feedback.tsx` · Figma paused
-
-## Definition of Done (2026-12-02)
-- [x] Web + app: horizontal, vertical, strong, inset, label

@@ -4,6 +4,10 @@
 
 A field for finding something by typing: a recipient, a transaction, a page. It can show **suggestions** while people type, and **recent searches** before they start.
 
+## When to use
+- **Use it for** finding something by typing: a recipient, a transaction, a page.
+- **Use [Input](../input/README.md) instead** for a normal text answer.
+
 ## Anatomy
 🔍 icon · the text · a **✕ clear** button (only when there's text) · optional keyboard hint on desktop (⌘K / Ctrl K) · optional spinner while results load · the **suggestions panel** (the same panel as Select): recent searches, then matches with the typed part in bold.
 
@@ -24,10 +28,3 @@ A field for finding something by typing: a recipient, a transaction, a page. It 
 - **Keyboard:** ↓ / ↑ move through suggestions, Enter picks, **Esc** closes the suggestions, and a second Esc clears the text.
 - The number of results is announced politely ("5 results").
 - The ✕ is a real button named "Clear search"; focus stays in the field after clearing.
-
-## Files
-Web [`components/web/forms/search.css`](../web/forms/search.css), `search.js` (`attachSearch`) · App [`components/native/Search.tsx`](../native/Search.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: clear, recent searches, suggestions with matching part in bold, no results, loading, shortcut hint, keyboard, live count
-- [ ] Figma paused · [ ] real phone and screen reader test

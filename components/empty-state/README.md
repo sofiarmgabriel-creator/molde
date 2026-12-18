@@ -4,6 +4,10 @@
 
 What to show when there's nothing to show: nothing yet, nothing found, or it couldn't load. A good empty state says what will appear here and offers the next step.
 
+## When to use
+- **Use it for** a screen or area with nothing to show yet: nothing here, nothing found, or it couldn't load.
+- **Use [Skeleton](../skeleton/README.md) instead** for content that is still loading.
+
 ## Kinds
 | Kind | Example | Art | Action |
 |---|---|---|---|
@@ -28,10 +32,3 @@ What to show when there's nothing to show: nothing yet, nothing found, or it cou
 - The title is a real heading at the right level for the page.
 - When results go from some to none after a search or filter, announce it (the Search component does this already).
 - Illustrations are decorative (`alt=""`): the title and text carry the meaning.
-
-## Files
-Web [`components/web/content/empty.css`](../web/content/empty.css) · App [`components/native/EmptyState.tsx`](../native/EmptyState.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: four kinds, two sizes, icon or illustration · used in Activity (no results)
-- [ ] On-brand illustrations per theme (a theme asset, later) · [ ] Figma paused · [ ] real phone and screen reader test

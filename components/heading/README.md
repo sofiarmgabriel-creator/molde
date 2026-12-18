@@ -4,6 +4,10 @@
 
 Titles that structure a page: page titles, section titles, card titles.
 
+## When to use
+- **Use it for** titles that give a page its structure: page, section and card titles.
+- **Use [Text](../text/README.md) instead** for running text, hints and captions.
+
 ## Two separate choices: level and size
 - **Level (1–6)** is the heading's place in the page outline. Screen-reader users jump between headings by level, like a table of contents. One level 1 per page, and don't skip levels going down.
 - **Size** is how big it looks: **display · lg · md · sm**.
@@ -31,14 +35,3 @@ They're separate on purpose: a card title can be a level 3 for the outline but l
 ## Accessibility
 - Real heading elements (`h1`–`h6` on web, `header` role on the app), so the outline works.
 - Sizes follow the person's text-size setting.
-
-## Files
-- Web: [`components/web/typography/heading.css`](../web/typography/heading.css)
-- App: [`components/native/Heading.tsx`](../native/Heading.tsx)
-- Figma: paused (the text styles already exist there)
-
-## Definition of Done: where Heading stands (2026-12-02)
-- [x] Web: level and size separate, defaults by level, balanced wrapping
-- [x] App: same props, header role, type-checked
-- [ ] Figma: paused
-- [ ] Not yet tested on a real phone or with a screen reader

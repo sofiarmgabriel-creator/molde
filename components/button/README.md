@@ -4,6 +4,11 @@
 
 A button starts an action. If it takes you somewhere else, it's a **Link**, even when it looks like a button.
 
+## When to use
+- **Use it for** starting an action: save, send, delete, open a dialog or a menu.
+- **Use [Link](../link/README.md) instead** for taking people somewhere else, with nothing else happening.
+- **Use [Icon button](../icon-button/README.md) instead** for an action with only an icon.
+
 ## Variants
 | Variant | Use it for | Colors (theme roles) |
 |---|---|---|
@@ -142,23 +147,3 @@ Rules for onboarding, checkout and any flow with Steps (decided 2026-12-03). Peo
 
 ## The wow detail
 The **liquid squash**: pressed buttons deform like a drop of liquid, not just shrink. With the *weighty* motion personality, the bounce back has a little overshoot. Same component, different feel per theme.
-
-## Files
-- Web: [`components/web/button/`](../web/button/): `button.css`, `button.js`, `preview.html`
-- App: [`components/native/Button.tsx`](../native/Button.tsx) (React Native, phone sizes, same variants, states and liquid squash)
-- Figma: **Button** component set in the Design System file
-
-## Definition of Done: where Button stands (2026-12-02)
-- [x] Platform type: **Resize**. Figma has a `Platform` property (Desktop / Mobile) with bigger mobile sizes
-- [x] Figma: 55 variants (Variant × State on Desktop/Medium, plus every size on Desktop and Mobile), auto layout, every color, padding, radius, height and text bound to variables and styles, plus an editable **Label** property
-- [x] Web code: theme roles only (`npm run lint:tokens` passes), every state: default, hover, focus-visible, pressed, disabled, loading, success
-- [x] Motion: liquid squash on press (theme springs), 150ms hover, sliding focus ring, loading fade, self-drawing check. Reduced-motion version: colors only, a pulse instead of a spin
-- [x] Wow detail: the liquid squash
-- [x] A11y: real `<button>`, keyboard (Space/Enter also squash), visible focus ring with a gap, `aria-disabled`, `aria-busy`, 48×48 tap area on mobile, AA contrast in all 12 themes
-- [x] Works in every theme and mode (checked: Violet dusk light, Neon night dark + pill)
-- [x] **Surface style** (decided 2026-12-02): it's a theme setting, not something the Button decides. Button has no surface options of its own; it only uses theme roles, so whatever the theme's surface does to those roles reaches it automatically
-- [x] **Icons** inside buttons (2026-12-02): web `ds-button__icon`; Figma booleans **Icon before / Icon after** with an icon swap, color bound to the label's variable. (Figma keeps the same padding with an icon; the 4px trim is web-only for now)
-- [x] **App (React Native)** version (2026-12-02): `<Button label variant size iconBefore iconAfter disabled loading success />`. Type-checked; not yet run on a phone
-- [ ] **Storybook** + Code Connect: once Storybook is set up
-- [ ] Not yet tested on a real phone or with a screen reader
-- [ ] Used in a reference scenario (Phase 7)

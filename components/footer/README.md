@@ -4,6 +4,10 @@
 
 The bottom of a website: who it is, where else to go, the legal links. Apps don't have one (their navigation lives in the Tab bar and Settings).
 
+## When to use
+- **Use it for** the bottom of a website: who it is, where else to go, the legal links.
+- **Use [Tab bar](../tab-bar/README.md) instead** for navigation in an app.
+
 ## Variants
 | Variant | Contents | When |
 |---|---|---|
@@ -23,10 +27,3 @@ The bottom of a website: who it is, where else to go, the legal links. Apps don'
 ## Accessibility
 - `footer` is a landmark ("contentinfo"); the link groups are a `nav` named "Footer", so it's different from the main navigation.
 - Group headings are real headings (`h2`), so screen reader users can jump between them.
-
-## Files
-Web [`components/web/layout/footer.css`](../web/layout/footer.css) · App: not needed · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web: full and simple, responsive, used in the Landing page
-- [ ] Figma paused · [ ] screen reader test

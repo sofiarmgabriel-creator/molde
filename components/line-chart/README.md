@@ -4,6 +4,11 @@
 
 Lines that show **change over time**: a balance across the year, spending by category month by month. It shares the frame, axis, legend, tooltip, table and colors with the [Bar chart](../chart/README.md).
 
+## When to use
+- **Use it for** change over time with many points: a balance across the year, spending month by month.
+- **Use [Bar chart](../chart/README.md) instead** for comparing amounts in a few categories.
+- **Use [Stat](../stat/README.md) instead** for one number.
+
 ## Variants
 | Variant | Looks | Use |
 |---|---|---|
@@ -52,15 +57,3 @@ The same `color/chart/*` roles as the bar chart, and the same order: **series 1 
 - **Phones:** the names at the line ends are hidden (the plot needs the width); the legend carries them.
 - **Windows high contrast:** lines and dots switch to the system colors.
 - **Safe data:** names and labels are inserted as text.
-
-## Files
-- Web: [`components/web/content/chart.css`](../web/content/chart.css), [`chart.js`](../web/content/chart.js) (`renderLineChart`)
-- App: [`components/native/LineChart.tsx`](../native/LineChart.tsx)
-- Figma: paused
-
-## Definition of Done (2026-12-04)
-- [x] Web: one series with wash and pill, several series with legend and end names, gaps, axis range, crosshair, tooltip, keyboard, table view, draw-in
-- [x] App: the same, touch to read, screen reader adjustable, table view; type-checked, not yet run on a phone
-- [x] Checked in light, dark and on a phone (web)
-- [ ] Sparkline (later)
-- [ ] Figma paused · [ ] real phone and screen reader test

@@ -9,6 +9,7 @@
     "tokens": "node scripts/build-tokens.mjs",
     "build": "npm run colors && npm run tokens && npm run icons && npm run audit:contrast && python3 scripts/build_primitives_preview.py",
     "lint:tokens": "node scripts/lint-tokens.mjs",
+    "lint:docs": "node scripts/check-component-pages.mjs",
     "serve": "node scripts/serve.mjs",
     "icons": "node scripts/build-icons.mjs",
     "audit:contrast": "node scripts/audit-contrast.mjs",

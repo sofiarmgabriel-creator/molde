@@ -185,7 +185,7 @@ function toHtml(md, baseUrl) {
   return box.innerHTML;
 }
 const metaChips = (meta) => meta
-  ? `<div class="meta">${meta.split(' · ').map((m) => `<span class="ds-badge" data-size="sm">${marked.parseInline(m).replace(/<\/?strong>/g, '')}</span>`).join('')}</div>` : '';
+  ? `<div class="meta">${meta.split(' · ').filter((m) => !/^status:/i.test(m)).map((m) => `<span class="ds-badge" data-size="sm">${marked.parseInline(m).replace(/<\/?strong>/g, '')}</span>`).join('')}</div>` : '';
 
 /* ---------- Router ---------- */
 window.addEventListener('hashchange', route);
@@ -244,10 +244,28 @@ function afterRender() {
   if (!sheetOpen) $('.page-head h1', main)?.focus({ preventScroll: true }); // the open list on phones keeps focus
 }
 
+/* The Overview of every component starts with the component itself, live, in its default look (the Sandbox is where you change it) */
+async function addExample(out, item) {
+  const sb = SANDBOXES[item.sandbox];
+  if (!sb) return;
+  await iconsReady;
+  const state = Object.fromEntries(sb.controls.map((c) => [c.id, c.default]));
+  const wrap = document.createElement('section');
+  wrap.className = 'overview-example';
+  wrap.innerHTML = `<div class="sb-canvas" data-viewport="desktop"><iframe data-sandbox src="/docs/frame.html" title="${esc(item.title)} example"></iframe></div>
+    <a class="ds-link" href="#/components/${item.id}/sandbox">Try it in the Sandbox</a>`;
+  out.prepend(wrap);
+  const frame = $('iframe', wrap);
+  frame.addEventListener('load', () => {
+    const html = sb.render(state).trim();
+    frame.contentWindow?.postMessage({ type: 'render', html: sb.wrap ? sb.wrap(html, state) : html, settings, bg: 'page' }, location.origin);
+  });
+}
+
 /* ---------- Component pages: Overview · Specs · Guidelines · Accessibility · Sandbox ---------- */
 async function renderComponent(item, group, tab) {
   const doc = parseDoc(await loadMd(item.md));
-  const buckets = { overview: [], specs: [], guidelines: [], accessibility: [], resources: [] };
+  const buckets = { overview: [], specs: [], guidelines: [], accessibility: [], hidden: [] };
   for (const s of doc.sections) {
     const hit = TAB_OF_HEADING.find(([re]) => re.test(s.title));
     buckets[hit ? hit[1] : 'specs'].push(s);
@@ -264,8 +282,8 @@ async function renderComponent(item, group, tab) {
     let md = current === 'overview' ? [doc.intro, sec(buckets.overview)].filter(Boolean).join('\n\n') : sec(buckets[current]);
     let html = md.trim() ? toHtml(md, item.md) : `<p class="empty">Nothing specific here yet. The other tabs and the sandbox cover it.</p>`;
     if (current === 'accessibility') html = `<div class="ds-alert" style="margin-bottom:24px"><span class="ds-icon ds-alert__icon" data-icon="info" aria-hidden="true"></span><div class="ds-alert__body"><p class="ds-alert__message">The system targets <strong>WCAG 2.2 AA</strong>. What's built in and what's your job, for every criterion: <a class="ds-link" data-tone="inherit" href="#/foundations/accessibility/checklist">Foundations → Accessibility</a>.</p></div></div>` + html;
-    if (current === 'overview' && buckets.resources.length) html += `<div class="resources">${toHtml(sec(buckets.resources), item.md)}</div>`;
     out.innerHTML = `<div class="doc">${html}</div>`;
+    if (current === 'overview') await addExample(out, item);
   }
   afterRender();
 }
@@ -424,7 +442,7 @@ async function renderSandbox(out, item) {
       <div class="sb-canvas" data-viewport="${view.viewport}"><iframe data-sandbox src="/docs/frame.html" title="${esc(item.title)} sandbox preview"></iframe></div>
     </div>
     <form class="sb-controls" aria-label="${esc(item.title)} controls"><h2>Controls</h2>${sb.controls.map((c) => `<div data-ctl="${c.id}">${control(c, state[c.id])}</div>`).join('')}
-      <button class="ds-button" data-variant="ghost" data-size="sm" type="button" id="sbReset"><span class="ds-icon ds-button__icon" data-icon="arrow-left" aria-hidden="true"></span><span class="ds-button__label">Reset</span></button></form>
+      <button class="ds-button" data-variant="ghost" data-size="sm" type="button" id="sbReset"><span class="ds-icon ds-button__icon" data-icon="arrow-counter-clockwise" aria-hidden="true"></span><span class="ds-button__label">Reset</span></button></form>
     <div class="sb-code"><div class="sb-code-head"><span class="ds-text" data-role="label">Code</span>
       <button class="ds-button" data-variant="secondary" data-size="sm" type="button" id="sbCopy"><span class="ds-icon ds-button__icon" data-icon="copy" aria-hidden="true"></span><span class="ds-button__label">Copy</span></button></div>
       <p class="ds-text sb-note" data-role="body-sm" data-tone="secondary" id="sbNote" hidden></p>

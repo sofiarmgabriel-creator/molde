@@ -4,6 +4,11 @@
 
 A window **on top of the page** that needs an answer or a short task before people go back: confirming something serious, a small form, details that don't deserve a page.
 
+## When to use
+- **Use it for** a question or short task that needs an answer before people go back to the page: confirming something serious, a small form.
+- **Use [Alert](../alert/README.md) instead** for information people need while they work.
+- **Use [Toast](../toast/README.md) instead** for a result that needs no answer.
+
 ## Variants
 | Variant | Desktop | Phones | Use |
 |---|---|---|---|
@@ -44,12 +49,3 @@ A window **on top of the page** that needs an answer or a short task before peop
 - Focus moves into the dialog when it opens (to the safest useful control) and **returns to the button that opened it** when it closes.
 - The title names the dialog (`aria-labelledby`), and the description is read right after it (`aria-describedby`). The ✕ is named "Close".
 - Clicking the dimmed page closes it, unless it's a destructive confirmation (then only the buttons do).
-
-## Files
-Web [`components/web/overlays/dialog.css`](../web/overlays/dialog.css), `dialog.js` (`openDialog`, `closeDialog`) · App [`components/native/Dialog.tsx`](../native/Dialog.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: dialog, bottom sheet on phones, drawer, icon, scrolling body, actions, focus in/out, Esc, backdrop
-- [x] 2026-12-04: header with icon · title · ✕ on one line, optional description, ✕ standard
-- [x] 2026-12-04: Fullscreen variant (web `data-variant="fullscreen"`, app `fullscreen`)
-- [ ] Figma paused · [ ] real phone and screen reader test
