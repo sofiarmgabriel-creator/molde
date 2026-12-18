@@ -3,3 +3,4 @@ node_modules/
 .claude/
 # Moodboard of other people's work: add it back only if you have the right to publish it
 research/Sofia's board.pdf
+_site/

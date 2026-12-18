@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Why Molde</title>
+<meta name="claude:search" content="The story of Molde, a white-label design system: why it was made and the process behind it, from benchmark and concept to tokens, components and the first real product. A one-page story to read, with a purple opening and section links.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6eee1,#17131f);--alt:light-dark(#e8dadb,#211b2d);--card:light-dark(#fcf8f1,#2a2338);--ink:light-dark(#231c33,#f3eefb);--soft:light-dark(#51485f,#c9c0d8);--hero:light-dark(#6c55bd,#48368c);--accent:light-dark(#5a44a8,#bcaaf7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding:0 24px}
+h1,h2,h3{font-family:Syne,"DM Sans",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+header{background:var(--hero);color:#fff;padding:64px 0}
+header .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:center}
+h1{font-size:clamp(40px,7vw,64px);font-weight:700}
+header p{font-size:20px;max-width:34ch;margin:16px 0 0}
+.mark{width:min(100%,320px);justify-self:end}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+nav a{color:#fff;border:1px solid #ffffffa6;border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:500}
+nav a:hover{background:#fff;color:#4b3795}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+section{padding:64px 0}section:nth-of-type(even){background:var(--alt)}
+h2{font-size:clamp(30px,4.5vw,42px);margin-bottom:32px}
+h3{font-size:21px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px}
+article{background:var(--card);border-radius:24px;padding:28px}
+p,li{max-width:68ch}p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:8px}li::marker,h3{color:var(--accent)}
+article>:last-child{margin-bottom:0}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:24px;padding:12px 16px;margin-bottom:32px}
+th,td{text-align:left;vertical-align:top;padding:14px 12px}th{color:var(--accent)}tr+tr td{border-top:1px solid var(--alt)}
+@media(max-width:700px){header{padding:40px 0}header .in{grid-template-columns:1fr;gap:24px}.mark{width:112px;justify-self:start;order:-1}section{padding:48px 0}article{padding:22px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{border:0!important;padding:4px 8px}.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--accent)}}
+</style></head><body>
+<header><div class="in"><div><h1>Why Molde</h1><p>Why this design system exists, and how it was made, from the first benchmark to the first real page.</p><nav aria-label="Sections"><a href="#why">Why</a><a href="#process">Process</a><a href="#how-ai-was-used">How AI was used</a><a href="#where-it-is-now">Where it is now</a></nav></div><svg class="mark" viewBox="0 0 64 64" role="img" aria-label="Molde logo: an open mould with material inside"><rect width="64" height="64" rx="18" fill="#fff"/><path d="M16 46V29Q16 15 30 15H34Q48 15 48 29V46" fill="none" stroke="#6c55bd" stroke-width="6" stroke-linecap="round"/><rect x="25" y="22" width="14" height="27" rx="6" fill="#6c55bd"/></svg></div></header>
+<main><section id="why"><div class="in"><h2>Why</h2><div class="grid"><article><h3>For my side projects</h3>
+<p>I made Molde because I want to build side projects, and for me having a good design system in place is <strong>essential</strong>.</p>
+<p>The projects are very different: a portfolio that sells my work, a bold fintech app for iPhone and Android, and whatever comes next. Building each one from scratch means rebuilding the same buttons, forms and checks every time, with a different quality bar each time.</p>
+<p>There are plenty of great design systems out there. I wanted to create one for my own projects.</p>
+</article><article><h3>What I wanted</h3>
+<ul>
+<li><strong>Wow that works.</strong> Impact and usability weigh the same. Neither wins by default.</li>
+<li><strong>Minimum lovable products</strong>, not minimum viable ones: simple, elegant solutions that take care of every small detail.</li>
+<li><strong>People feel safe</strong>, trust what they see and never need a manual.</li>
+<li><strong>Motion that says something.</strong> Motion signals what changed, not just style.</li>
+<li><strong>Original.</strong> It shouldn&#39;t look like Material, Apple or a typical AI-generated interface.</li>
+</ul>
+</article><article><h3>And to learn</h3>
+<p>It was also a way to learn how to work with AI as a designer, and how to do it sustainably: using it where it helps and replacing it with plain scripts wherever a job repeats.</p>
+</article></div></div></section>
+<section id="process"><div class="in"><h2>Process</h2><div class="grid"><article><h3>1. Benchmark (no design yet)</h3>
+<ul>
+<li>Studied the leading systems, with Material 3 Expressive and Apple&#39;s guidelines as the main references: what they do well, not how they look.</li>
+<li>Kept a list of AI-default looks to avoid unless chosen on purpose.</li>
+</ul>
+</article><article><h3>2. Concept</h3>
+<ul>
+<li>Wrote down the vision, how people should feel and what the system must never be: boring, complex, hard to use, ugly or silent.</li>
+<li>Made a moodboard and six colour palettes, each checked for contrast.</li>
+<li>Explored surface styles (glass, aurora, clay, soft and flat) and decided not to pick one: <strong>the surface is a theme setting</strong>, so each project chooses its own.</li>
+<li>Found the motion personality in a motion playground: <strong>liquid that knows where it&#39;s going</strong>. It flows, then lands with a small, weighty bounce.</li>
+</ul>
+</article><article><h3>3. Foundations as tokens</h3>
+<ul>
+<li>Turned every decision into <strong>tokens</strong>: named values for colour, type, spacing, shape and motion, written once and used everywhere.</li>
+<li>Split them into two layers. <strong>Raw values</strong> (a specific blue, 16px) and <strong>roles</strong> (main action, text on surface, space between groups). Components only ever use roles, which is what makes a new look possible without touching them.</li>
+<li>Made <strong>roundness, motion, icons and surface theme settings</strong>, alongside palette and light or dark mode.</li>
+<li>One script turns the tokens into styles for the website and for the app, so both always match.</li>
+</ul>
+</article><article><h3>4. Designed in code</h3>
+<ul>
+<li>The system is designed and tested directly in code.</li>
+<li>The docs site is where I work: every component has a <strong>sandbox</strong> with live controls, desktop and phone views, and every theme.</li>
+</ul>
+</article><article><h3>5. Components, small to large</h3>
+<ul>
+<li>Built about <strong>40 components</strong>, from atoms (button, checkbox, tag) to larger parts (header, dialog, tab bar, charts).</li>
+<li>Every component has a phone version, every state, motion with a reduced-motion version, and written guidelines: when to use it, when not to, and accessibility.</li>
+<li><strong>Accessibility target: WCAG 2.2 AA</strong>, which European law also requires for banking products. Every colour pair is checked automatically each time the tokens are built, and the colours are fixed until they pass.</li>
+</ul>
+</article><article><h3>6. Tested on fictional products</h3>
+<ul>
+<li>Every component was tested in <strong>reference scenarios</strong>: send money, onboarding, a dashboard, settings, a list and detail, and a landing page.</li>
+<li>These run in several contrasting themes, to make sure the same parts work for very different projects.</li>
+</ul>
+</article><article><h3>7. The first real product</h3>
+<ul>
+<li>The portfolio became the pilot. It moves onto the system page by page, starting with one case study.</li>
+<li>That page showed what was missing: rules for <strong>building whole pages</strong>, not just components. So the system gained a page-building guide: one grid, five layout templates, how to show a lot of content and where the wow comes from, with measured checks.</li>
+<li>Fixes always happen in the system first, then flow into the portfolio, so every project gets them.</li>
+</ul>
+</article><article><h3>8. Name and identity</h3>
+<ul>
+<li>Named <strong>Molde</strong>, Portuguese for <em>mould</em>: the form that stays the same while what you pour into it changes. Tagline: <strong>One mould, every need</strong>.</li>
+<li>The logo is an open mould on a rounded tile that takes each theme&#39;s main colour.</li>
+</ul>
+</article></div></div></section>
+<section id="how-ai-was-used"><div class="in"><h2>How AI was used</h2><table class="stack">
+<thead>
+<tr>
+<th>Me</th>
+<th>AI</th>
+<th>Plain scripts, no AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Concept, moodboard, palettes, type, motion personality</td>
+<td>Research drafts, generating scales, checks, documentation drafts</td>
+<td>Building tokens for web and app</td>
+</tr>
+<tr>
+<td>Every aesthetic and UX decision</td>
+<td>Building components to the system&#39;s rules</td>
+<td>Contrast check of every colour pair</td>
+</tr>
+<tr>
+<td>Final review</td>
+<td>Reviewing projects against the system</td>
+<td>Catching hardcoded values in components</td>
+</tr>
+</tbody></table>
+<ul>
+<li><strong>Scripts over prompts.</strong> Anything repeatable became a script that costs nothing to run again.</li>
+<li><strong>Rules written once.</strong> Page building and project reviews became reusable instructions, so they never need re-explaining.</li>
+<li><strong>The look is always my call.</strong> AI suggests options. It never picks an aesthetic.</li>
+</ul>
+</div></section>
+<section id="where-it-is-now"><div class="in"><h2>Where it is now</h2><ul>
+<li><strong>Molde today:</strong> about 40 components, 9 palettes in light and dark, 4 roundness levels, 2 motion styles, 2 icon styles and 5 surfaces. That&#39;s 1,440 looks from the same parts.</li>
+<li><strong>Live:</strong> the portfolio, page by page.</li>
+<li><strong>Next:</strong> more portfolio pages, then the app, built from the same tokens.</li>
+</ul>
+</div></section></main>
+<script>{for(const t of document.querySelectorAll('.stack')){const h=[...t.rows[0].cells].map(c=>c.textContent);for(const r of [...t.rows].slice(1))[...r.cells].forEach((c,i)=>c.dataset.l=h[i])}}</script>
+</body></html>

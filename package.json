@@ -16,7 +16,9 @@
     "serve:phone": "node scripts/serve.mjs --phone",
     "serve:portfolio": "node scripts/serve-portfolio.mjs",
     "serve:portfolio:phone": "node scripts/serve-portfolio.mjs --phone",
-    "sync:portfolio": "node scripts/sync-portfolio.mjs"
+    "sync:portfolio": "node scripts/sync-portfolio.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "docs:portfolio": "node scripts/build-pages.mjs --portfolio"
   },
   "devDependencies": {
     "@phosphor-icons/core": "2.1.1",

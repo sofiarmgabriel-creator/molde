@@ -4,6 +4,7 @@
 // Foundations: everything system-wide, one alphabetical list (styles and principles together, like Apple's Foundations). Motion has its own pages.
 export const FOUNDATIONS = [
   { id: 'molde', title: 'Molde', sub: 'Concept, logo, voice', md: '/docs/foundations/molde.md' },
+  { id: 'story', title: 'Why Molde', sub: 'Story and process', md: '/docs/foundations/story.md' },
   { id: 'accessibility', title: 'Accessibility', sub: 'WCAG 2.2 AA', md: '/docs/foundations/accessibility.md' },
   { id: 'imagery', title: 'Imagery', sub: 'Photos, screens, video', md: '/docs/foundations/imagery.md' },
   { id: 'page-building', title: 'Building pages', sub: 'Story, shape, phones', md: '/docs/foundations/page-building.md' },
