@@ -4,7 +4,7 @@
     "background": {
       "page": {
         "$type": "color",
-        "$value": "{color.electric-blue.neutral.100}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -12,11 +12,11 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.electric-blue.neutral.50}"
+        "$value": "{color.white}"
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{color.electric-blue.neutral.50}"
+        "$value": "{color.white}"
       },
       "inverse": {
         "$type": "color",
@@ -231,7 +231,7 @@
       },
       "bar": {
         "$type": "color",
-        "$value": "{color.electric-blue.blue.400}"
+        "$value": "{color.electric-blue.blue.300}"
       },
       "bar-highlight": {
         "$type": "color",

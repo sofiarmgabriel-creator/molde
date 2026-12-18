@@ -8,6 +8,10 @@
           "#725AC1",
           "#8D86C9"
         ],
+        "blue": [
+          "#424FD5",
+          "#2B36B0"
+        ],
         "neutral": [
           "#242038",
           "#CAC4CE",
@@ -16,11 +20,15 @@
       },
       "roles": {
         "primary": "violet",
-        "accent": "violet",
+        "accent": "blue",
         "neutral": "neutral"
       },
       "statusStyle": "classic",
-      "surface": "flat"
+      "surface": "flat",
+      "accentStep": {
+        "light": "700",
+        "dark": "600"
+      }
     },
     "sunset-heat": {
       "name": "Sunset heat",
@@ -35,13 +43,16 @@
           "#EDD382",
           "#F2F3AE"
         ],
+        "violet": [
+          "#725AC1"
+        ],
         "neutral": [
           "#020122"
         ]
       },
       "roles": {
         "primary": "terracotta",
-        "accent": "gold",
+        "accent": "violet",
         "neutral": "neutral"
       },
       "statusStyle": "classic",
@@ -200,6 +211,9 @@
           "#B98A70",
           "#5F3121"
         ],
+        "lilac": [
+          "#8D94DA"
+        ],
         "neutral": [
           "#040405",
           "#A9AFAD",
@@ -208,7 +222,7 @@
       },
       "roles": {
         "primary": "ember",
-        "accent": "clay",
+        "accent": "lilac",
         "neutral": "neutral"
       },
       "statusStyle": "classic",

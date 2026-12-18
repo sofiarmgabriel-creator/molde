@@ -2,10 +2,10 @@
 export default {
   "color": {
     "background": {
-      "page": "#e7ebf3",
+      "page": "#ffffff",
       "subtle": "#d2d8e2",
-      "surface": "#f3f7ff",
-      "surface-raised": "#f3f7ff",
+      "surface": "#ffffff",
+      "surface-raised": "#ffffff",
       "inverse": "#272b34",
       "hover": "#d2d8e2",
       "pressed": "#b9bec8",
@@ -57,13 +57,13 @@ export default {
     },
     "chart": {
       "series-1": "#4464ad",
-      "series-2": "#a15b06",
+      "series-2": "#ca7518",
       "series-3": "#517fee",
-      "series-4": "#d75a08",
+      "series-4": "#af4700",
       "series-5": "#9868de",
-      "series-6": "#9e8400",
+      "series-6": "#806a00",
       "other": "#9ca2ac",
-      "bar": "#8496dd",
+      "bar": "#a4b0f5",
       "bar-highlight": "#4464ad",
       "grid": "#d2d8e2"
     }

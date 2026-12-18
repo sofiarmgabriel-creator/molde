@@ -2,10 +2,10 @@
 export default {
   "color": {
     "background": {
-      "page": "#e9ebf3",
+      "page": "#ffffff",
       "subtle": "#d4d7e2",
-      "surface": "#f4f6ff",
-      "surface-raised": "#f4f6ff",
+      "surface": "#ffffff",
+      "surface-raised": "#ffffff",
       "inverse": "#292b33",
       "hover": "#d4d7e2",
       "pressed": "#babdc8",

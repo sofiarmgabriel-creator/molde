@@ -34,15 +34,17 @@ Strokes: dividers, outlines, the focus ring. `border/strong` is the one for inpu
 ## Themes
 | Palette | Feel |
 |---|---|
-| **Violet dusk** (default) | Calm violet on warm neutrals |
-| **Sunset heat** | Terracotta and orange, warm and bold |
+| **Violet dusk** (default) | Calm violet paired with electric blue (a deeper blue in light mode), on warm neutrals |
+| **Sunset heat** | Terracotta red paired with violet; warm and bold, with a cool surprise |
 | **Electric blue** | Bright, confident blue |
 | **Neon night** | Violet with a lime accent; made for dark mode |
 | **Indigo & olive** | Earthy, editorial |
 | **Blue & orange** | Classic opposites, high energy |
-| **Solar** *(new, 2026-12-04)* | Magenta with a hot orange accent on deep violet; glowing and bold |
+| **Solar** *(new, 2026-12-04)* | Magenta with a hot orange accent on deep violet; glowing and bold. |
 | **Bluechip** *(new)* | Icy steel blues on near-black; calm, serious fintech |
-| **Ember** *(new)* | Warm greige and black with one ember orange; grown-up and warm |
+| **Ember** *(new)* | Warm greige and black with burnt orange, paired with a soft lilac; grown-up and warm |
+
+**White is part of every theme** (2026-12-18): in light mode the page, cards, menus and dialogs are pure white, and each theme brings its own colour through primary, accent and text. Cards stand out with an outline or a shadow, not a tint.
 
 Each palette decides which of its hues is **primary** (main actions) and which is **accent** (the warm opposite), in `tokens/source/palettes.json`. Each has a **light** and a **dark** mode, designed separately rather than inverted.
 

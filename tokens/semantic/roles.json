@@ -3,10 +3,10 @@
 
   "color": {
     "background": {
-      "page":             { "light": "neutral.100", "dark": "neutral.950", "about": "The page behind everything." },
+      "page":             { "light": "white",       "dark": "neutral.950", "about": "The page behind everything. White in every light theme; the theme's own color comes from primary and accent." },
       "subtle":           { "light": "neutral.200", "dark": "neutral.900", "about": "Quiet bands and wells." },
-      "surface":          { "light": "neutral.50",  "dark": "neutral.900", "about": "Cards and panels." },
-      "surface-raised":   { "light": "neutral.50",  "dark": "neutral.800", "about": "Menus, popovers, sheets." },
+      "surface":          { "light": "white",       "dark": "neutral.900", "about": "Cards and panels." },
+      "surface-raised":   { "light": "white",       "dark": "neutral.800", "about": "Menus, popovers, sheets." },
       "inverse":          { "light": "neutral.900", "dark": "neutral.100", "about": "Tooltips, snackbars." },
       "hover":            { "light": "neutral.200", "dark": "neutral.800", "about": "Hover fill for things with no color of their own (secondary and ghost buttons, list rows)." },
       "pressed":          { "light": "neutral.300", "dark": "neutral.700", "about": "Pressed fill for the same." },

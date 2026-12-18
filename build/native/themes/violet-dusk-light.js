@@ -2,10 +2,10 @@
 export default {
   "color": {
     "background": {
-      "page": "#f7ece1",
+      "page": "#ffffff",
       "subtle": "#e8d9da",
-      "surface": "#fbf6f0",
-      "surface-raised": "#fbf6f0",
+      "surface": "#ffffff",
+      "surface-raised": "#ffffff",
       "inverse": "#242038",
       "hover": "#e8d9da",
       "pressed": "#cac4ce",
@@ -13,10 +13,10 @@ export default {
       "primary-hover": "#5a459d",
       "primary-pressed": "#44317a",
       "primary-subtle": "#ebeaf9",
-      "accent": "#8d86c9",
-      "accent-hover": "#a6a2d8",
-      "accent-pressed": "#c0bee6",
-      "accent-subtle": "#ebeaf9",
+      "accent": "#2b36b0",
+      "accent-hover": "#1f268d",
+      "accent-pressed": "#14186b",
+      "accent-subtle": "#e3eaff",
       "success": "#007f60",
       "success-subtle": "#c0fae3",
       "warning": "#d78f55",
@@ -25,8 +25,8 @@ export default {
       "error-hover": "#902c41",
       "error-pressed": "#6f1e2f",
       "error-subtle": "#ffe3e6",
-      "info": "#466ba8",
-      "info-subtle": "#e0ecff",
+      "info": "#2f71a5",
+      "info-subtle": "#dbeeff",
       "disabled": "#e8d9da"
     },
     "text": {
@@ -37,15 +37,15 @@ export default {
       "link": "#5a459d",
       "on-primary": "#ffffff",
       "on-primary-subtle": "#44317a",
-      "on-accent": "#181528",
-      "on-accent-subtle": "#44317a",
+      "on-accent": "#ffffff",
+      "on-accent-subtle": "#1f268d",
       "success": "#00654b",
       "on-success": "#ffffff",
       "warning": "#804303",
       "on-warning": "#181528",
       "error": "#902c41",
       "on-error": "#ffffff",
-      "info": "#365588",
+      "info": "#225985",
       "on-info": "#ffffff"
     },
     "border": {

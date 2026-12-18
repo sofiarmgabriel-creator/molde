@@ -4,7 +4,7 @@
     "background": {
       "page": {
         "$type": "color",
-        "$value": "{color.indigo-olive.neutral.100}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -12,11 +12,11 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.indigo-olive.neutral.50}"
+        "$value": "{color.white}"
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{color.indigo-olive.neutral.50}"
+        "$value": "{color.white}"
       },
       "inverse": {
         "$type": "color",

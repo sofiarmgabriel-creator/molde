@@ -2,10 +2,10 @@
 export default {
   "color": {
     "background": {
-      "page": "#e8ebf3",
+      "page": "#ffffff",
       "subtle": "#d4d7e2",
-      "surface": "#f4f6ff",
-      "surface-raised": "#f4f6ff",
+      "surface": "#ffffff",
+      "surface-raised": "#ffffff",
       "inverse": "#282b34",
       "hover": "#d4d7e2",
       "pressed": "#babdc8",
@@ -63,7 +63,7 @@ export default {
       "series-5": "#517fee",
       "series-6": "#9e8400",
       "other": "#838690",
-      "bar": "#788bff",
+      "bar": "#9bb1ff",
       "bar-highlight": "#424fd5",
       "grid": "#d4d7e2"
     }

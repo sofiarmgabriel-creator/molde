@@ -316,6 +316,8 @@ def to_dtcg(palettes, feedback):
             tree["color"][pid][job] = scale_tokens(scale, "Your picked status color")
             tree["color"][pid][job]["$extensions"] = {"status": p["status_info"][job]}
         tree["color"][pid]["$extensions"]["roles"] = {**p["roles"], **{j: j for j in p["status"]}}
+        if p.get("accentStep"):   # optional: use a different step of the accent scale in light or dark mode
+            tree["color"][pid]["$extensions"]["accentStep"] = p["accentStep"]
     tree["color"]["feedback"] = {"$description": "The base status colors. Each palette makes its own from these (see each palette's success, warning, error and info scales).",
                                  "$extensions": {"roles": {v: k for k, v in FEEDBACK_ROLES.items()}},
                                  **{name: scale_tokens(scale, "") for name, scale in feedback.items()}}
@@ -437,7 +439,7 @@ def main():
         for role, spec in p["scales"].items():
             label = f'{p["name"]} / {role}'
             scales[role] = neutral_from(spec["from"]) if isinstance(spec, dict) else build_scale(spec, warnings, label)
-        palettes[pid] = {"name": p["name"], "scales": scales, "roles": p["roles"]}
+        palettes[pid] = {"name": p["name"], "scales": scales, "roles": p["roles"], "accentStep": p.get("accentStep", {})}
     base = {k: v for k, v in src["feedback"].items() if not k.startswith("_")}
     for pid, p in src["palettes"].items():
         palettes[pid]["status"], palettes[pid]["status_info"] = status_scales(p, base, p["name"], warnings)

@@ -48,19 +48,19 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.violet-dusk.violet.600}"
+        "$value": "{color.violet-dusk.blue.600}"
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{color.violet-dusk.violet.700}"
+        "$value": "{color.violet-dusk.blue.700}"
       },
       "accent-pressed": {
         "$type": "color",
-        "$value": "{color.violet-dusk.violet.800}"
+        "$value": "{color.violet-dusk.blue.800}"
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{color.violet-dusk.violet.900}"
+        "$value": "{color.violet-dusk.blue.900}"
       },
       "success": {
         "$type": "color",
@@ -142,7 +142,7 @@
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{color.violet-dusk.violet.100}"
+        "$value": "{color.violet-dusk.blue.100}"
       },
       "success": {
         "$type": "color",

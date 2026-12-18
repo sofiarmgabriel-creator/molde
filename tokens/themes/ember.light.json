@@ -4,7 +4,7 @@
     "background": {
       "page": {
         "$type": "color",
-        "$value": "{color.ember.neutral.100}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -12,11 +12,11 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.ember.neutral.50}"
+        "$value": "{color.white}"
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{color.ember.neutral.50}"
+        "$value": "{color.white}"
       },
       "inverse": {
         "$type": "color",
@@ -48,19 +48,19 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.ember.clay.400}"
+        "$value": "{color.ember.lilac.400}"
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{color.ember.clay.300}"
+        "$value": "{color.ember.lilac.300}"
       },
       "accent-pressed": {
         "$type": "color",
-        "$value": "{color.ember.clay.200}"
+        "$value": "{color.ember.lilac.200}"
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{color.ember.clay.100}"
+        "$value": "{color.ember.lilac.100}"
       },
       "success": {
         "$type": "color",
@@ -142,7 +142,7 @@
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{color.ember.clay.800}"
+        "$value": "{color.ember.lilac.800}"
       },
       "success": {
         "$type": "color",
@@ -207,27 +207,27 @@
       },
       "series-2": {
         "$type": "color",
-        "$value": "{color.dataviz.cobalt.700}"
+        "$value": "{color.dataviz.purple.600}"
       },
       "series-3": {
         "$type": "color",
-        "$value": "{color.dataviz.gold.600}"
+        "$value": "{color.dataviz.lime.600}"
       },
       "series-4": {
         "$type": "color",
-        "$value": "{color.dataviz.purple.600}"
+        "$value": "{color.dataviz.cobalt.700}"
       },
       "series-5": {
         "$type": "color",
-        "$value": "{color.dataviz.coral.700}"
+        "$value": "{color.dataviz.gold.500}"
       },
       "series-6": {
         "$type": "color",
-        "$value": "{color.dataviz.pink.500}"
+        "$value": "{color.dataviz.pink.700}"
       },
       "other": {
         "$type": "color",
-        "$value": "{color.ember.neutral.600}"
+        "$value": "{color.ember.neutral.500}"
       },
       "bar": {
         "$type": "color",

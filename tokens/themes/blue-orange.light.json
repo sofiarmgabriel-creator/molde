@@ -4,7 +4,7 @@
     "background": {
       "page": {
         "$type": "color",
-        "$value": "{color.blue-orange.neutral.100}"
+        "$value": "{color.white}"
       },
       "subtle": {
         "$type": "color",
@@ -12,11 +12,11 @@
       },
       "surface": {
         "$type": "color",
-        "$value": "{color.blue-orange.neutral.50}"
+        "$value": "{color.white}"
       },
       "surface-raised": {
         "$type": "color",
-        "$value": "{color.blue-orange.neutral.50}"
+        "$value": "{color.white}"
       },
       "inverse": {
         "$type": "color",
@@ -207,7 +207,7 @@
       },
       "series-2": {
         "$type": "color",
-        "$value": "{color.blue-orange.orange.600}"
+        "$value": "{color.blue-orange.orange.500}"
       },
       "series-3": {
         "$type": "color",
@@ -215,7 +215,7 @@
       },
       "series-4": {
         "$type": "color",
-        "$value": "{color.dataviz.coral.500}"
+        "$value": "{color.dataviz.coral.600}"
       },
       "series-5": {
         "$type": "color",
@@ -223,7 +223,7 @@
       },
       "series-6": {
         "$type": "color",
-        "$value": "{color.dataviz.gold.500}"
+        "$value": "{color.dataviz.gold.600}"
       },
       "other": {
         "$type": "color",
@@ -231,7 +231,7 @@
       },
       "bar": {
         "$type": "color",
-        "$value": "{color.blue-orange.blue.400}"
+        "$value": "{color.blue-orange.blue.300}"
       },
       "bar-highlight": {
         "$type": "color",

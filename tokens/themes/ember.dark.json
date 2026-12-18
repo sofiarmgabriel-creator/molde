@@ -48,19 +48,19 @@
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.ember.clay.400}"
+        "$value": "{color.ember.lilac.400}"
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{color.ember.clay.300}"
+        "$value": "{color.ember.lilac.300}"
       },
       "accent-pressed": {
         "$type": "color",
-        "$value": "{color.ember.clay.200}"
+        "$value": "{color.ember.lilac.200}"
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{color.ember.clay.900}"
+        "$value": "{color.ember.lilac.900}"
       },
       "success": {
         "$type": "color",
@@ -142,7 +142,7 @@
       },
       "on-accent-subtle": {
         "$type": "color",
-        "$value": "{color.ember.clay.100}"
+        "$value": "{color.ember.lilac.100}"
       },
       "success": {
         "$type": "color",
@@ -207,11 +207,11 @@
       },
       "series-2": {
         "$type": "color",
-        "$value": "{color.dataviz.azure.500}"
+        "$value": "{color.ember.lilac.400}"
       },
       "series-3": {
         "$type": "color",
-        "$value": "{color.dataviz.coral.600}"
+        "$value": "{color.dataviz.gold.600}"
       },
       "series-4": {
         "$type": "color",
@@ -219,7 +219,7 @@
       },
       "series-5": {
         "$type": "color",
-        "$value": "{color.dataviz.gold.500}"
+        "$value": "{color.dataviz.lime.500}"
       },
       "series-6": {
         "$type": "color",
