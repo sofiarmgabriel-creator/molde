@@ -4,7 +4,7 @@
 
 A studio's website: hero, services, selected work, results, a quote, a contact form and a footer. The kind of page your portfolio needs.
 
-## Notes
+## About
 ### What it tests
 - **Big type and rhythm:** the display heading, large sections, readable widths.
 - **Clickable cards** with images and tags, standalone links, a contact form with validation and a loading button.
@@ -13,9 +13,3 @@ A studio's website: hero, services, selected work, results, a quote, a contact f
 
 ### Components used
 Heading (display, large), Text, Badge, Button, Card (clickable, media), Tag, Link, Avatar, Form field, Input, Toast.
-
-### Gaps found
-- ~~Site header with a phone menu~~ → now the real **Header** (website variant) with a **Drawer** menu (done 2026-12-03).
-- **Footer** (Phase 6).
-- **Quote / testimonial** and **Stat** patterns are hand-made.
-- **Real images:** the gradients stand in for photos; image handling (aspect ratios, loading, captions) needs a **Media** pattern.

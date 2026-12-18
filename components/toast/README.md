@@ -11,7 +11,7 @@ A short message that pops up after an action and usually goes away on its own: "
 
 ## Specs
 - `body-sm`, elevation 4, the theme's control radius (capped so it stays a soft rectangle), 360px wide at most. Fixed width; it grows taller with the text, **two lines at most**.
-- **Position** (changed 2026-12-04):
+- **Position:**
   - **Desktop:** top right.
   - **Phones:** top center, full width.
   - Always **just under the header**, never on top of it, so Back, the profile and the menu stay usable. On phones it also stays below the notch and status bar.
@@ -36,7 +36,7 @@ The same tones as the **Alert** banner, so a message looks the same whether it s
 | **Warning** | `background/warning-subtle` · `text/warning` + outline | warning | It worked, with a catch: "Saved offline. We'll sync when you're back online" |
 | **Error** | `background/error-subtle` · `text/error` + outline | warning-circle | Something failed that people can simply retry: "Couldn't send. **Try again**" |
 
-- Tones get the banner's **faint tone outline** and their own icon, always shown, so the tone is clear without color. (The colored side bar was removed on 2026-12-04.)
+- Tones get the banner's **faint tone outline** and their own icon, always shown, so the tone is clear without color.
 - Errors that need fixing (a form field, a blocked account) stay on the page as an Alert or a field error, never only a toast.
 - Code: web `showToast({ message, tone: 'success' })` · app `toast.show({ message, tone: 'success' })`.
 

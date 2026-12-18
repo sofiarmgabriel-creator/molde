@@ -18,7 +18,7 @@ A message **inside the page** about something that matters there: "Your card exp
 | **Warning** | Something may go wrong; people can act now | `warning-subtle` · `text/warning` |
 | **Error** | Something went wrong and needs action | `error-subtle` · `text/error` |
 
-Every pair is contrast-checked (4.5) in all 12 themes. There's no colored bar on the side (removed 2026-12-04): a faint outline in the tone frames it, and each tone's own icon is always shown, so the tone is clear even in grayscale and never color alone.
+Every pair is contrast-checked (4.5) in all 18 themes. There's no colored bar on the side: a faint outline in the tone frames it, and each tone's own icon is always shown, so the tone is clear even in grayscale and never color alone.
 
 ## Anatomy
 Tone icon · optional **title** (label weight) · message (`body-sm`) · optional **Show more** · optional **action** · optional ✕ to dismiss.

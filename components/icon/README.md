@@ -6,7 +6,7 @@ A small symbol that helps people recognise an action or a state faster. Icons su
 
 ## Source
 **Phosphor Icons** (MIT, free), wrapped in our own Icon component so the library could be swapped later without touching screens.
-The set the system ships is listed in [`icons.json`](icons.json) (45 icons today). **To add an icon:** find it on phosphoricons.com, add its name to `icons.json` and run `npm run icons`. This updates the web, the app and the data for Figma in one go.
+The set the system ships is listed in [`icons.json`](icons.json). **To add an icon:** find it on phosphoricons.com, add its name to `icons.json` and run `npm run icons`. This updates the web and the app in one go.
 
 ## Styles
 | Style | Looks | When |
@@ -26,7 +26,7 @@ The set the system ships is listed in [`icons.json`](icons.json) (45 icons today
 | xl | 32 | Empty states, feature highlights |
 
 ## Color
-An icon **has no color of its own**. It takes the color of the text next to it, so it always matches its label in every theme and mode: white on a primary button, red in an error message. In Figma, the icon starts as `color/text/primary`; inside components it is bound to the same variable as the label.
+An icon **has no color of its own**. It takes the color of the text next to it, so it always matches its label in every theme and mode: white on a primary button, red in an error message.
 
 ## Accessibility
 - **Decorative** icons (next to a word that says the same thing) are hidden from screen readers: `aria-hidden="true"`.

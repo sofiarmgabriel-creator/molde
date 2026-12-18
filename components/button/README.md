@@ -62,7 +62,7 @@ Mobile is bigger because fingers are bigger than cursors. On mobile, every butto
 - Icon-only buttons are a separate component, *Icon button*, because they need a text alternative.
 
 ## Usage: which button, or a link?
-Decided 2026-12-03, based on common UX practice (see Lauren Waage, *The Definitive Guide to Buttons in UX*, 2024).
+Based on common UX practice (see Lauren Waage, *The Definitive Guide to Buttons in UX*, 2024).
 
 ### 1. Does it *do* something, or *take you* somewhere?
 | It… | Use | Examples |
@@ -115,7 +115,7 @@ Both can take you somewhere. Pick by **where it sits**:
 | Dialog | **Cancel** Ghost or Secondary · **Save** Primary |
 
 ## Groups of buttons
-Rules for buttons that sit together (decided 2026-12-03). Code: `components/web/layout/actions.css` (`ds-actions`).
+Rules for buttons that sit together. Code: `components/web/layout/actions.css` (`ds-actions`).
 - **Same size.** Every button in a group, and every button that finishes the same step, uses one size. If the main action is `lg`, Back is `lg` too.
 - **Most important on the right** (at the end). Order by importance from left to right: ghost → secondary → primary. Example: *Share receipt* (ghost) · *Send another* (secondary). Back always goes on the far left, pushed away from the rest with a spacer.
 - **One primary per group**, at most. If two actions are equally important, neither is primary: use two secondaries.
@@ -125,7 +125,7 @@ Rules for buttons that sit together (decided 2026-12-03). Code: `components/web/
 - **Waiting for required fields:** the main button looks disabled until they're filled, but stays focusable and explains what's missing when pressed (see Form field).
 
 ## Buttons in a flow with steps
-Rules for onboarding, checkout and any flow with Steps (decided 2026-12-03). People learn where Next is on the first step; if it moves, they have to look for it again on every step.
+Rules for onboarding, checkout and any flow with Steps. People learn where Next is on the first step; if it moves, they have to look for it again on every step.
 - **One footer for the whole flow.** The buttons live in one actions bar (`ds-actions`) at the bottom of the panel, *outside* the step's content. The content changes; the footer stays.
 - **Fixed places.** Back is always on the far left, the main action always on the far right, with a spacer between them. Never put the buttons inside the content, where a longer text would push them down.
 - **Back on step 1 keeps its place.** It's hidden (`data-reserve`), not removed, so the main action doesn't slide over when Back appears on step 2.
@@ -143,7 +143,7 @@ Rules for onboarding, checkout and any flow with Steps (decided 2026-12-03). Peo
 - It's a real `<button>`, so Enter and Space work and screen readers announce it.
 - Disabled buttons use `aria-disabled` so they stay focusable and screen readers can still explain them. Consider *not* disabling at all: let people press, then explain what's missing (see the form error rule).
 - Loading sets `aria-busy="true"`, and the label stays available to screen readers.
-- Text contrast passes AA (4.5) in all 12 themes (see `tokens/themes/contrast-report.md`).
+- Text contrast passes AA (4.5) in all 18 themes (see `tokens/themes/contrast-report.md`).
 
 ## The wow detail
 The **liquid squash**: pressed buttons deform like a drop of liquid, not just shrink. With the *Liquid* motion style, the bounce back has a little overshoot. Same component, different feel per theme.

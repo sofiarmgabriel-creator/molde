@@ -28,4 +28,4 @@ Small symbols that help people recognise an action or a state faster. Icons supp
 ## Adding icons
 1. Find the icon on phosphoricons.com and note its name, e.g. `shopping-cart`.
 2. Add the name to `components/icon/icons.json`.
-3. Run `npm run icons`. It updates the web, the app and the data for Figma in one go.
+3. Run `npm run icons`. It updates the web and the app in one go.

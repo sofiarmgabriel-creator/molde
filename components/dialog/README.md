@@ -14,12 +14,12 @@ A window **on top of the page** that needs an answer or a short task before peop
 |---|---|---|---|
 | **Dialog** (default) | Centered, 560px wide (400 small, 720 large) | **Bottom sheet**, full width, slides up | Confirmations, short forms |
 | **Drawer** | A panel from the right edge, full height | Same, from the right | Navigation menus, filters, long side content |
-| **Fullscreen** (added 2026-12-04) | Fills the whole window, no corners | Same | A task that needs the whole screen: a demo or prototype, a long form. Same header with the ✕; Esc still closes |
+| **Fullscreen** | Fills the whole window, no corners | Same | A task that needs the whole screen: a demo or prototype, a long form. Same header with the ✕; Esc still closes |
 
 ## Anatomy
 **Header** · **body** (scrolls if long) · **footer** with the actions.
 
-**Header** (changed 2026-12-04). It works like the Card's header: a titles group with an icon button at the end.
+**Header.** It works like the Card's header: a titles group with an icon button at the end.
 - **Row 1: icon · title · ✕**, all on one line. The icon and the ✕ line up with the title's first line.
   - The **icon** is optional: a tone-colored circle, 40px, for confirmations.
   - The **title** is `heading-sm`.

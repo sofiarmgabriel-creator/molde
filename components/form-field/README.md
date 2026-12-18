@@ -28,13 +28,13 @@ Label (and "(optional)") · the control · below it, the hint **or** the error m
 - **Every control has a visible label.** Placeholders are examples, never labels.
 - **Mark the optional fields, not the required ones:** most fields in a good form are required, so "(optional)" is the exception worth pointing out. No asterisks.
 - **Hints say what's expected before people type:** the format ("25 characters, starting with PT50"), or why we ask ("We'll send receipts here").
-- **When errors appear** (the rule from the plan):
+- **When errors appear:**
   - Only after the person acts: when they **leave a field they typed in**, or **press submit**. Never on an untouched field.
   - On submit, the first field with an error gets the focus.
   - The error **clears as soon as it's fixed**, while typing. People don't have to leave the field again to see it's right.
 - **Error messages say how to fix it**, in plain words: "Enter an email like name@example.com", not "Invalid input".
 - **Spacing:** related fields 16px apart, unrelated sections 32px, the buttons 32px below the last field. Use `ds-form`, `ds-form__section` and `ds-form__row` (full table in Styles → Spacing).
-- **The main button waits for the required fields** (decided 2026-12-03): until every required field is filled, the Next / Review / Send button looks disabled (`aria-disabled="true"`). It stays focusable, and pressing it shows what's missing (errors on the empty fields, focus on the first), so nobody is left wondering why it doesn't work. Optional fields never block it.
+- **The main button waits for the required fields** : until every required field is filled, the Next / Review / Send button looks disabled (`aria-disabled="true"`). It stays focusable, and pressing it shows what's missing (errors on the empty fields, focus on the first), so nobody is left wondering why it doesn't work. Optional fields never block it.
 
 ## Accessibility
 - The label is linked to the control (`<label for>`), and the hint and error are linked with `aria-describedby`, so screen readers read them with the field.

@@ -387,7 +387,7 @@ async function renderStyle(item, tab, section = 'styles', subTab = '') {
 const choice = (name, label, opts, value) => `<div class="grp"><span aria-hidden="true">${label}</span><div class="ds-segmented" role="radiogroup" aria-label="${label}" data-size="sm">${opts.map(([v, l]) =>
   `<label class="ds-segment"><input class="ds-segment__input" type="radio" name="${name}" value="${v}" ${v === value ? 'checked' : ''}>${l}</label>`).join('')}</div></div>`;
 
-/* ---------- Patterns (scenarios): an Overview that says what they're for, then Preview (desktop / phone) · Notes ---------- */
+/* ---------- Patterns (scenarios): an Overview that says what they're for, then Preview (desktop / phone) · About ---------- */
 async function renderScenarios() {
   const url = '/docs/scenarios/overview.md';
   const doc = parseDoc(await loadMd(url));
@@ -401,12 +401,12 @@ async function renderScenarios() {
 const scenarioView = { viewport: 'desktop' };
 async function renderScenario(item, tab) {
   const doc = parseDoc(await loadMd(item.md));
-  const tabs = [['preview', 'Preview'], ['notes', 'Notes']];
+  const tabs = [['preview', 'Preview'], ['notes', 'About']];
   const current = tab === 'notes' ? 'notes' : 'preview';
   main.innerHTML = shell({ crumb: `Patterns · ${doc.meta}`, title: item.title, lead: doc.lead, meta: '', tabs, current, base: `#/scenarios/${item.id}` });
   const out = $('#tab', main);
   if (current === 'notes') {
-    const notes = doc.sections.find((s) => /notes/i.test(s.title));
+    const notes = doc.sections.find((s) => /about/i.test(s.title));
     out.innerHTML = `<div class="doc">${toHtml(notes?.body || '', item.md)}</div>`;
   } else {
     out.innerHTML = `<div class="sb-stage">

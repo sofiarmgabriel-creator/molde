@@ -5,9 +5,9 @@
 Type does most of the work in an interface. Two families, eleven roles, two scales.
 
 ## Overview
-- **Display font** for headings: **Syne** (Google Fonts, free; chosen 2026-12-04, replacing Clash Display). It is wide, so headings take more room than before.
-- **Second display font: Geist** (Google Fonts, free, by Vercel; added 2026-12-09). A clean, technical grotesk: calmer than Syne, for products or themes that want a quieter, more precise voice. It ships as the token `font-family-geist`. A theme points its display role to it (`font-family.display` → `{font-family.geist}`) to use it. 
-- **Third display font: Space Mono** (Google Fonts, free; added 2026-12-10). A monospaced, retro-technical face with an editorial feel. Token `font-family-space-mono`; a theme uses it by pointing `font-family.display` → `{font-family.space-mono}`. Two weights only (Regular 400, Bold 700), so headings set in medium or semibold show at the nearest of those. Its letters are wide, so long headings wrap sooner: keep display text short.
+- **Display font** for headings: **Syne** (Google Fonts, free; chosen for headings). It is wide, so headings take more room than before.
+- **Second display font: Geist** (Google Fonts, free, by Vercel). A clean, technical grotesk: calmer than Syne, for products or themes that want a quieter, more precise voice. It ships as the token `font-family-geist`. A theme points its display role to it (`font-family.display` → `{font-family.geist}`) to use it. 
+- **Third display font: Space Mono** (Google Fonts, free). A monospaced, retro-technical face with an editorial feel. Token `font-family-space-mono`; a theme uses it by pointing `font-family.display` → `{font-family.space-mono}`. Two weights only (Regular 400, Bold 700), so headings set in medium or semibold show at the nearest of those. Its letters are wide, so long headings wrap sooner: keep display text short.
 - Candidates kept in the theme selector: Clash Display, Cabinet Grotesk, Bebas Neue.
 - **Text font** for everything else: **DM Sans** (Google Fonts, free). Candidate: Inter.
 - Fonts are a **theme setting**: a brand can swap them without touching components.
@@ -26,7 +26,7 @@ The roles at the current screen width. Resize the window under 600px to see the 
 | heading-lg | 50 | 33 | Page titles |
 | heading-md | 38 | 28 | Section titles |
 | heading-sm | 28 | 23 | Card and group titles |
-| heading-xs | 21 | 19 | Titles in narrow cards (added 2026-12-04; Card switches to it on its own) |
+| heading-xs | 21 | 19 | Titles in narrow cards (Card switches to it on its own) |
 | body-lg | 21 | 19 | Intros |
 | body-md | 16 | 16 | Almost all text |
 | body-sm | 14 | 14 | Secondary details, tables |
@@ -36,8 +36,6 @@ The roles at the current screen width. Resize the window under 600px to see the 
 
 ## Choosing a display font
 Free candidates for headings, side by side. Use **Weight** and **Letter spacing** to see each one lighter or looser (these also apply to every heading on the site). **Try on the site** swaps the display font everywhere on this site and in every sandbox (only in your browser), so you can judge it on real pages. You can also switch it from the **Style Controller**.
-
-When you've chosen, tell me and I'll make it the system's display font (tokens, web, app and the Figma text styles).
 
 <div data-specimen="display-fonts"></div>
 

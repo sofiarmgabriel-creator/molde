@@ -44,7 +44,7 @@ Strokes: dividers, outlines, the focus ring. `border/strong` is the one for inpu
 | **Bluechip** | Icy steel blues on near-black; calm, serious fintech |
 | **Ember** | Warm greige and black with burnt orange, paired with a soft lilac; grown-up and warm |
 
-**White is part of every theme** (2026-12-18): in light mode the page, cards, menus and dialogs are pure white, and each theme brings its own colour through primary, accent and text. Cards stand out with an outline or a shadow, not a tint.
+**White is part of every theme:** in light mode the page, cards, menus and dialogs are pure white, and each theme brings its own colour through primary, accent and text. Cards stand out with an outline or a shadow, not a tint.
 
 Each palette decides which of its hues is **primary** (main actions) and which is **accent** (the warm opposite), in `tokens/source/palettes.json`. Each has a **light** and a **dark** mode, designed separately rather than inverted.
 
