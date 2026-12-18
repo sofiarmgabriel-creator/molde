@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SITE = join(ROOT, '..', 'portfolio-site');
+const SITE = join(ROOT, '..', 'Web-site', 'portfolio-site');
 const OUT = join(SITE, 'ds');
 
 await rm(OUT, { recursive: true, force: true }); // start clean, so deleted components don't linger

@@ -11,6 +11,10 @@ npm run serve
 
 Then open http://localhost:8123/docs/.
 
+## The docs online
+
+The docs are published with GitHub Pages at https://sofiarmgabriel-creator.github.io/molde/ every time `main` is pushed (`.github/workflows/pages.yml`). `npm run build:pages` builds the same site into `_site/` to check it locally.
+
 ## What's inside
 
 - `docs/` the documentation site

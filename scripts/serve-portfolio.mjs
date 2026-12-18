@@ -6,7 +6,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../../portfolio-site/', import.meta.url));
+const ROOT = fileURLToPath(new URL('../../Web-site/portfolio-site/', import.meta.url));
 const PHONE = process.argv.includes('--phone');
 const PORT = Number(process.env.PORT) || (PHONE ? 8131 : 8130);
 const HOST = PHONE ? '0.0.0.0' : '127.0.0.1';

@@ -177,7 +177,7 @@ function toHtml(md, baseUrl) {
     const href = a.getAttribute('href');
     if (/^(https?:|#|mailto:)/.test(href)) { if (/^https?:/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; } return; }
     const abs = new URL(href, location.origin + baseUrl).pathname;
-    const comp = abs.match(/^\/components\/([^/]+)\/README\.md$/);
+    const comp = abs.match(/\/components\/([^/]+)\/README\.md$/); // no ^: the site can live under a sub-path (GitHub Pages)
     if (comp) a.setAttribute('href', `#/components/${comp[1]}`);
     else { a.setAttribute('href', abs); a.target = '_blank'; a.rel = 'noopener'; }
   });
