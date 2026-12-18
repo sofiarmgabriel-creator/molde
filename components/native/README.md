@@ -8,7 +8,7 @@ The same design system for the phone app: same tokens, themes, icons and behavio
 ```tsx
 import { ThemeProvider, Button } from './design-system/components/native';
 
-<ThemeProvider settings={{ theme: 'neon-night', mode: 'dark', roundness: 'pill', motion: 'liquid-weighty', iconStyle: 'outline' }}>
+<ThemeProvider settings={{ theme: 'neon-night', mode: 'dark', roundness: 'pill', motion: 'liquid', iconStyle: 'outline' }}>
   <Button label="Send money" iconAfter="paper-plane-tilt" onPress={send} />
 </ThemeProvider>
 ```

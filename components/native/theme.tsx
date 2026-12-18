@@ -26,7 +26,7 @@ export type TypeRole = keyof typeof mobile.type;
 export type Spring = { stiffness: number; damping: number; mass: number };
 
 export const DEFAULT_SETTINGS: ThemeSettings = {
-  theme: 'violet-dusk', mode: 'light', roundness: 'round', motion: 'liquid-weighty', iconStyle: 'outline', surface: 'theme',
+  theme: 'violet-dusk', mode: 'light', roundness: 'round', motion: 'liquid', iconStyle: 'outline', surface: 'theme',
 };
 
 /** An elevation level (0–5) as a React Native shadow, from the shadow tokens (uses the larger, softer layer). */

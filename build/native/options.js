@@ -28,40 +28,7 @@ export default {
     }
   },
   "motion": {
-    "liquid-silky": {
-      "move": {
-        "spring": {
-          "stiffness": 170,
-          "damping": 26,
-          "mass": 1
-        }
-      },
-      "feedback": {
-        "spring": {
-          "stiffness": 500,
-          "damping": 40,
-          "mass": 1
-        }
-      },
-      "morph": {
-        "duration": 500,
-        "easing": [
-          0.32,
-          0.72,
-          0,
-          1
-        ]
-      },
-      "celebrate": {
-        "spring": {
-          "stiffness": 220,
-          "damping": 20,
-          "mass": 1.1
-        }
-      },
-      "stagger": 50
-    },
-    "liquid-weighty": {
+    "liquid": {
       "move": {
         "spring": {
           "stiffness": 220,
@@ -93,6 +60,72 @@ export default {
         }
       },
       "stagger": 80
+    },
+    "crisp": {
+      "move": {
+        "spring": {
+          "stiffness": 600,
+          "damping": 50,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "spring": {
+          "stiffness": 500,
+          "damping": 40,
+          "mass": 1
+        }
+      },
+      "morph": {
+        "duration": 250,
+        "easing": [
+          0.2,
+          0,
+          0,
+          1
+        ]
+      },
+      "celebrate": {
+        "spring": {
+          "stiffness": 600,
+          "damping": 50,
+          "mass": 1
+        }
+      },
+      "stagger": 30
+    },
+    "playful": {
+      "move": {
+        "spring": {
+          "stiffness": 260,
+          "damping": 12,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "spring": {
+          "stiffness": 420,
+          "damping": 15,
+          "mass": 1
+        }
+      },
+      "morph": {
+        "duration": 500,
+        "easing": [
+          0.32,
+          0.72,
+          0,
+          1
+        ]
+      },
+      "celebrate": {
+        "spring": {
+          "stiffness": 200,
+          "damping": 7,
+          "mass": 1
+        }
+      },
+      "stagger": 50
     },
     "reduced": {
       "move": {

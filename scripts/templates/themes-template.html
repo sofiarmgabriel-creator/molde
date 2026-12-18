@@ -175,7 +175,7 @@ fill('#c-display',['syne','clash-display','cabinet-grotesk','bebas-neue'],'syne'
 fill('#c-text',['dm-sans','inter'],'dm-sans',k=>val(fonts[k])[0]);
 fill('#c-round',kids(T.roundness),'round');
 fill('#c-surface',kids(T.surface).filter(k=>k!=='reduced').concat('reduced'),'glass');
-fill('#c-motion',kids(T['motion-personality']).filter(k=>k!=='reduced'),'liquid-weighty');
+fill('#c-motion',kids(T['motion-personality']).filter(k=>k!=='reduced'),'liquid');
 const seg=(id,cb)=>document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
 seg('#c-mode'); seg('#c-platform');
 const segVal=id=>document.querySelector(id+' button[aria-pressed="true"]').dataset.v;

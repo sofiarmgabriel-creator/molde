@@ -17,11 +17,11 @@ Molde is a white-label design system for web and app. The **mould** is what ever
 | Palette | 9 |
 | Mode | 2 (light, dark) |
 | Roundness | 4 |
-| Motion | 2 |
-| Icons | 2 |
+| Motion | 3 (Liquid, Crisp, Playful) |
+| Icons | 2 (outline, filled) |
 | Surface | 5 |
 
-That is **1,440 combinations** of the same parts. Here are four examples.
+That is **2,160 combinations** of the same parts. Here are four examples.
 
 <div data-specimen="molde-casts"></div>
 
@@ -35,7 +35,7 @@ That is **1,440 combinations** of the same parts. Here are four examples.
 
 ### How it moves
 
-Like material settling into a mould: it flows, then lands with a small, weighty bounce. Motion always says what just happened.
+Like material settling into a mould: it flows, then lands with a small bounce. Motion always says what just happened.
 
 ### It is never
 

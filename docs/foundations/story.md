@@ -38,7 +38,7 @@ It was also a way to learn how to work with AI as a designer, and how to do it s
 - Wrote down the vision, how people should feel and what the system must never be: boring, complex, hard to use, ugly or silent.
 - Made a moodboard and six colour palettes, each checked for contrast.
 - Explored surface styles (glass, aurora, clay, soft and flat) and decided not to pick one: **the surface is a theme setting**, so each project chooses its own.
-- Found the motion personality in a motion playground: **liquid that knows where it's going**. It flows, then lands with a small, weighty bounce.
+- Found the motion personality in a motion playground: **liquid that knows where it's going**. It flows, then lands with a small bounce.
 
 ### 3. Foundations as tokens
 
@@ -88,6 +88,6 @@ It was also a way to learn how to work with AI as a designer, and how to do it s
 
 ## Where it is now
 
-- **Molde today:** about 40 components, 9 palettes in light and dark, 4 roundness levels, 2 motion styles, 2 icon styles and 5 surfaces. That's 1,440 looks from the same parts.
+- **Molde today:** about 40 components, 9 palettes in light and dark, 4 roundness levels, 3 motion styles, 2 icon styles (outline and filled) and 5 surfaces. That's 2,160 looks from the same parts.
 - **Live:** the portfolio, page by page.
 - **Next:** more portfolio pages, then the app, built from the same tokens.

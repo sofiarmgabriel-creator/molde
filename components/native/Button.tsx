@@ -86,7 +86,7 @@ export function Button({
   const tap = t.size['touch-target'];
   const slop = Math.max(0, (tap - height) / 2);
 
-  // Liquid squash: in with the snappy "feedback" spring, out with the "move" spring (weighty overshoots a little)
+  // Liquid squash: in with the snappy "feedback" spring, out with the "move" spring (Liquid overshoots a little)
   const springTo = (toValue: number, spring: Theme['motion']['move']) =>
     Animated.spring(squash, { toValue, ...spring, useNativeDriver: true }).start();
   const pressIn = () => { setPressed(true); if (!t.reduceMotion) springTo(1, t.motion.feedback); };

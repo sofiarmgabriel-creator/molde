@@ -43,7 +43,7 @@ Add `data-tone="danger"` (app: `tone="danger"`) to any variant for actions that 
 Mobile is bigger because fingers are bigger than cursors. On mobile, every button's tappable area is at least 48×48, even the small one.
 
 ## States
-| State | What changes | Motion (liquid-weighty) |
+| State | What changes | Motion (Liquid) |
 |---|---|---|
 | Default | — | — |
 | Hover *(desktop only)* | Fill one step deeper (`…-hover`) | Color fade, 150ms |
@@ -146,4 +146,4 @@ Rules for onboarding, checkout and any flow with Steps (decided 2026-12-03). Peo
 - Text contrast passes AA (4.5) in all 12 themes (see `tokens/themes/contrast-report.md`).
 
 ## The wow detail
-The **liquid squash**: pressed buttons deform like a drop of liquid, not just shrink. With the *weighty* motion personality, the bounce back has a little overshoot. Same component, different feel per theme.
+The **liquid squash**: pressed buttons deform like a drop of liquid, not just shrink. With the *Liquid* motion style, the bounce back has a little overshoot. Same component, different feel per theme.

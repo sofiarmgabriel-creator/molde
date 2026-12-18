@@ -17,7 +17,7 @@ const drawer = $('#drawer');
 const scrim = $('#scrim');
 
 /* ---------- Theme settings (shared by the site and every sandbox) ---------- */
-const DEFAULTS = { theme: 'violet-dusk', mode: 'light', roundness: 'round', motion: 'liquid-weighty', iconStyle: 'outline', surface: 'theme', displayFont: 'syne', headingWeight: '600', headingSpacing: 'tight' };
+const DEFAULTS = { theme: 'violet-dusk', mode: 'light', roundness: 'round', motion: 'liquid', iconStyle: 'outline', surface: 'theme', displayFont: 'syne', headingWeight: '600', headingSpacing: 'tight' };
 const store = {
   get: (k) => { try { return localStorage.getItem(`ds-${k}`); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(`ds-${k}`, v); } catch { /* private mode */ } },
@@ -27,6 +27,7 @@ const form = $('#settings');
 form.elements.displayFont.innerHTML = DISPLAY_FONTS.map((f) => `<option value="${f.id}">${f.name}</option>`).join('');
 for (const k of Object.keys(DEFAULTS)) {
   settings[k] = store.get(k) || DEFAULTS[k];
+  if (k === 'motion' && !['liquid', 'crisp', 'playful'].includes(settings[k])) settings[k] = DEFAULTS[k]; // saved names from before the three styles
   form.elements[k].value = settings[k];
 }
 function applySettings() {

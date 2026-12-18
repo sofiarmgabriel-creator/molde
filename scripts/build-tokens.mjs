@@ -112,7 +112,7 @@ const roundCss = Object.entries(roundness).map(([name, roles]) => {
 
 // 3b. Motion personality (a theme setting): which spring/duration each job uses
 const motion = JSON.parse(readFileSync('tokens/options/motion-personality.json', 'utf8'))['motion-personality'];
-const DEFAULT_MOTION = 'liquid-weighty';
+const DEFAULT_MOTION = 'liquid';
 const motionCss = Object.entries(motion).filter(([n]) => n !== 'reduced').map(([name, jobs]) => {
   const sel = `[data-motion="${name}"]` + (name === DEFAULT_MOTION ? ', :where(:root)' : '');
   const lines = [];

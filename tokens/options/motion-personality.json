@@ -1,21 +1,29 @@
 {
-  "$description": "Theme setting: motion personality. Default: liquid-weighty (your pick, 2026-12-02). Both are versions of your direction 'liquid that knows where it's going'; you'll choose by testing them on real components. Components only ask for a role (motion.move, motion.feedback…).",
+  "$description": "Theme setting: motion personality. Default: liquid (your pick, 2026-12-02). Three personalities, each a different mix of the same springs and durations: Liquid (signature), Crisp (exact, no bounce) and Playful (clear bounce). Components only ask for a role (motion.move, motion.feedback…).",
   "motion-personality": {
-    "liquid-silky": {
-      "$description": "Light and silky: glides and dissolves into place, no bounce.",
-      "move": { "$description": "Things changing place or size.", "spring": { "$value": "{spring.smooth}" } },
-      "feedback": { "$description": "Press, toggle, check.", "spring": { "$value": "{spring.snappy}" } },
-      "morph": { "$description": "Button → sheet, card → page.", "duration": { "$type": "duration", "$value": "{duration.500}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.liquid}" } },
-      "celebrate": { "spring": { "$value": "{spring.settle}" } },
-      "stagger": { "$type": "duration", "$value": "{stagger.normal}" }
-    },
-    "liquid-weighty": {
-      "$description": "Heavy, like mercury: flows, then lands with a small bounce.",
+    "liquid": {
+      "$description": "Your signature, 'liquid that knows where it's going': heavy like mercury, it flows, then lands with a small bounce.",
       "move": { "spring": { "$value": "{spring.settle}" } },
       "feedback": { "spring": { "$value": "{spring.snappy}" } },
       "morph": { "duration": { "$type": "duration", "$value": "{duration.400}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.liquid}" } },
       "celebrate": { "spring": { "$value": "{spring.bouncy}" } },
       "stagger": { "$type": "duration", "$value": "{stagger.loose}" }
+    },
+    "crisp": {
+      "$description": "Short and exact: quick moves, no bounce. For dense, professional products.",
+      "move": { "$description": "Things changing place or size.", "spring": { "$value": "{spring.firm}" } },
+      "feedback": { "$description": "Press, toggle, check.", "spring": { "$value": "{spring.snappy}" } },
+      "morph": { "$description": "Button → sheet, card → page.", "duration": { "$type": "duration", "$value": "{duration.250}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" } },
+      "celebrate": { "spring": { "$value": "{spring.firm}" } },
+      "stagger": { "$type": "duration", "$value": "{stagger.tight}" }
+    },
+    "playful": {
+      "$description": "Visible bounce on moves, toggles and rewards. For friendly, consumer products.",
+      "move": { "$description": "Things changing place or size.", "spring": { "$value": "{spring.bouncy}" } },
+      "feedback": { "$description": "Press, toggle, check.", "spring": { "$value": "{spring.pop}" } },
+      "morph": { "$description": "Button → sheet, card → page.", "duration": { "$type": "duration", "$value": "{duration.500}" }, "easing": { "$type": "cubicBezier", "$value": "{easing.liquid}" } },
+      "celebrate": { "spring": { "$value": "{spring.jelly}" } },
+      "stagger": { "$type": "duration", "$value": "{stagger.normal}" }
     },
     "reduced": {
       "$description": "When the person turns on Reduce motion: no movement, quick fades only. State changes still show (color, icon), so feedback never disappears.",
