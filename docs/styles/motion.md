@@ -9,8 +9,9 @@ Motion explains what changed and makes the system feel alive. Our personality is
 
 | Personality | Feel |
 |---|---|
-| **Liquid weighty** (default) | Heavy, like mercury: flows, then lands with a small bounce |
-| **Liquid silky** | Light: glides and dissolves into place, no bounce |
+| **Liquid** (default) | Heavy, like mercury: flows, then lands with a small bounce |
+| **Crisp** | Short and exact: quick moves, no bounce. For dense, professional products |
+| **Playful** | A clear bounce on moves, toggles and rewards. For friendly, consumer products |
 
 Components never pick a spring or a duration: they ask for a **job** (`move`, `feedback`, `morph`, `celebrate`) and the personality decides how it feels.
 
@@ -53,14 +54,15 @@ For pages that should feel alive, not for everyday controls. Use one or two per 
 ## Easing & springs
 - **Durations:** 50 · 100 · 150 · 200 · 250 · 300 · 400 · 500 · 700 · 1000 ms. Color changes use 150ms; most movement 250–400ms.
 - **Easings:** `standard` (most changes), `enter` (things arriving), `exit` (things leaving), `liquid` (the signature flow).
-- **Springs:** `smooth`, `settle`, `bouncy`, `snappy` (stiffness · damping · mass). Springs feel physical because they keep their speed when interrupted.
+- **Springs:** `smooth`, `settle`, `bouncy`, `snappy`, `firm`, `pop`, `jelly` (stiffness · damping · mass). Springs feel physical because they keep their speed when interrupted.
 
-| Job | Weighty | Silky |
-|---|---|---|
-| move | settle | smooth |
-| feedback | snappy | snappy |
-| morph | 400ms liquid | 500ms liquid |
-| celebrate | bouncy | settle |
+| Job | Liquid | Crisp | Playful |
+|---|---|---|---|
+| move | settle | firm | bouncy |
+| feedback | snappy | snappy | pop |
+| morph | 400ms liquid | 250ms standard | 500ms liquid |
+| celebrate | bouncy | firm | jelly |
+| stagger | 80ms | 30ms | 50ms |
 
 ## Patterns
 - **Liquid squash** (Button, Icon button, Checkbox, Radio, Tag): pressed things flatten and widen like a drop under a finger, then spring back.

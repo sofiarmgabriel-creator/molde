@@ -1220,6 +1220,21 @@ export default {
       "stiffness": 500,
       "damping": 40,
       "mass": 1
+    },
+    "firm": {
+      "stiffness": 600,
+      "damping": 50,
+      "mass": 1
+    },
+    "pop": {
+      "stiffness": 420,
+      "damping": 15,
+      "mass": 1
+    },
+    "jelly": {
+      "stiffness": 200,
+      "damping": 7,
+      "mass": 1
     }
   },
   "stagger": {

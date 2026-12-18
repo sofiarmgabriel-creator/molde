@@ -61,7 +61,7 @@ function enhance(btn) {
   const up = () => {
     btn.removeAttribute('data-pressed');
     if (reducedMotion()) return draw((s.x = 0));
-    spring(s, 0, springOf(btn, 'move'), draw); // the settle (weighty overshoots a little)
+    spring(s, 0, springOf(btn, 'move'), draw); // the settle (Liquid overshoots a little)
   };
   btn.addEventListener('pointerdown', (e) => { if (e.button === 0) down(); });
   ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach((ev) => btn.addEventListener(ev, up));
