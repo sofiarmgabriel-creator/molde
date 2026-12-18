@@ -104,7 +104,8 @@ body { margin: 0; background: var(--surface-page, var(--color-background-page));
 .doc th { font: var(--type-label); color: var(--color-text-secondary); }
 .doc input[type="checkbox"] { accent-color: var(--color-background-primary); }
 .empty { color: var(--color-text-secondary); }
-.resources { margin-top: var(--space-stack-xl); padding-top: var(--space-stack-md); border-top: 1px solid var(--color-border-subtle); }
+.overview-example { margin-bottom: var(--space-stack-lg); display: grid; gap: var(--space-8); justify-items: start; }
+.overview-example .sb-canvas { justify-self: stretch; }
 
 /* Home */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-stack-md); margin: var(--space-stack-md) 0 var(--space-stack-xl); }
@@ -223,11 +224,11 @@ body { margin: 0; background: var(--surface-page, var(--color-background-page));
 .molde-mark { --s: 48px; position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); border-radius: 28%; background: var(--color-background-primary); }
 /* the mould */
 .molde-mark::before { content: ""; position: absolute; inset: 0; background: var(--color-text-on-primary);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 18V35Q16 49 30 49H34Q48 49 48 35V18' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 18V35Q16 49 30 49H34Q48 49 48 35V18' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-/* the material, level with the tips of the mould */
-.molde-mark::after { content: ""; position: absolute; left: 39.06%; top: 23.44%; width: 21.88%; height: 42.19%; border-radius: 43% / 22%;
-  background: var(--color-text-on-primary); transform-origin: bottom; animation: molde-pour 900ms var(--easing-liquid) both; }
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 46V29Q16 15 30 15H34Q48 15 48 29V46' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 46V29Q16 15 30 15H34Q48 15 48 29V46' fill='none' stroke='black' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+/* the material, level with the tips of the mould (the mould is an arch, so the material rises into it from below) */
+.molde-mark::after { content: ""; position: absolute; left: 39.06%; top: 34.38%; width: 21.88%; height: 42.19%; border-radius: 43% / 22%;
+  background: var(--color-text-on-primary); transform-origin: top; animation: molde-pour 900ms var(--easing-liquid) both; }
 @keyframes molde-pour { from { transform: scaleY(0); } }
 @media (prefers-reduced-motion: reduce) { .molde-mark::after { animation: none; } }
 .molde-lockup { display: flex; align-items: center; justify-content: center; gap: var(--space-inline-lg, 24px); padding: var(--space-inset-xl); margin: var(--space-stack-md) 0; border-radius: var(--radius-card); background: var(--color-background-surface); }
@@ -316,10 +317,10 @@ body { margin: 0; background: var(--surface-page, var(--color-background-page));
 @keyframes molde-land { 0% { opacity: 0; transform: translateY(-40px) scale(.6); } 55% { opacity: 1; transform: translateY(0) scale(1.1, .9); } 78% { transform: scale(.96, 1.04); } 100% { transform: none; } }
 @keyframes molde-mould { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes molde-drop {
-  0% { opacity: 0; transform: translateY(-75%) scale(.55, .5); border-radius: 50%; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+  0% { opacity: 0; transform: translateY(75%) scale(.55, .5); border-radius: 50%; animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
   12% { opacity: 1; }
   45% { transform: translateY(0) scale(1.5, .55); animation-timing-function: ease-out; }
-  64% { transform: translateY(-9%) scale(.82, 1.18); }
+  64% { transform: translateY(9%) scale(.82, 1.18); }
   80% { transform: translateY(0) scale(1.1, .92); }
   100% { opacity: 1; transform: none; }
 }

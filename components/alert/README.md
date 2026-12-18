@@ -4,6 +4,12 @@
 
 A message **inside the page** about something that matters there: "Your card expires next month", "We couldn't load your statements". It stays until it's fixed or dismissed. For a quick confirmation after an action, use a **Toast**.
 
+## When to use
+- **Use it for** a message that matters on this page and stays until it's fixed or dismissed.
+- **Use [Toast](../toast/README.md) instead** for a quick confirmation that goes away on its own.
+- **Use [Form field](../form-field/README.md) instead** for an error on a single field.
+- **Use [Dialog](../dialog/README.md) instead** for something that needs an answer before people carry on.
+
 ## Tones
 | Tone | Use | Colors |
 |---|---|---|
@@ -45,10 +51,3 @@ If you're unsure, use the banner: a message that might be missed shouldn't be a 
 - Show more is a real button with `aria-expanded` and `aria-controls`; screen readers hear "Show more, collapsed".
 - An alert that **appears** after something happens uses `role="alert"` (error, warning) or `role="status"` (info, success), so screen readers announce it. One that's there when the page loads needs no role.
 - The dismiss button is named "Dismiss" and focus moves sensibly after dismissing (to the next element).
-
-## Files
-Web [`components/web/messages/alert.css`](../web/messages/alert.css) + [`alert.js`](../web/messages/alert.js) (Show more, dismiss) · App [`components/native/Alert.tsx`](../native/Alert.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: 4 tones, title, message, actions, dismiss
-- [ ] Figma paused · [ ] real phone and screen reader test

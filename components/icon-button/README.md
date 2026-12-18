@@ -5,6 +5,10 @@
 A button with only an icon: ✕ to close, ⋯ for more, ♡ to save. It's a **Button** in every way (types, states, liquid squash), just square and without a visible word.
 
 
+## When to use
+- **Use it for** a familiar action in a tight space: close, more, save, in headers, toolbars and cards.
+- **Use [Button](../button/README.md) instead** for an action that is rare, important or ambiguous, so it needs a word.
+
 ## Variants
 The same four as Button, with the same colors: **Primary · Accent · Secondary · Ghost**, plus the **Danger tone** on any of them for destructive actions (🗑 Remove).
 **Ghost is the default**, because most icon buttons are quiet helpers next to other content. When to pick an icon button over a labelled one: Button → "Usage: which button, or a link?".
@@ -38,18 +42,3 @@ Same as Button: default, hover, pressed (liquid squash), focus, disabled, loadin
 - Toggles announce their state ("Save, selected") with `aria-pressed` on web and `accessibilityState.selected` on the app.
 - Mobile: every icon button has a 48×48 tap area, even the small one.
 - A **Tooltip** shows the name on hover and keyboard focus (add `data-tooltip`), and on long-press on phones.
-
-## Files
-- Web: [`components/web/icon-button/`](../web/icon-button/): `icon-button.css` (on top of `button.css`), `preview.html`. Uses `button.js` for the squash and loading
-- App: [`components/native/IconButton.tsx`](../native/IconButton.tsx)
-- Figma: paused for now. When it comes back, the plugin in `figma-plugins/icon-button/` builds it
-
-## Definition of Done: where Icon button stands (2026-12-02)
-- [x] Platform type: **Resize**
-- [x] Web code: theme roles only, every Button state, plus Selected; reuses Button's behavior
-- [x] App (React Native): type-checked, not yet run on a phone
-- [x] A11y: required name, decorative icon, `aria-pressed` toggle, 48×48 tap area on mobile
-- [ ] Figma: **paused** (free plan limits). A plugin that builds it is ready in `figma-plugins/icon-button/` for later
-- [x] Tooltip on hover and focus (2026-12-03)
-- [ ] Storybook + Code Connect: once Storybook is set up
-- [ ] Not yet tested on a real phone or with a screen reader

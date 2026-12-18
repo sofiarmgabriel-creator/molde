@@ -4,6 +4,11 @@
 
 Pick **any number** of options, or confirm one thing ("I accept the terms"). Changes take effect when the form is sent. For something that happens **immediately** (notifications on/off), use a **Switch**.
 
+## When to use
+- **Use it for** picking any number of options, or confirming one thing, when the choice applies after pressing Save or Continue.
+- **Use [Switch](../switch/README.md) instead** for a setting that applies immediately.
+- **Use [Radio](../radio/README.md) instead** for exactly one option.
+
 ## Anatomy
 20px box · label (body-md) · optional hint below the label (body-sm, `text/secondary`). The whole row is clickable.
 
@@ -32,12 +37,3 @@ Pick **any number** of options, or confirm one thing ("I accept the terms"). Cha
 - Mobile: each row is at least 48px tall to tap.
 - Groups of checkboxes go in a fieldset with a legend (the question).
 - Reduced motion: the check appears without drawing.
-
-## Files
-- Web: [`components/web/forms/choice.css`](../web/forms/choice.css) (shared with Radio)
-- App: [`components/native/Checkbox.tsx`](../native/Checkbox.tsx)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web and app: every state, self-drawing check, indeterminate, hint, 48px rows on mobile
-- [ ] Figma: paused · [ ] real phone and screen reader test

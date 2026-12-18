@@ -4,6 +4,11 @@
 
 The bar at the bottom of a phone app that moves between its **3–5 main sections**: Home, Activity, Cards, Settings.
 
+## When to use
+- **Use it for** moving between the 3 to 5 main sections of a phone app.
+- **Use [Tabs](../tabs/README.md) instead** for views of the same thing inside a page.
+- **Use [Footer](../footer/README.md) instead** for the bottom of a website.
+
 ## Specs
 - Fixed to the bottom, `background/surface`, a `border/subtle` line on top, plus the phone's safe area.
 - Each item: an icon (24px) and a short label (`caption`). The current one: a `background/primary-subtle` **pill** behind a **filled** icon, label in `text/primary`, semibold.
@@ -19,10 +24,3 @@ The bar at the bottom of a phone app that moves between its **3–5 main section
 ## Accessibility
 - A `<nav>` with links; the current one has `aria-current="page"`.
 - Each item is at least 48px tall; labels are always visible, so the icons never stand alone.
-
-## Files
-Web [`components/web/overlays/tabbar.css`](../web/overlays/tabbar.css) · App [`components/native/TabBar.tsx`](../native/TabBar.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: 3–5 items, filled icon + pill for current, count badge, safe area, hides on desktop
-- [ ] Figma paused · [ ] real phone and screen reader test

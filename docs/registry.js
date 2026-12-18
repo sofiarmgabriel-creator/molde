@@ -42,11 +42,16 @@ export const PLANNED = {
   'Navigation and search': ['Pager'],
 };
 
-// Component README headings → Material-style tabs. Anything not listed goes to Specs.
+// Every component page has the same five tabs. A README's "##" headings decide where each section goes:
+//   Overview: "When to use" (the page also shows a live example above it)
+//   Specs: everything else (Anatomy, Variants, Sizes, States, Tones, Options…)
+//   Guidelines: Usage, Content, Rules, Do and don't
+//   Accessibility: Accessibility, Visually hidden, Focus ring
+// Build notes ("Files", "Definition of Done") live in components/STATUS.md, never on a page. If one slips in, it is hidden.
 export const TAB_OF_HEADING = [
-  [/^(variants|anatomy|kinds|section header|roles|tones|two separate|source|styles|what's here)/i, 'overview'],
-  [/^(files|definition of done|status|use it in the app)/i, 'resources'],
-  [/^(usage|guidelines|content|rules|the wow|differences)/i, 'guidelines'],
+  [/^(when to use|related)/i, 'overview'],
+  [/^(files|definition of done|status|use it in the app)/i, 'hidden'],
+  [/^(usage|guidelines|content|rules|the wow|differences|do and)/i, 'guidelines'],
   [/^(accessibility|visually hidden|focus ring)/i, 'accessibility'],
 ];
 

@@ -4,6 +4,11 @@
 
 A keyword people **interact with**: a filter they turn on or off ("Food", "Travel"), or a chosen item they can remove ("Lisbon ✕"). If it only shows a status, it's a **Badge**.
 
+## When to use
+- **Use it for** a keyword people press or remove: a filter to turn on or off, or a chosen item they can remove.
+- **Use [Badge](../badge/README.md) instead** for only showing a status.
+- **Use [Segmented control](../segmented-control/README.md) instead** for exactly one option is always on.
+
 ## Kinds
 | Kind | Behavior |
 |---|---|
@@ -24,10 +29,3 @@ A keyword people **interact with**: a filter they turn on or off ("Food", "Trave
 - Filters are toggle buttons (`aria-pressed` / `selected` state), so screen readers say "Food, selected".
 - Selected isn't color alone: the check appears.
 - Removing a tag moves keyboard focus to the next tag (or the field before it), so focus is never lost.
-
-## Files
-Web `components/web/atoms/tag.css` · App `components/native/Tag.tsx` · Figma paused
-
-## Definition of Done (2026-12-02)
-- [x] Web + app: filter, removable, static, every state
-- [ ] Figma: paused · [ ] real phone and screen reader test

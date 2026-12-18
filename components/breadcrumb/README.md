@@ -4,6 +4,11 @@
 
 Shows where a page sits in a website ("Help › Payments › Refunds") and lets people go up a level. For sites with 3+ levels; apps use the Header's back button instead.
 
+## When to use
+- **Use it for** a website with three or more levels, so people can see where they are and go up a level.
+- **Use [Header](../header/README.md) instead** for an app, where the back button does this job.
+- **Use [Progress](../progress/README.md) instead** for steps in a flow.
+
 ## Anatomy
 Links to each parent, a › between them, and the **current page** as plain text (bold, not a link).
 
@@ -20,10 +25,3 @@ Links to each parent, a › between them, and the **current page** as plain text
 ## Accessibility
 - A `nav` named "Breadcrumb" with an ordered list; the current page has `aria-current="page"`.
 - The › separators are drawn by CSS, so screen readers don't read them.
-
-## Files
-Web [`components/web/navigation/breadcrumb.css`](../web/navigation/breadcrumb.css) · App: use Header's back button · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web: default, collapsed, phone back link
-- [ ] Figma paused · [ ] screen reader test

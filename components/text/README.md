@@ -4,6 +4,10 @@
 
 Any running text that isn't a heading: paragraphs, descriptions, hints, captions, numbers.
 
+## When to use
+- **Use it for** any running text that isn't a heading: paragraphs, descriptions, hints, captions, numbers.
+- **Use [Heading](../heading/README.md) instead** for titles that structure the page.
+
 ## Roles
 | Role | Use |
 |---|---|
@@ -41,14 +45,3 @@ Sizes, line heights, letter spacing and fonts come from the theme's type roles, 
 - All text/background pairs pass AA contrast in all 12 themes (`tokens/themes/contrast-report.md`).
 - Text resizes with the browser's text-size setting (font sizes are in rem) and with the phone's text size on the app.
 - Cut-off text (Lines) keeps the full text available to screen readers.
-
-## Files
-- Web: [`components/web/typography/text.css`](../web/typography/text.css), preview `components/web/typography/preview.html`
-- App: [`components/native/Text.tsx`](../native/Text.tsx)
-- Figma: paused (the text styles already exist there)
-
-## Definition of Done: where Text stands (2026-12-02)
-- [x] Web: theme roles only, every role and tone, lines, tabular numbers, readable width
-- [x] App: same props, type-checked, follows the phone's text size
-- [ ] Figma: paused
-- [ ] Not yet tested on a real phone or with a screen reader

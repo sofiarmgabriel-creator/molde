@@ -11,6 +11,11 @@ Shows **how far** something has got. Two kinds:
 
 For short waits with no known length, use a **Spinner**; for content that's loading, a **Skeleton**.
 
+## When to use
+- **Use it for** showing how far something has got: a bar for a task, Steps for a flow of 3 to 5 steps.
+- **Use [Spinner](../spinner/README.md) instead** for a short wait with no way to tell how long.
+- **Use [Skeleton](../skeleton/README.md) instead** for content that is still loading.
+
 ## Progress bar
 - Track `background/subtle`, fill `background/primary` (or a tone: success, warning, error), rounded ends. 4px (default) or 8px thick.
 - Optional label above ("Groceries") and value on the right ("€420 of €500"), in tabular numbers.
@@ -37,10 +42,3 @@ For short waits with no known length, use a **Spinner**; for content that's load
 - The bar is a `progressbar` with its value (`aria-valuenow`, and `aria-valuetext` like "€420 of €500") and a name (its label).
 - Indeterminate bars have no value and say "Loading".
 - Steps are an ordered list; the current step has `aria-current="step"`, and finished ones say "completed" to screen readers.
-
-## Files
-Web [`components/web/atoms/progress.css`](../web/atoms/progress.css) · App [`components/native/Progress.tsx`](../native/Progress.tsx) (`ProgressBar`, `Steps`) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: bar (determinate, indeterminate, tones, sizes, label and value), steps (labels, compact, done/current/todo)
-- [ ] Figma paused · [ ] real phone and screen reader test

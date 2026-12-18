@@ -4,6 +4,11 @@
 
 A short message that pops up after an action and usually goes away on its own: "Payment sent", "Copied", "Ana removed. **Undo**".
 
+## When to use
+- **Use it for** a short result people can't see from where they are: "Payment sent", "Link copied", "Ana removed. Undo".
+- **Use [Alert](../alert/README.md) instead** for a message that stays on the page until it's fixed.
+- **Use [Dialog](../dialog/README.md) instead** for something that needs an answer.
+
 ## Specs
 - `body-sm`, elevation 4, the theme's control radius (capped so it stays a soft rectangle), 360px wide at most. Fixed width; it grows taller with the text, **two lines at most**.
 - **Position** (changed 2026-12-04):
@@ -76,11 +81,3 @@ A toast is for **small, passive news** that people can safely miss.
 
 ## Sources
 Research summary: [`research/toast-placement.md`](../../research/toast-placement.md). It draws on Jay Kumar, "Toast notifications — how to make it efficient" (Bootcamp, 2023), and Vitaly Friedman, "Toasts and Snackbars UX Guidelines" (2025).
-
-## Files
-Web [`components/web/messages/toast.css`](../web/messages/toast.css), `toast.js` (`showToast()`) · App [`components/native/Toast.tsx`](../native/Toast.tsx) (`ToastProvider` + `useToast()`) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: message, icon, one action, close, auto-hide with pause, replace, phone layout
-- [x] 2026-12-04: no side bar; top right / top center under the header; timing from length; Undo stays; slower exit
-- [ ] Figma paused · [ ] real phone and screen reader test

@@ -4,6 +4,11 @@
 
 Switch between **views of the same thing** without leaving the page: "Overview · Activity · Settings" for one account.
 
+## When to use
+- **Use it for** switching between views of the same thing without leaving the page: Overview · Activity · Settings.
+- **Use [Segmented control](../segmented-control/README.md) instead** for changing how the same content is shown.
+- **Use [Tab bar](../tab-bar/README.md) instead** for the main sections of a phone app.
+
 ## Anatomy
 A row of tabs (label, optional icon, optional count badge) · the **indicator**, a 3px line under the current tab · a divider under the row · the panel below.
 
@@ -26,10 +31,3 @@ A row of tabs (label, optional icon, optional count badge) · the **indicator**,
 - `tablist` with `tab`s, each controlling a `tabpanel`; the current tab has `aria-selected="true"`.
 - **Keyboard:** Tab reaches the current tab, ← → move between tabs and show them, Home / End jump, Tab again goes into the panel.
 - The panel is labelled by its tab.
-
-## Files
-Web [`components/web/navigation/tabs.css`](../web/navigation/tabs.css), `tabs.js` · App [`components/native/Tabs.tsx`](../native/Tabs.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: labels, icons, counts, liquid indicator, scroll or fill, keyboard
-- [ ] Figma paused · [ ] real phone and screen reader test

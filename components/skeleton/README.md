@@ -4,6 +4,11 @@
 
 Grey placeholder shapes that show the layout of content that's still loading, so the page doesn't jump when it arrives and the wait feels shorter.
 
+## When to use
+- **Use it for** content that takes longer than about 300ms to load, so the page doesn't jump when it arrives.
+- **Use [Spinner](../spinner/README.md) instead** for a short action like saving or sending.
+- **Use [Empty state](../empty-state/README.md) instead** for when it has loaded and there is nothing.
+
 ## Variants
 - **Text lines:** as tall as the text they stand in for; the last line of a paragraph is shorter.
 - **Circle:** for avatars, same sizes as Avatar.
@@ -20,9 +25,3 @@ Grey placeholder shapes that show the layout of content that's still loading, so
 
 ## Accessibility
 The shapes are hidden from screen readers. The area that's loading says so once (`aria-busy="true"` and a label like "Loading transactions"); then the real content replaces it.
-
-## Files
-Web `components/web/atoms/feedback.css` · App `components/native/Feedback.tsx` · Figma paused
-
-## Definition of Done (2026-12-02)
-- [x] Web + app: text, circle, rectangle, sweep, reduced motion

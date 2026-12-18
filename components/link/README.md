@@ -4,6 +4,10 @@
 
 A link **takes you somewhere**: another page, a section, a website. If it *does* something (save, send, delete), it's a **Button**, even if it looks like a link.
 
+## When to use
+- **Use it for** taking people somewhere else: another page, a section, a website.
+- **Use [Button](../button/README.md) instead** for doing something: save, send, delete.
+
 ## Variants
 | Variant | Looks | Use |
 |---|---|---|
@@ -37,14 +41,3 @@ Links that leave the site/app show a ↗ icon (`arrow-square-out`) and tell scre
 - Inline links are **always underlined**, so they're never identified by color alone.
 - Real `<a href>` on web (works with middle-click, "open in new tab", copy link); `link` role on the app.
 - Mobile: standalone links get a 48px-tall tap area. Inline links inside a sentence are exempt (WCAG allows it), so keep them away from each other.
-
-## Files
-- Web: [`components/web/typography/link.css`](../web/typography/link.css)
-- App: [`components/native/Link.tsx`](../native/Link.tsx)
-- Figma: paused
-
-## Definition of Done: where Link stands (2026-12-02)
-- [x] Web: inline + standalone, inherit tone, hover, pressed, focus, external
-- [x] App: inline (inside Text) + standalone, opens web links in the browser, type-checked
-- [ ] Figma: paused
-- [ ] Not yet tested on a real phone or with a screen reader

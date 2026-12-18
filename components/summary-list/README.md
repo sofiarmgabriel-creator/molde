@@ -4,6 +4,10 @@
 
 Label → value pairs: the review step before sending money, a transaction's details, an order summary. Built on a real description list (`dl`), so the pairs stay paired for screen readers.
 
+## When to use
+- **Use it for** label and value pairs: the review before sending money, a transaction's details, an order summary.
+- **Use [List item](../list-item/README.md) instead** for a list of similar rows.
+
 ## Anatomy
 **Row**: label (`body-sm`, secondary) and value (`label`, primary, aligned to the end) · optional **action** after the value ("Change") · optional **total** row, bigger and set apart by a stronger line.
 
@@ -30,10 +34,3 @@ Label → value pairs: the review step before sending money, a transaction's det
 ## Accessibility
 - `dl` / `dt` / `dd`: screen readers announce "To: Ana Silva" as a pair. Each pair sits in a `div` (allowed in HTML).
 - The total is part of the list, not only visual: it's read last, as the final answer.
-
-## Files
-Web [`components/web/content/summary.css`](../web/content/summary.css) · App [`components/native/Summary.tsx`](../native/Summary.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: side by side, stacked, dividers, action, total · used in Send money and Activity detail
-- [ ] Figma paused · [ ] real phone and screen reader test

@@ -4,6 +4,11 @@
 
 Bars that compare amounts: spending by month, by category, top merchants. For change over time with many points, use the [Line chart](../line-chart/README.md).
 
+## When to use
+- **Use it for** comparing amounts across a few categories or periods: spending by month, top merchants.
+- **Use [Line chart](../line-chart/README.md) instead** for change over time with many points.
+- **Use [Stat](../stat/README.md) instead** for one number.
+
 ## Variants
 | Variant | Looks | Use |
 |---|---|---|
@@ -63,16 +68,3 @@ The results per theme are in [`tokens/themes/chart-report.md`](../../tokens/them
   - "Table" switches to a list of every number.
 - **Windows high contrast:** bars switch to the system colors.
 - **Safe data:** names and labels are inserted as text, so data from an API can't inject markup.
-
-## Files
-- Web: [`components/web/content/chart.css`](../web/content/chart.css), [`chart.js`](../web/content/chart.js) (`renderBarChart`)
-- App: [`components/native/BarChart.tsx`](../native/BarChart.tsx)
-- Colors: [`scripts/build-chart-colors.mjs`](../../scripts/build-chart-colors.mjs), report in `tokens/themes/chart-report.md`
-- Figma: paused
-
-## Definition of Done (2026-12-04)
-- [x] Web: one series with highlight, grouped, stacked, horizontal; legend, tooltip, keyboard, table view, growing bars
-- [x] App: the same variants, tap for values, table view; type-checked, not yet run on a phone
-- [x] Chart colors per theme, light and dark, generated and tested (colorblind, contrast, lightness, chroma)
-- [x] Line chart: see [line-chart](../line-chart/README.md) · [ ] sparkline (later)
-- [ ] Figma paused · [ ] real phone and screen reader test

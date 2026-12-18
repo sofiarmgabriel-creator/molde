@@ -4,6 +4,11 @@
 
 A field people open to **pick one option from a list**: country, currency, account. It looks like an Input with a ▾ and shows the chosen option once picked.
 
+## When to use
+- **Use it for** picking one option from a longer list: country, currency, account.
+- **Use [Radio](../radio/README.md) instead** for two to five options people should see at once.
+- **Use [Menu](../menu/README.md) instead** for actions rather than values.
+
 ## Anatomy
 Inside a **Form field** (label, hint, error) · the field: the chosen option (or a placeholder) and a ▾ · the **panel** that opens: a list of options, each with an optional icon and a hint on the right ("EUR"), and a ✓ on the chosen one.
 
@@ -35,14 +40,3 @@ Default · hover · focus · open · error (`border/error`, message from Form fi
 - **Keyboard:** Enter, Space or ↓ opens · ↑ ↓ move · Home / End jump · typing a letter jumps to the option starting with it · Enter picks · Esc closes and keeps the old value · Tab closes.
 - The label is read with the field; the chosen value is read as the field's value.
 - On phones the sheet traps focus while open and returns it to the field when closed.
-
-## Files
-- Web: [`components/web/forms/popover.css`](../web/forms/popover.css) (shared with Menu), [`popover.js`](../web/forms/popover.js)
-- App: [`components/native/Select.tsx`](../native/Select.tsx) (a bottom sheet)
-- Figma: paused
-
-## Definition of Done (2026-12-02)
-- [x] Web: field, panel, options with icon/hint/check, keyboard, typeahead, flip up, bottom sheet on phones, Form field states
-- [x] App: field + bottom sheet, type-checked
-- [ ] Search inside (with Search) · [ ] picking several (multi-select) when needed
-- [ ] Figma: paused · [ ] real phone and screen reader test

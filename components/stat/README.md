@@ -4,6 +4,11 @@
 
 One number that matters, with what it means and how it changed: a balance, a monthly total, a result on a landing page.
 
+## When to use
+- **Use it for** one number that matters, with what it means and how it changed: a balance, a monthly total.
+- **Use [Bar chart](../chart/README.md) instead** for comparing several amounts.
+- **Use [Summary list](../summary-list/README.md) instead** for several label and value pairs.
+
 ## Anatomy
 **Label** ("Total balance") · **value** (tabular numbers, optional unit like "/mo") · optional **change**: a Badge with an arrow and the amount, plus **context** ("than last month").
 
@@ -31,10 +36,3 @@ Center alignment (`data-align="center"`) for landing pages; start alignment in a
 - The arrow icon is hidden; the badge text and context carry the meaning, and the tone is never the only signal ("2.4% more").
 - Link the change to the value with `aria-describedby` so it's read right after the number.
 - Counting animation: screen readers get only the final value. Don't make the value `aria-live` unless the change is something people are waiting for.
-
-## Files
-Web [`components/web/content/stat.css`](../web/content/stat.css), [`stat.js`](../web/content/stat.js) · App [`components/native/Stat.tsx`](../native/Stat.tsx) · Figma paused
-
-## Definition of Done (2026-12-03)
-- [x] Web + app: four sizes, center alignment, change badge, counting animation with reduced-motion fallback · used in Dashboard and Landing page
-- [ ] Figma paused · [ ] real phone and screen reader test
