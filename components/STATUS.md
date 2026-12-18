@@ -430,3 +430,43 @@ Web [`components/web/messages/tooltip.css`](../web/messages/tooltip.css), `toolt
 - [x] Web: hover with delay, instant on focus, Esc, flip, hoverable, used by Icon button (`data-tooltip`)
 - [x] App: long-press
 - [ ] Figma paused · [ ] real phone and screen reader test
+
+## Scenario gaps (build notes, not shown on the site)
+Found while building each reference scenario; the struck-through ones are done.
+
+### dashboard
+- **Photo scrim:** with a lot of content (a progress bar mid-card), a fade only at the bottom left the middle text on a bright sky. The Photo card's fade is now never fully clear (fixed in the component, web and app).
+- **Bank card on dark mode:** the old card art used the pale primary under "on primary" text, which was dark-on-dark in dark mode. It's now filled with the primary itself.
+- **Charts:** ~~the bars are hand-made~~ → now the **Bar chart** component (2026-12-04): tinted bars with this period highlighted, chart color tokens per theme, tooltip, keyboard and a Table view.
+- ~~Progress bar~~ → spending is now real **Progress bars** against a budget, turning warning/red when close or over (done 2026-12-03).
+- ~~Header and phone navigation~~ → now the real **Header** and **Tab bar** (done 2026-12-03). The desktop side navigation is made of List items, which works well.
+- **Icons:** "users" (split bill) and "bus" (transport) were missing from the set; added. The set needs to grow with real screens.
+- **Stat / big number:** "Total balance + change badge" repeats in many products; worth a **Stat** pattern.
+
+### landing
+- ~~Site header with a phone menu~~ → now the real **Header** (website variant) with a **Drawer** menu (done 2026-12-03).
+- **Footer** (Phase 6).
+- **Quote / testimonial** and **Stat** patterns are hand-made.
+- **Real images:** the gradients stand in for photos; image handling (aspect ratios, loading, captions) needs a **Media** pattern.
+
+### list-detail
+- **List section header:** the "Today / Yesterday" group labels are hand-made; they belong in List.
+- ~~Search~~ → now the real **Search**, with the ⌘K shortcut (done 2026-12-03).
+- **Description list:** the details (Date, Category…) are hand-made, as in Send money.
+- **Shared-element transition:** opening an item could morph from the row into the detail (the plan's "morph" motion job) once there's a page-transition pattern.
+
+### onboarding
+- **Card preview:** the card on the left is built for this screen; if it shows up in a second place it should become a component.
+- **Visually hidden legends** were needed for a single checkbox's error; Form field could support a single checkbox without a visible label.
+
+### send-money
+- ~~Search~~ → the real **Search** (done 2026-12-03).
+- ~~Stepper~~ → the real **Steps** (done 2026-12-03).
+- ~~Description list~~ → the new **Summary list** (done 2026-12-03).
+- ~~App bar~~ → the real **Header** (done 2026-12-03).
+- Amount formatting (thousands, currency symbol) belongs in a **Currency input** variant.
+
+### settings
+- ~~Dialog~~ → "Close your account?" is now a real **Dialog** (a bottom sheet on phones) that traps focus and puts it on the safe button (done 2026-12-03).
+- **Section header** for grouped lists ("Notifications", "Security") is hand-made.
+- Settings save on change: a **"Saved" inline state** on the row (instead of a Toast every time) would be calmer.

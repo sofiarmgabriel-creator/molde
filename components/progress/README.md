@@ -29,7 +29,7 @@ For short waits with no known length, use a **Spinner**; for content that's load
 - Steps can link back to finished steps; never forward past the current one.
 
 ## Usage
-- **When to show Steps** (decided 2026-12-03): only for flows of **3–5 steps**, where knowing what's left helps people decide to keep going. If a flow needs more, it probably needs to be shorter.
+- **When to show Steps:** only for flows of **3–5 steps**, where knowing what's left helps people decide to keep going. If a flow needs more, it probably needs to be shorter.
 - **Two steps don't need Steps:** "Step 1 of 2" under the title in the Header is enough.
 - **No separate Review step when a summary is always visible.** On desktop, a summary card next to the form *is* the review, so the last form step sends. On phones there's no room for it, so the Review step comes back. The same flow can be 2 steps on desktop and 3 on phones, and that's fine (Reshape).
 - **Steps disappear when the flow ends.** Prefer a Success toast to a success screen; if there is a result page, it has no Steps.

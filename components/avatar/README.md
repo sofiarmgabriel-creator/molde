@@ -10,7 +10,7 @@ A picture of a person or organization. When there's no photo, it shows **initial
 - **Use [Badge](../badge/README.md) instead** for a status or a count.
 
 ## Sizes
-xs 24 · sm 32 · **md 40** (default) · lg 56 · xl 80 (new `size/avatar` tokens).
+xs 24 · sm 32 · **md 40** (default) · lg 56 · xl 80 (`size/avatar` tokens).
 
 ## Details
 - **Shape:** people are circles; organizations (a bank, a shop) use `data-shape="square"`, which follows the theme's roundness, so you can tell them apart.

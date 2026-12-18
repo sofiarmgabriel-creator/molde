@@ -42,6 +42,6 @@ Sizes, line heights, letter spacing and fonts come from the theme's type roles, 
 - Use **tabular numbers** wherever amounts or times line up in columns.
 
 ## Accessibility
-- All text/background pairs pass AA contrast in all 12 themes (`tokens/themes/contrast-report.md`).
+- All text/background pairs pass AA contrast in all 18 themes (`tokens/themes/contrast-report.md`).
 - Text resizes with the browser's text-size setting (font sizes are in rem) and with the phone's text size on the app.
 - Cut-off text (Lines) keeps the full text available to screen readers.

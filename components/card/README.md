@@ -15,9 +15,9 @@ A container for **one subject**: a transaction summary, a case study, an account
 | **Outlined** (default) | `background/surface` + 1px `border/subtle` | Most cards; calm and clear in light and dark |
 | **Elevated** | `background/surface` + elevation 1 | When cards sit on a busy or patterned background |
 | **Filled** | `background/subtle`, no edge | Low-emphasis groups inside a page or another card |
-| **Highlight** (2026-12-03) | `background/primary-subtle`, all text `text/on-primary-subtle` | The **one** card that sums things up: an order or payment summary, a total. At most one per screen |
+| **Highlight** | `background/primary-subtle`, all text `text/on-primary-subtle` | The **one** card that sums things up: an order or payment summary, a total. At most one per screen |
 
-### Bold cards (2026-12-04)
+### Bold cards
 For moments that should stand out: a balance, a goal, a promotion. They come from the card directions exploration (`docs/scenarios/card-directions.html`). The **Object** direction (C) was left out.
 
 | Variant | Looks | Use |

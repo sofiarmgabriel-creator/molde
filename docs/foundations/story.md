@@ -1,6 +1,6 @@
 # Why Molde
 
-*Foundation · Story and process · draft 2 · 2026-12-18*
+*Foundation · Story and process*
 
 Why this design system exists, and how it was made, from the first benchmark to the first real page.
 

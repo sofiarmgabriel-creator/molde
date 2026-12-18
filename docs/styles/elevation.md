@@ -1,6 +1,6 @@
 # Elevation & surface
 
-*Theme setting (surface) · draft*
+*Theme setting (surface)*
 
 How far something seems to float above the page, and what it's made of.
 
@@ -40,10 +40,10 @@ The same card and menu in each surface, in the current palette and mode:
 <div data-specimen="surfaces"></div>
 
 ### How it works
-- **Each palette has a default surface** (`tokens/source/palettes.json`, `"surface"`). All six are **Flat** for now; you decide later which palette gets which.
+- **Each palette has a default surface** (`tokens/source/palettes.json`, `"surface"`). Every palette uses **Flat** today.
 - **The surface setting can override it:** `data-surface="glass"` on the page (web) or `surface: 'glass'` in the app's `ThemeProvider`. Flat is the default; with `theme`, the surface follows the palette's own choice (every palette picks Flat today).
 - **What changes:** cards, dialogs, bottom sheets, Select and Menu panels, the header and tab bar, the segmented control's thumb, and the page behind them (glass adds a soft color glow so there's something to see through). Buttons, fields and text don't change.
-- **One area, its own theme:** put `data-theme` and `data-mode` on any wrapper (a section, a whole page) and its surfaces follow that theme, not the page's. No `data-surface` needed (fixed 2026-12-04).
+- **One area, its own theme:** put `data-theme` and `data-mode` on any wrapper (a section, a whole page) and its surfaces follow that theme, not the page's. No `data-surface` needed.
 - **Components never pick a material.** They use the surface roles (`--surface-bg`, `--surface-shadow`, `--surface-raised-bg`, `--surface-bar-bg`… in `components/web/surface.css`; `t.surface.card` and `t.surface.raised` in the app).
 
 ### Accessibility

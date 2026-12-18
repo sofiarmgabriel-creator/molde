@@ -1,6 +1,6 @@
 # Building pages
 
-*How to compose a page with the system · Draft 3*
+*How to compose a page with the system*
 
 These guidelines say **how** to build a page. They don't choose the **look**: theme, surface, hero style and imagery are picked per page, by you.
 
@@ -29,7 +29,7 @@ A toolkit for pages that should feel editorial, with motion and interaction:
 - **Type and image overlapping:** the hero title crossing a screen or photo, built with grid areas.
 - **Scroll stories:** pinned media with text steps scrolling past, chapter numbers that animate in, a progress line.
 - **Interaction you can play with:** the prototype, tabs through real states, a before/after you can drag.
-- **Motion that explains:** the steps collapse, numbers that count up, the kinetic title. They show a change, so they pass PLAN's "which state does this communicate?" test.
+- **Motion that explains:** the steps collapse, numbers that count up, the kinetic title. They show a change, so they pass the test "which state does this communicate?".
 
 **Budget:** one wow moment every 2–3 sections, and every screen has **one focal point**. If two things shout on the same screen, one of them gets quieter.
 

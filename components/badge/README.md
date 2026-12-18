@@ -16,7 +16,7 @@ A small, **non-interactive** label that shows a status or a count: "Paid", "Pend
 | **Accent** | `accent-subtle` · `on-accent-subtle` | `accent` · `on-accent` |
 | **Success · Warning · Error · Info** | `<tone>-subtle` · `text/<tone>` | `<tone>` · `on-<tone>` |
 
-Every pair is contrast-checked (4.5) in all 12 themes. Use **subtle** in lists and tables (calm); **strong** for one thing that must catch the eye.
+Every pair is contrast-checked (4.5) in all 18 themes. Use **subtle** in lists and tables (calm); **strong** for one thing that must catch the eye.
 
 ## Options
 - **Sizes:** sm (20px tall, caption text) and md (24px, label text).

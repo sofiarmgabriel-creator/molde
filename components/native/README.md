@@ -39,4 +39,4 @@ import { ThemeProvider, Button } from './design-system/components/native';
 - **Spinner** is the phone's own (`ActivityIndicator`), so it feels native on iOS and Android.
 
 ## Status
-Type-checked against React Native 0.76. Not yet run on a phone: that needs an app project (Expo is the easiest start).
+Type-checked against React Native 0.76. Tested in the iOS Simulator with Expo. Not yet tried on a real device or with a screen reader.

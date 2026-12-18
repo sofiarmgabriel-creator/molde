@@ -2,7 +2,7 @@
 
 *Atom · Platform type: **Resize** · Status: draft 1 (2026-12-02)*
 
-Pick **exactly one** option from a short list (2–5) where seeing every option at once helps. For longer lists, use **Select** (Phase 5); for 2–4 options that switch a view, use **Segmented control**.
+Pick **exactly one** option from a short list (2–5) where seeing every option at once helps. For longer lists, use **Select**; for 2–4 options that switch a view, use **Segmented control**.
 
 ## When to use
 - **Use it for** picking exactly one option from a short list (2 to 5) where seeing every option helps.

@@ -33,7 +33,7 @@ The **Checklist** tab goes through every AA criterion that applies to our kind o
 ## Principles
 ### 1 · Perceivable
 **What the system does**
-- **Contrast is checked for every theme.** The build checks 61 color pairs in each of the 12 themes (every pair a component puts together, 732 checks in all), 4.5:1 for text and 3:1 for icons, outlines and focus rings, and fixes failures automatically. Reports: `tokens/themes/contrast-report.md` (per theme, with every automatic fix) and `tokens/themes/component-contrast-report.md` (`npm run audit:contrast`). New palettes are checked the moment they're added.
+- **Contrast is checked for every theme.** The build checks 61 color pairs in each of the 18 themes (every pair a component puts together, 1,098 checks in all), 4.5:1 for text and 3:1 for icons, outlines and focus rings, and fixes failures automatically. Reports: `tokens/themes/contrast-report.md` (per theme, with every automatic fix) and `tokens/themes/component-contrast-report.md` (`npm run audit:contrast`). New palettes are checked the moment they're added.
 - **Never color alone:** errors have an icon and words, links are underlined, selected tags get a ✓, alerts have a colored bar and their own icon, over-budget bars say "over".
 - **Text resizes:** web font sizes are in rem, so they grow with the person's own browser text setting, and pages zoom to 200% and beyond; app text follows the phone's text size. Layouts reflow down to 320px wide without sideways scrolling.
 - **Structure is real:** headings are headings, lists are lists, tables are tables, so screen readers can navigate them.
@@ -97,7 +97,7 @@ WCAG 2.2 **A and AA** criteria for our kind of product, and who covers each. �
 | 1.3.4 Orientation | AA | <span class="ds-badge" data-size="sm" data-tone="success">Built in</span> | Works in portrait and landscape |
 | 1.3.5 Identify input purpose | AA | <span class="ds-badge" data-size="sm" data-tone="warning">Shared</span> | Add `autocomplete` (email, name, transaction-amount…) to inputs |
 | 1.4.1 Use of color | A | <span class="ds-badge" data-size="sm" data-tone="success">Built in</span> | Every state has a non-color cue |
-| 1.4.3 Contrast (minimum) | AA | <span class="ds-badge" data-size="sm" data-tone="success">Built in</span> | 4.5:1 text, checked in all 12 themes |
+| 1.4.3 Contrast (minimum) | AA | <span class="ds-badge" data-size="sm" data-tone="success">Built in</span> | 4.5:1 text, checked in all 18 themes |
 | 1.4.4 Resize text | AA | <span class="ds-badge" data-size="sm" data-tone="success">Built in</span> | Font sizes in rem follow the browser setting; zoom to 200% works |
 | 1.4.5 Images of text | AA | <span class="ds-badge" data-size="sm" data-tone="info">Your job</span> | Use real text |
 | 1.4.10 Reflow | AA | <span class="ds-badge" data-size="sm" data-tone="warning">Shared</span> | Components reflow to 320px; keep your layouts flexible too |

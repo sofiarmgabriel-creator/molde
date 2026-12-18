@@ -1,6 +1,6 @@
 # Molde
 
-*Concept · draft 1 · 2026-12-14*
+*Concept*
 
 **One mould, every need**: Molde is Portuguese for *mould*: the form that stays the same while what you pour into it changes.
 
