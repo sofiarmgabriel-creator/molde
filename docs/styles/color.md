@@ -41,8 +41,8 @@ Strokes: dividers, outlines, the focus ring. `border/strong` is the one for inpu
 | **Indigo & olive** | Earthy, editorial |
 | **Blue & orange** | Classic opposites, high energy |
 | **Solar** (default) | Magenta with a hot orange accent on deep violet; glowing and bold. |
-| **Bluechip** *(new)* | Icy steel blues on near-black; calm, serious fintech |
-| **Ember** *(new)* | Warm greige and black with burnt orange, paired with a soft lilac; grown-up and warm |
+| **Bluechip** | Icy steel blues on near-black; calm, serious fintech |
+| **Ember** | Warm greige and black with burnt orange, paired with a soft lilac; grown-up and warm |
 
 **White is part of every theme** (2026-12-18): in light mode the page, cards, menus and dialogs are pure white, and each theme brings its own colour through primary, accent and text. Cards stand out with an outline or a shadow, not a tint.
 
