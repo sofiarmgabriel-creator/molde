@@ -76,13 +76,17 @@ body { margin: 0; background: var(--surface-page, var(--color-background-page));
 .crumb { font: var(--type-caption); color: var(--color-text-secondary); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-stack-xs); }
 /* Tabs: a row of pills, the current one filled */
-.tabs { display: flex; gap: 4px; padding: 6px; margin-bottom: var(--space-stack-lg); border-radius: 999px; background: var(--color-background-subtle); overflow-x: auto; }
+.tabs { position: relative; display: flex; gap: 4px; padding: 6px; margin-bottom: var(--space-stack-lg); border-radius: 999px; background: var(--color-background-subtle); overflow-x: auto; }
 .tabs a {
   flex: 1 0 auto; display: flex; justify-content: center; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px;
   font: var(--type-label); color: var(--color-text-secondary); text-decoration: none; white-space: nowrap;
   outline: var(--focus-ring-width) solid transparent; outline-offset: -3px;
   transition: background-color var(--duration-150) var(--easing-standard), color var(--duration-150) var(--easing-standard);
 }
+/* The moving highlight sits under the labels; the current tab's own fill steps aside once it exists */
+.tabs__flow { position: absolute; top: 6px; bottom: 6px; border-radius: 999px; background: var(--color-background-primary-subtle); pointer-events: none; }
+.tabs a { position: relative; z-index: 1; }
+.tabs[data-flow] a[aria-current="page"] { background: transparent; }
 .tabs a:hover { color: var(--color-text-primary); background: var(--color-background-hover); }
 .tabs a:focus-visible { outline-color: var(--color-border-focus); }
 .tabs a[aria-current="page"] { background: var(--color-background-primary-subtle); color: var(--color-text-on-primary-subtle); }
@@ -382,3 +386,31 @@ body { margin: 0; background: var(--surface-page, var(--color-background-page));
 .sp-stack { display: flex; flex-direction: column; }
 .sp-inline { display: flex; }
 .sp-inline i { width: 20px; height: 32px; }
+
+/* ---------- Liquid motion (see liquid.js). Duration and easing follow the chosen motion style ---------- */
+/* The sliding highlight in the rail and the page lists sits under the labels; the current item's own fill steps aside */
+.flow-hl { position: absolute; z-index: 0; background: var(--color-background-primary-subtle); pointer-events: none; }
+.rail-item, a.drawer-item { position: relative; z-index: 1; }
+.rail[data-flow] .rail-item[data-active], .drawer-panel[data-flow] a.drawer-item[aria-current="page"] { background: transparent; }
+/* The Style Controller grows out of its button and settles back */
+.theme-panel {
+  opacity: 0; transform: translateY(14px) scale(0.98); transform-origin: bottom right;
+  transition: opacity var(--motion-morph-duration) var(--motion-morph-easing), transform var(--motion-morph-duration) var(--motion-morph-easing),
+    overlay var(--motion-morph-duration) allow-discrete, display var(--motion-morph-duration) allow-discrete;
+}
+.theme-panel:popover-open { opacity: 1; transform: none; }
+@starting-style { .theme-panel:popover-open { opacity: 0; transform: translateY(14px) scale(0.98); } }
+/* The phone sheet and its scrim */
+@media (max-width: 599.98px) {
+  .drawer { transition: transform var(--motion-morph-duration) var(--motion-morph-easing), visibility 0s linear var(--motion-morph-duration); }
+  .drawer[data-open="true"] { transition: transform var(--motion-morph-duration) var(--motion-morph-easing), visibility 0s; }
+}
+.scrim:not([hidden]) { animation: scrim-in var(--motion-morph-duration) var(--motion-morph-easing); }
+@keyframes scrim-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .theme-panel { transition: none; transform: none; }
+  .scrim:not([hidden]) { animation: none; }
+}
+
+/* Page headers line up with the tabs and content below: same left and right edge, no box of their own */
+.page-head.hero { padding-inline: 0; background: none; border-radius: 0; }

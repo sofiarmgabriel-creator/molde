@@ -169,7 +169,7 @@ const SPECIMENS = {
   // with the old shared set on top for comparison.
   async 'status-palettes'(el) {
     const prim = await fetch('/tokens/primitives/color.json').then((r) => r.json());
-    const PALETTES = [['violet-dusk', 'Violet dusk'], ['sunset-heat', 'Sunset heat'], ['electric-blue', 'Electric blue'], ['neon-night', 'Neon night'], ['indigo-olive', 'Indigo & olive'], ['blue-orange', 'Blue & orange'], ['solar', 'Solar'], ['bluechip', 'Bluechip'], ['ember', 'Ember']];
+    const PALETTES = [['solar', 'Solar (default)'], ['blue-orange', 'Blue & orange'], ['bluechip', 'Bluechip'], ['electric-blue', 'Electric blue'], ['ember', 'Ember'], ['indigo-olive', 'Indigo & olive'], ['neon-night', 'Neon night'], ['sunset-heat', 'Sunset heat'], ['violet-dusk', 'Violet dusk']];
     const JOBS = [['success', 'Paid', 'check-circle'], ['warning', 'Due soon', 'warning'], ['error', 'Failed', 'warning-circle'], ['info', 'New', 'info']];
     const fb = prim.color.feedback, base = fb.$extensions.roles;
     const chip = (bg, fg, text, icon) => `<span class="st-chip" style="background:${bg};color:${fg}"><span class="ds-icon" data-icon="${icon}" aria-hidden="true"></span>${text}</span>`;
@@ -191,7 +191,7 @@ const SPECIMENS = {
 
   // Five side-by-side areas, each with its own data-surface, showing the same card and menu.
   surfaces(el) {
-    const NAMES = [['flat', 'Flat'], ['glass', 'Glass'], ['clay', 'Clay'], ['soft', 'Soft'], ['skeuo', 'Skeuo']];
+    const NAMES = [['flat', 'Flat (default)'], ['clay', 'Clay'], ['glass', 'Glass'], ['skeuo', 'Skeuo'], ['soft', 'Soft']];
     el.innerHTML = `<div class="surface-grid">${NAMES.map(([id, name]) => `<div class="surface-demo" data-surface="${id}">
         <article class="ds-card"><h3 class="ds-card__title">${name}</h3><p class="ds-card__subtitle">€1,240.50 · Card on the page</p></article>
         <div class="ds-popover surface-menu" role="presentation"><span>Raised: menus, dialogs</span></div>

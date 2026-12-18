@@ -45,12 +45,13 @@
     </div>
     <button class="ds-button ds-icon-button" data-variant="ghost" data-size="sm" type="button" popovertarget="themePanel" popovertargetaction="hide" aria-label="Close Style Controller"><span class="ds-icon ds-button__icon" data-icon="x" aria-hidden="true"></span></button></div>
   <p class="ds-text" data-role="body-sm" data-tone="secondary">Changes this whole site and every sandbox. Remembered on this browser.</p>
-    <form class="settings" id="settings" aria-label="Style settings">
+    <form class="settings" id="settings" aria-label="Style settings" autocomplete="off">
       <div class="group" role="group" aria-labelledby="g-color"><h3 id="g-color">Color and surface</h3>
         <label>Palette<span class="ds-input" data-size="sm"><select class="ds-input__field" name="theme">
-        <option value="violet-dusk">Violet dusk</option><option value="sunset-heat">Sunset heat</option><option value="electric-blue">Electric blue</option>
-        <option value="neon-night">Neon night</option><option value="indigo-olive">Indigo &amp; olive</option><option value="blue-orange">Blue &amp; orange</option><option value="solar">Solar</option><option value="bluechip">Bluechip</option><option value="ember">Ember</option></select></span></label>
-        <label>Surface<span class="ds-input" data-size="sm"><select class="ds-input__field" name="surface"><option value="theme">Theme default</option><option value="flat">Flat</option><option value="glass">Glass</option><option value="clay">Clay</option><option value="soft">Soft</option><option value="skeuo">Skeuo</option></select></span></label>
+        <option value="solar">Solar (default)</option>
+        <option value="blue-orange">Blue &amp; orange</option><option value="bluechip">Bluechip</option><option value="electric-blue">Electric blue</option><option value="ember">Ember</option>
+        <option value="indigo-olive">Indigo &amp; olive</option><option value="neon-night">Neon night</option><option value="sunset-heat">Sunset heat</option><option value="violet-dusk">Violet dusk</option></select></span></label>
+        <label>Surface<span class="ds-input" data-size="sm"><select class="ds-input__field" name="surface"><option value="theme">Flat (default)</option><option value="clay">Clay</option><option value="glass">Glass</option><option value="skeuo">Skeuo</option><option value="soft">Soft</option></select></span></label>
       </div>
       <div class="group" role="group" aria-labelledby="g-shape"><h3 id="g-shape">Shape and motion</h3>
         <div class="field"><span aria-hidden="true">Roundness</span><div class="ds-segmented" role="radiogroup" aria-label="Roundness" data-size="sm" data-fill>
@@ -74,6 +75,7 @@
         <label>Weight<span class="ds-input" data-size="sm"><select class="ds-input__field" name="headingWeight"><option value="500">Medium (500)</option><option value="600">Semibold (600)</option></select></span></label>
         <label>Letter spacing<span class="ds-input" data-size="sm"><select class="ds-input__field" name="headingSpacing"><option value="tight">Tight (current)</option><option value="relaxed">Relaxed</option></select></span></label>
       </details>
+      <button class="ds-button" data-variant="secondary" data-size="sm" type="button" id="resetSettings"><span class="ds-button__label">Reset to defaults</span></button>
     </form>
 </div>
 

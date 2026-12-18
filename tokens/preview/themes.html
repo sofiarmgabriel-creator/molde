@@ -169,12 +169,13 @@ const fonts=T['font-family'];
 const stack=k=>val(fonts[k]).map(f=>GENERIC.includes(f)?f:`"${f}"`).join(',');
 const nice=k=>k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 
-function fill(id,list,def,lab){ const s=$(id); s.innerHTML=list.map(k=>`<option value="${k}">${lab?lab(k):nice(k)}</option>`).join(''); s.value=def; s.onchange=apply; }
+// The default comes first, marked "(default)" and preselected; the other options follow alphabetically ("reduced" stays last)
+function fill(id,list,def,lab){ const s=$(id), nm=k=>lab?lab(k):nice(k); const rest=list.filter(k=>k!==def).sort((a,b)=>a==='reduced'?1:b==='reduced'?-1:nm(a).localeCompare(nm(b))); s.innerHTML=[def,...rest].map(k=>`<option value="${k}">${nm(k)}${k===def?' (default)':''}</option>`).join(''); s.value=def; s.onchange=apply; }
 fill('#c-palette',Object.keys(THEMES),'solar',k=>THEMES[k].name);
 fill('#c-display',['syne','clash-display','cabinet-grotesk','bebas-neue'],'syne',k=>val(fonts[k])[0]);
 fill('#c-text',['dm-sans','inter'],'dm-sans',k=>val(fonts[k])[0]);
 fill('#c-round',kids(T.roundness),'round');
-fill('#c-surface',kids(T.surface).filter(k=>k!=='reduced').concat('reduced'),'glass');
+fill('#c-surface',kids(T.surface).filter(k=>k!=='reduced').concat('reduced'),'flat');
 fill('#c-motion',kids(T['motion-personality']).filter(k=>k!=='reduced'),'liquid');
 const seg=(id,cb)=>document.querySelectorAll(id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();});
 seg('#c-mode'); seg('#c-platform');

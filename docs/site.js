@@ -8,6 +8,7 @@ import { enhanceAll } from '/components/web/button/button.js';
 import { enhanceSearch } from '/components/web/forms/search.js';
 import { enhanceSegmented } from '/components/web/navigation/segmented.js';
 import { DISPLAY_FONTS, applyDisplayFont, applyHeadingTuning } from './fonts.js';
+import { reduced, timing, flowHighlight, reveal } from './liquid.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -28,6 +29,7 @@ form.elements.displayFont.innerHTML = DISPLAY_FONTS.map((f) => `<option value="$
 for (const k of Object.keys(DEFAULTS)) {
   settings[k] = store.get(k) || DEFAULTS[k];
   if (k === 'motion' && !['liquid', 'crisp', 'playful'].includes(settings[k])) settings[k] = DEFAULTS[k]; // saved names from before the three styles
+  if (k === 'surface' && settings[k] === 'flat') settings[k] = 'theme'; // "Flat (default)" is the same look as a saved "flat"
   form.elements[k].value = settings[k];
 }
 function applySettings() {
@@ -41,9 +43,15 @@ const onSetting = (e) => { settings[e.target.name] = e.target.value; store.set(e
 form.addEventListener('change', onSetting);
 $('#modeToggle').addEventListener('change', onSetting); // in the panel's header, outside the form, so its events don't reach it
 applySettings();
-window.dsSetSetting = (k, v) => { settings[k] = v; store.set(k, v); form.elements[k].value = v; applySettings(); };
+window.dsSetSetting = (k, v) => { if (k === 'surface' && v === 'flat') v = 'theme'; /* Flat is the default entry in the list */ settings[k] = v; store.set(k, v); form.elements[k].value = v; applySettings(); };
 window.dsSetDisplayFont = (id) => window.dsSetSetting('displayFont', id);
 window.dsSettings = settings;
+// Some browsers put a dropdown's old value back after a reload or when coming back to the tab; the saved or default value wins
+addEventListener('pageshow', () => { for (const k of Object.keys(DEFAULTS)) form.elements[k].value = settings[k]; });
+// Choices are remembered on this browser; this puts every setting back to its default
+$('#resetSettings').addEventListener('click', () => {
+  for (const k of Object.keys(DEFAULTS)) { window.dsSetSetting(k, DEFAULTS[k]); try { localStorage.removeItem(`ds-${k}`); } catch { /* private mode */ } }
+});
 
 /* ---------- Navigation: Material 3 rail + drawer ---------- */
 // The rail holds the sections (Home, Styles, Components…). Hovering or pressing one slides out the
@@ -111,12 +119,16 @@ const firstPage = (section) => ({
 const docked = () => matchMedia('(min-width: 600px)').matches;
 let panel = 'components';
 let sheetOpen = false;
+// The highlight on the rail and in each page list slides to the new item
+const railFlow = flowHighlight($('.rail'), '.rail-item', '.rail-item[data-active]');
+const panelFlows = [...drawer.querySelectorAll('.drawer-panel')].map((el) => flowHighlight(el, 'a.drawer-item', 'a.drawer-item[aria-current="page"]'));
 let current = 'home'; // the section of the page being shown
 function showPanel(p) {
   panel = p;
   drawer.querySelectorAll('.drawer-panel').forEach((el) => { el.hidden = el.dataset.panel !== p; });
   document.querySelectorAll('.rail-item[data-rail]').forEach((r) => r.toggleAttribute('data-active', r.dataset.rail === p));
   document.body.toggleAttribute('data-no-drawer', p === 'home');
+  railFlow();
   document.querySelectorAll('.rail-item[aria-expanded]').forEach((r) => r.setAttribute('aria-expanded', String(r.dataset.rail === p && (docked() || sheetOpen))));
 }
 function openSheet(p) { sheetOpen = true; drawer.dataset.open = 'true'; scrim.hidden = false; showPanel(p); $(`[data-panel="${p}"] a, [data-panel="${p}"] select`, drawer)?.focus(); }
@@ -147,6 +159,7 @@ function markNav(base) {
     else a.removeAttribute('aria-current');
   });
   drawer.querySelectorAll('.drawer-group').forEach((g) => g.toggleAttribute('data-current', !!g.querySelector('[aria-current="page"]')));
+  panelFlows.forEach((f) => f());
 }
 
 /* ---------- Markdown ---------- */
@@ -240,7 +253,34 @@ function shell({ crumb, title, lead, meta, tabs, current, base }) {
     <div id="tab"></div>
   </article>`;
 }
+/* Tabs flow like the Tabs component: the highlight stretches from the old tab to the new one and the content eases in.
+   Duration and easing come from the chosen motion style (--motion-morph-*): Liquid 400ms, Crisp 250ms, Playful 500ms. */
+let lastTabs = null; // where the highlight was, so the next page can start from there
+function flowTabs() {
+  const nav = $('nav.tabs', main), cur = nav && $('a[aria-current="page"]', nav);
+  if (!cur) { lastTabs = null; return false; }
+  const key = nav.getAttribute('aria-label'), to = { left: cur.offsetLeft, width: cur.offsetWidth };
+  const from = lastTabs && lastTabs.key === key ? lastTabs : null; // same row of tabs, a different tab
+  lastTabs = { key, ...to, id: cur.getAttribute('href') };
+  const ind = document.createElement('span');
+  ind.className = 'tabs__flow'; ind.setAttribute('aria-hidden', 'true');
+  ind.style.cssText = `left:${to.left}px;width:${to.width}px`;
+  nav.prepend(ind); nav.dataset.flow = '';
+  if (!from || from.id === lastTabs.id) return !!from; // same tab again, or a different page's tabs
+  if (reduced()) return true;
+  const { duration, easing } = timing(), t = { duration, easing };
+  const l = Math.min(from.left, to.left), r = Math.max(from.left + from.width, to.left + to.width);
+  ind.animate([
+    { left: `${from.left}px`, width: `${from.width}px` },
+    { left: `${l}px`, width: `${r - l}px`, offset: 0.45 }, // stretched across both tabs
+    { left: `${to.left}px`, width: `${to.width}px` },
+  ], t);
+  $('#tab', main)?.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], t);
+  return true;
+}
 function afterRender() {
+  const sameTabs = flowTabs(); // switching tabs on the same page: the tabs and the content below move as one
+  if (!sameTabs) reveal(main.querySelectorAll('.page-head > *, #tab .doc > *, #tab > section, #tab > .overview-example'));
   window.scrollTo(0, 0);
   if (!sheetOpen) $('.page-head h1', main)?.focus({ preventScroll: true }); // the open list on phones keeps focus
 }

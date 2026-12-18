@@ -71,6 +71,8 @@ For pages that should feel alive, not for everyday controls. Use one or two per 
 - **Self-drawing check** (Button success, Checkbox).
 - **Sliding focus ring**: the keyboard focus ring slides out from the edge.
 - **Sweep** (Skeleton): a soft light moves across loading shapes.
+- **Flowing highlight** (Tabs, and this site's rail and page lists): the highlight stretches from the old item to the new one instead of jumping.
+- **Ease in, one after another** (this site's pages, the Style Controller): blocks arrive in order, as you scroll to them. The style sets the speed and the gap between them.
 
 **On a page (case studies, landing pages):**
 - **Signature moments, on purpose:** a choreographed hero (title, then summary, then facts), numbers that count up once, a chapter marker that moves. One or two per page.
