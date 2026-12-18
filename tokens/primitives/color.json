@@ -10,12 +10,16 @@
       "$extensions": {
         "roles": {
           "primary": "violet",
-          "accent": "violet",
+          "accent": "blue",
           "neutral": "neutral",
           "success": "success",
           "warning": "warning",
           "error": "error",
           "info": "info"
+        },
+        "accentStep": {
+          "light": "700",
+          "dark": "600"
         }
       },
       "violet": {
@@ -64,6 +68,54 @@
         "950": {
           "$type": "color",
           "$value": "#1A0D3A"
+        }
+      },
+      "blue": {
+        "50": {
+          "$type": "color",
+          "$value": "#F4F6FF"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#E3EAFF"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#C8D4FD"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#A5B7F7"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#8196EE"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#5F74E2"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#424FD5",
+          "$description": "Your picked color"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#2B36B0",
+          "$description": "Your picked color"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#1F268D"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#14186B"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#0A0C49"
         }
       },
       "neutral": {
@@ -280,53 +332,53 @@
       "info": {
         "50": {
           "$type": "color",
-          "$value": "#F2F7FF"
+          "$value": "#F0F8FF"
         },
         "100": {
           "$type": "color",
-          "$value": "#E0ECFF"
+          "$value": "#DBEEFF"
         },
         "200": {
           "$type": "color",
-          "$value": "#C1D9FF"
+          "$value": "#B6DCFF"
         },
         "300": {
           "$type": "color",
-          "$value": "#9FBFF3"
+          "$value": "#91C4F0"
         },
         "400": {
           "$type": "color",
-          "$value": "#7DA2DF"
+          "$value": "#6CA8DB"
         },
         "500": {
           "$type": "color",
-          "$value": "#5C86CB"
+          "$value": "#448CC7"
         },
         "600": {
           "$type": "color",
-          "$value": "#466BA8"
+          "$value": "#2F71A5"
         },
         "700": {
           "$type": "color",
-          "$value": "#365588"
+          "$value": "#225985"
         },
         "800": {
           "$type": "color",
-          "$value": "#273F68"
+          "$value": "#164366"
         },
         "900": {
           "$type": "color",
-          "$value": "#182B4A"
+          "$value": "#0A2E49"
         },
         "950": {
           "$type": "color",
-          "$value": "#0A182E"
+          "$value": "#021A2D"
         },
         "$extensions": {
           "status": {
             "how": "harmonized",
             "style": "classic",
-            "hue": 260.0,
+            "hue": 245.9,
             "chroma": 0.118
           }
         }
@@ -337,7 +389,7 @@
       "$extensions": {
         "roles": {
           "primary": "terracotta",
-          "accent": "gold",
+          "accent": "violet",
           "neutral": "neutral",
           "success": "success",
           "warning": "warning",
@@ -487,6 +539,53 @@
           "$value": "#1F1700"
         }
       },
+      "violet": {
+        "50": {
+          "$type": "color",
+          "$value": "#F6F5FF"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#EBE9FB"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#D8D4F5"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#BFB8EB"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#A499DE"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#8A7AD0"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#725AC1",
+          "$description": "Your picked color"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#5A459D"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#44317A"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#2E1F58"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#1A0D3A"
+        }
+      },
       "neutral": {
         "50": {
           "$type": "color",
@@ -537,53 +636,53 @@
       "success": {
         "50": {
           "$type": "color",
-          "$value": "#E9FFDC"
+          "$value": "#EBFFD8"
         },
         "100": {
           "$type": "color",
-          "$value": "#D2F9BA"
+          "$value": "#D7F8B6"
         },
         "200": {
           "$type": "color",
-          "$value": "#BAE89D"
+          "$value": "#C0E699"
         },
         "300": {
           "$type": "color",
-          "$value": "#9AD076"
+          "$value": "#A1CF70"
         },
         "400": {
           "$type": "color",
-          "$value": "#77B646"
+          "$value": "#80B43D"
         },
         "500": {
           "$type": "color",
-          "$value": "#569B00"
+          "$value": "#639900"
         },
         "600": {
           "$type": "color",
-          "$value": "#447D00"
+          "$value": "#4F7B00"
         },
         "700": {
           "$type": "color",
-          "$value": "#356300"
+          "$value": "#3E6200"
         },
         "800": {
           "$type": "color",
-          "$value": "#264B00"
+          "$value": "#2D4900"
         },
         "900": {
           "$type": "color",
-          "$value": "#193400"
+          "$value": "#1E3200"
         },
         "950": {
           "$type": "color",
-          "$value": "#0C1E00"
+          "$value": "#0F1D00"
         },
         "$extensions": {
           "status": {
             "how": "harmonized",
             "style": "classic",
-            "hue": 133.7,
+            "hue": 130.0,
             "chroma": 0.19
           }
         }
@@ -2996,7 +3095,7 @@
       "$extensions": {
         "roles": {
           "primary": "ember",
-          "accent": "clay",
+          "accent": "lilac",
           "neutral": "neutral",
           "success": "success",
           "warning": "warning",
@@ -3097,6 +3196,53 @@
         "950": {
           "$type": "color",
           "$value": "#291008"
+        }
+      },
+      "lilac": {
+        "50": {
+          "$type": "color",
+          "$value": "#F5F6FF"
+        },
+        "100": {
+          "$type": "color",
+          "$value": "#E6E9FB"
+        },
+        "200": {
+          "$type": "color",
+          "$value": "#CED3F4"
+        },
+        "300": {
+          "$type": "color",
+          "$value": "#AEB5E8"
+        },
+        "400": {
+          "$type": "color",
+          "$value": "#8D94DA",
+          "$description": "Your picked color"
+        },
+        "500": {
+          "$type": "color",
+          "$value": "#757BB9"
+        },
+        "600": {
+          "$type": "color",
+          "$value": "#5D6298"
+        },
+        "700": {
+          "$type": "color",
+          "$value": "#4A4E7B"
+        },
+        "800": {
+          "$type": "color",
+          "$value": "#373A60"
+        },
+        "900": {
+          "$type": "color",
+          "$value": "#252745"
+        },
+        "950": {
+          "$type": "color",
+          "$value": "#131431"
         }
       },
       "neutral": {
@@ -3313,53 +3459,53 @@
       "info": {
         "50": {
           "$type": "color",
-          "$value": "#F2F7FF"
+          "$value": "#F1F7FF"
         },
         "100": {
           "$type": "color",
-          "$value": "#E0ECFF"
+          "$value": "#DEEDFF"
         },
         "200": {
           "$type": "color",
-          "$value": "#C1D9FF"
+          "$value": "#BDDAFF"
         },
         "300": {
           "$type": "color",
-          "$value": "#98BFFF"
+          "$value": "#8FC1FF"
         },
         "400": {
           "$type": "color",
-          "$value": "#73A2EF"
+          "$value": "#68A5ED"
         },
         "500": {
           "$type": "color",
-          "$value": "#5084DC"
+          "$value": "#4088DA"
         },
         "600": {
           "$type": "color",
-          "$value": "#3B6AB8"
+          "$value": "#2C6DB6"
         },
         "700": {
           "$type": "color",
-          "$value": "#2C5394"
+          "$value": "#1F5693"
         },
         "800": {
           "$type": "color",
-          "$value": "#1F3E72"
+          "$value": "#144072"
         },
         "900": {
           "$type": "color",
-          "$value": "#122A52"
+          "$value": "#082B52"
         },
         "950": {
           "$type": "color",
-          "$value": "#061734"
+          "$value": "#021834"
         },
         "$extensions": {
           "status": {
             "how": "harmonized",
             "style": "classic",
-            "hue": 260.0,
+            "hue": 253.9,
             "chroma": 0.149
           }
         }

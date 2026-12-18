@@ -57,8 +57,15 @@ class Theme:
         for key, spec in specs:
             if "auto" in spec or "relative" in spec:
                 continue
-            job, step = spec[mode].rsplit(".", 1)
-            if step.startswith("picked:"):
+            value = spec[mode]
+            if value == "white":
+                self.roles[key] = {"hex": "#FFFFFF", "ref": "{color.white}"}
+                continue
+            job, step = value.rsplit(".", 1)
+            override = self.pal["$extensions"].get("accentStep", {}).get(mode)
+            if key == "background.accent" and override:      # palette asks for a specific accent step in this mode
+                step = override
+            elif step.startswith("picked:"):
                 step = self.pick(job, step.split(":")[1])
             self.roles[key] = {"scale": job, "step": STEPS.index(step)}
         self.autos = [(key, spec["auto"]) for key, spec in specs if "auto" in spec]

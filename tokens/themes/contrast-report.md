@@ -5,9 +5,6 @@
 ## Violet dusk · light
 **61/61 checks pass.**
 
-**Notes**
-- No warm accent in this palette: accent uses another picked color from `violet`.
-
 **Fixed automatically**
 - `border.strong` #8C8595 → #6E677A (step 600)
 - `border.focus` #8D86C9 → #725AC1 (step 600)
@@ -15,11 +12,8 @@
 ## Violet dusk · dark
 **61/61 checks pass.**
 
-**Notes**
-- No warm accent in this palette: accent uses another picked color from `violet`.
-
 **Worth a look**
-- `background.accent` on `background.surface`: 2.95 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 2.47 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Sunset heat · light
 **61/61 checks pass.**
@@ -28,9 +22,6 @@
 - `border.strong` #727991 → #545C78 (step 600)
 - `border.focus` #F4442E → #C92F1C (step 600)
 - `background.primary` #F4442E → #C92F1C (step 600)
-
-**Worth a look**
-- `background.accent` on `background.surface`: 1.38 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Sunset heat · dark
 **61/61 checks pass.**
@@ -44,9 +35,6 @@
 **Fixed automatically**
 - `background.primary` #5465FF → #424FD5 (step 600)
 - `border.strong` #838690 → #686B75 (step 600)
-
-**Worth a look**
-- `background.accent` on `background.surface`: 2.81 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Electric blue · dark
 **61/61 checks pass.**
@@ -69,10 +57,9 @@
 - `border.focus` #6864FF → #512AFA (step 600)
 - `background.success` #00BF4D → #00A140 (step 700)
 - `text.success` #007E30 → #00581F (step 900)
-- `background.success` #00A140 → #007E30 (step 800)
 
 **Worth a look**
-- `background.accent` on `background.surface`: 1.49 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 1.61 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Neon night · dark
 **61/61 checks pass.**
@@ -91,7 +78,7 @@
 - `border.focus` #6B73CC → #4E57B1 (step 600)
 
 **Worth a look**
-- `background.accent` on `background.surface`: 2.62 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 2.83 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Indigo & olive · dark
 **61/61 checks pass.**
@@ -189,7 +176,7 @@
 - `border.focus` #647DC5 → #4464AD (step 600)
 
 **Worth a look**
-- `background.accent` on `background.surface`: 2.21 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 2.37 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Blue & orange · dark
 **61/61 checks pass.**
@@ -221,7 +208,7 @@
 - `border.focus` #689BB5 → #4C758B (step 600)
 
 **Worth a look**
-- `background.accent` on `background.surface`: 2.01 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 2.16 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Bluechip · dark
 **61/61 checks pass.**
@@ -238,7 +225,7 @@
 - `background.primary` #E64F20 → #BD3A0D (step 600)
 
 **Worth a look**
-- `background.accent` on `background.surface`: 2.81 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
+- `background.accent` on `background.surface`: 2.85 — Light accents (lime, gold) may not; then pair them with a border or keep them for decoration.
 
 ## Ember · dark
 **61/61 checks pass.**
