@@ -194,7 +194,7 @@ const GENERIC=['serif','sans-serif','monospace','system-ui','ui-monospace'];
 const fontStack = k => val(fonts[k]).map(f=>GENERIC.includes(f)?f:`"${f}"`).join(',');
 const label = k => (T.color[k] && T.color[k].$description) || (fonts[k] && val(fonts[k])[0]) || k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 function fill(id, list, def){ const s=$(id); s.innerHTML=list.map(k=>`<option value="${k}">${label(k)}</option>`).join(''); s.value=def; s.addEventListener('change',apply); }
-fill('#c-palette', palettes, 'violet-dusk');
+fill('#c-palette', palettes, 'solar');
 fill('#c-display', displayFonts, 'syne');
 fill('#c-text', textFonts, 'dm-sans');
 fill('#c-round', rounds, 'round');

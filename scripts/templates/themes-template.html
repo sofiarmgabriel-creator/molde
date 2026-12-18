@@ -170,7 +170,7 @@ const stack=k=>val(fonts[k]).map(f=>GENERIC.includes(f)?f:`"${f}"`).join(',');
 const nice=k=>k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
 
 function fill(id,list,def,lab){ const s=$(id); s.innerHTML=list.map(k=>`<option value="${k}">${lab?lab(k):nice(k)}</option>`).join(''); s.value=def; s.onchange=apply; }
-fill('#c-palette',Object.keys(THEMES),'violet-dusk',k=>THEMES[k].name);
+fill('#c-palette',Object.keys(THEMES),'solar',k=>THEMES[k].name);
 fill('#c-display',['syne','clash-display','cabinet-grotesk','bebas-neue'],'syne',k=>val(fonts[k])[0]);
 fill('#c-text',['dm-sans','inter'],'dm-sans',k=>val(fonts[k])[0]);
 fill('#c-round',kids(T.roundness),'round');

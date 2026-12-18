@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'nod
 
 const OUT = 'build';
 const PRIMITIVES = ['tokens/primitives/*.json', 'tokens/semantic/fonts.json', 'tokens/semantic/focus.json'];
-const DEFAULT = { theme: 'violet-dusk', mode: 'light', roundness: 'round' };
+const DEFAULT = { theme: 'solar', mode: 'light', roundness: 'round' };
 const silent = { log: { verbosity: 'silent', warnings: 'disabled' } };
 
 // The app (React Native) wants plain numbers for sizes: "16px" -> 16, "0.4s" stays readable as 400 (ms).
