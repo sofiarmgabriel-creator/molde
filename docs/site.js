@@ -17,7 +17,7 @@ const drawer = $('#drawer');
 const scrim = $('#scrim');
 
 /* ---------- Theme settings (shared by the site and every sandbox) ---------- */
-const DEFAULTS = { theme: 'violet-dusk', mode: 'light', roundness: 'round', motion: 'liquid', iconStyle: 'outline', surface: 'theme', displayFont: 'syne', headingWeight: '600', headingSpacing: 'tight' };
+const DEFAULTS = { theme: 'solar', mode: 'light', roundness: 'round', motion: 'liquid', iconStyle: 'outline', surface: 'theme', displayFont: 'syne', headingWeight: '600', headingSpacing: 'tight' };
 const store = {
   get: (k) => { try { return localStorage.getItem(`ds-${k}`); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(`ds-${k}`, v); } catch { /* private mode */ } },
