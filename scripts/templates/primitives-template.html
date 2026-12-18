@@ -193,12 +193,13 @@ const motions = kids(T['motion-personality']).filter(k=>k!=='reduced');
 const GENERIC=['serif','sans-serif','monospace','system-ui','ui-monospace'];
 const fontStack = k => val(fonts[k]).map(f=>GENERIC.includes(f)?f:`"${f}"`).join(',');
 const label = k => (T.color[k] && T.color[k].$description) || (fonts[k] && val(fonts[k])[0]) || k.replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
-function fill(id, list, def){ const s=$(id); s.innerHTML=list.map(k=>`<option value="${k}">${label(k)}</option>`).join(''); s.value=def; s.addEventListener('change',apply); }
-fill('#c-palette', palettes, 'solar');
+// The default comes first, marked "(default)" and preselected; the other options follow alphabetically
+function fill(id, list, def){ const s=$(id); const rest=list.filter(k=>k!==def).sort((a,b)=>label(a).localeCompare(label(b))); s.innerHTML=[def,...rest].map(k=>`<option value="${k}">${label(k)}${k===def?' (default)':''}</option>`).join(''); s.value=def; s.addEventListener('change',apply); }
+fill('#c-palette', palettes.filter(k=>k!=='dataviz'), 'solar'); // dataviz = chart colors, not a theme
 fill('#c-display', displayFonts, 'syne');
 fill('#c-text', textFonts, 'dm-sans');
 fill('#c-round', rounds, 'round');
-fill('#c-surface', surfaces, 'glass');
+fill('#c-surface', surfaces, 'flat');
 fill('#c-motion', motions, 'liquid');
 
 const state = {};
